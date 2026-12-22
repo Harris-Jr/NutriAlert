@@ -1,0 +1,597 @@
+// NutriAlert Zambia — database schema (PostgreSQL)
+// Works with Supabase Postgres (free tier) or any self-hosted Postgres.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Enums ─────────────────────────
+
+enum Role {
+  USER
+  EDITOR
+  TRANSLATOR
+  REVIEWER
+  ADMIN
+}
+
+enum TranslationStatus {
+  DRAFT
+  PENDING_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+enum ContentStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CodePurpose {
+  EMAIL_VERIFY
+  PHONE_LOGIN
+  PASSWORD_RESET
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum QuizMode {
+  PRACTICE
+  TIMED
+  TRUE_FALSE
+}
+
+enum SourceType {
+  LEGISLATION
+  STANDARD
+  GUIDELINE
+  GOVERNMENT_NOTICE
+  FOOD_COMPOSITION_TABLE
+  REFERENCE
+}
+
+enum IngredientKind {
+  ADDITIVE
+  SWEETENER
+  PRESERVATIVE
+  COLOUR
+  ALLERGEN
+  NUTRIENT
+  BASE
+  OTHER
+}
+
+enum AlertKind {
+  OFFICIAL
+  EDUCATIONAL
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+enum ImportStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ScanType {
+  LABEL
+  FOOD
+}
+
+enum PushKind {
+  EXPO
+  WEBPUSH
+}
+
+// ───────────────────────── Users & auth ─────────────────────────
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String?   @unique
+  phone              String?   @unique
+  passwordHash       String?
+  name               String?
+  role               Role      @default(USER)
+  preferredLanguage  String    @default("en")
+  emailVerifiedAt    DateTime?
+  phoneVerifiedAt    DateTime?
+  consentStorePhotos Boolean   @default(false)
+  alertsOptIn        Boolean   @default(true)
+  consentAt          DateTime?
+  lastLoginAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  refreshTokens RefreshToken[]
+  attempts      QuizAttempt[]
+  articleReads  ArticleRead[]
+  scans         Scan[]
+  pushTokens    PushToken[]
+  auditLogs     AuditLog[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  userAgent String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationCode {
+  id         String      @id @default(cuid())
+  target     String // email or E.164 phone
+  purpose    CodePurpose
+  codeHash   String
+  attempts   Int         @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime    @default(now())
+
+  @@index([target, purpose])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  meta      Json?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+// ───────────────────────── Languages & UI text ─────────────────────────
+
+model Language {
+  code       String  @id
+  name       String
+  nativeName String
+  enabled    Boolean @default(true)
+  order      Int     @default(0)
+}
+
+/// App interface text (buttons, labels, disclaimers) — translatable and verifiable.
+model UiString {
+  key               String
+  languageCode      String
+  value             String
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+
+  @@id([key, languageCode])
+}
+
+// ───────────────────────── Sources (laws, standards, WHO …) ─────────────────────────
+
+model Source {
+  id        String     @id @default(cuid())
+  title     String     @unique
+  type      SourceType
+  publisher String?
+  year      Int?
+  url       String?
+  citation  String?
+  createdAt DateTime   @default(now())
+
+  articles    ArticleSource[]
+  questions   Question[]
+  foods       Food[]
+  ingredients Ingredient[]
+  alerts      Alert[]
+}
+
+// ───────────────────────── Learning hub ─────────────────────────
+
+model Category {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  icon      String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  translations CategoryTranslation[]
+  articles     Article[]
+  questions    Question[]
+}
+
+model CategoryTranslation {
+  id                String            @id @default(cuid())
+  categoryId        String
+  languageCode      String
+  name              String
+  description       String?
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+  category          Category          @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, languageCode])
+}
+
+model Article {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  categoryId    String
+  coverImageUrl String?
+  readMinutes   Int           @default(3)
+  status        ContentStatus @default(DRAFT)
+  createdById   String?
+  publishedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  category     Category             @relation(fields: [categoryId], references: [id])
+  translations ArticleTranslation[]
+  sources      ArticleSource[]
+  reads        ArticleRead[]
+
+  @@index([status, categoryId])
+}
+
+model ArticleTranslation {
+  id                String            @id @default(cuid())
+  articleId         String
+  languageCode      String
+  title             String
+  summary           String
+  body              String // Markdown
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+  article           Article           @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, languageCode])
+}
+
+model ArticleSource {
+  articleId String
+  sourceId  String
+  section   String?
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  source    Source  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, sourceId])
+}
+
+model ArticleRead {
+  userId    String
+  articleId String
+  readAt    DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, articleId])
+}
+
+// ───────────────────────── Quizzes ─────────────────────────
+
+model Question {
+  id            String        @id @default(cuid())
+  categoryId    String
+  type          QuestionType
+  difficulty    Difficulty
+  status        ContentStatus @default(DRAFT)
+  sourceId      String?
+  sourceSection String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  category     Category              @relation(fields: [categoryId], references: [id])
+  source       Source?               @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  translations QuestionTranslation[]
+  options      QuestionOption[]
+  answers      QuizAnswer[]
+
+  @@index([status, categoryId, difficulty])
+}
+
+model QuestionTranslation {
+  id                String            @id @default(cuid())
+  questionId        String
+  languageCode      String
+  prompt            String
+  explanation       String
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+  question          Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, languageCode])
+}
+
+model QuestionOption {
+  id           String                      @id @default(cuid())
+  questionId   String
+  order        Int
+  isCorrect    Boolean
+  question     Question                    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  translations QuestionOptionTranslation[]
+  answers      QuizAnswer[]
+}
+
+/// Verified together with the parent QuestionTranslation.
+model QuestionOptionTranslation {
+  feedback     String?
+  id           String         @id @default(cuid())
+  optionId     String
+  languageCode String
+  text         String
+  option       QuestionOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@unique([optionId, languageCode])
+}
+
+model QuizAttempt {
+  id          String       @id @default(cuid())
+  userId      String?
+  mode        QuizMode     @default(PRACTICE)
+  categoryId  String?
+  difficulty  Difficulty?
+  language    String       @default("en")
+  questionIds String[]
+  score       Int          @default(0)
+  total       Int
+  startedAt   DateTime     @default(now())
+  completedAt DateTime?
+  user        User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers     QuizAnswer[]
+
+  @@index([userId, completedAt])
+}
+
+model QuizAnswer {
+  id         String          @id @default(cuid())
+  attemptId  String
+  questionId String
+  optionId   String?
+  correct    Boolean
+  answeredAt DateTime        @default(now())
+  attempt    QuizAttempt     @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question   Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  option     QuestionOption? @relation(fields: [optionId], references: [id], onDelete: SetNull)
+
+  @@unique([attemptId, questionId])
+}
+
+// ───────────────────────── Food composition & ingredients ─────────────────────────
+
+model Food {
+  id              String   @id @default(cuid())
+  code            String?  @unique // code in the food composition table
+  sourceId        String?
+  group           String?
+  kcalPer100g     Float
+  proteinG        Float?
+  carbsG          Float?
+  fatG            Float?
+  fibreG          Float?
+  sugarG          Float?
+  sodiumMg        Float?
+  defaultPortionG Float
+  portionUnits    Json     @default("[]") // [{label:"1 serving spoon", grams: 60}]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  source Source?    @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  names  FoodName[]
+}
+
+model FoodName {
+  id                String            @id @default(cuid())
+  foodId            String
+  languageCode      String
+  name              String
+  aliases           String[] // stored lowercase
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+  food              Food              @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@unique([foodId, languageCode])
+  @@index([name])
+}
+
+model Ingredient {
+  id         String         @id @default(cuid())
+  key        String         @unique // normalised lowercase name, e.g. "sodium benzoate"
+  eNumber    String?
+  kind       IngredientKind
+  isAllergen Boolean        @default(false)
+  flags      String[] // e.g. ["added_sugar"], ["sodium"], ["saturated_fat"]
+  synonyms   String[] // lowercase alternatives
+  sourceId   String?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  source       Source?                 @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  translations IngredientTranslation[]
+
+  @@index([eNumber])
+}
+
+model IngredientTranslation {
+  id                String            @id @default(cuid())
+  ingredientId      String
+  languageCode      String
+  name              String
+  purpose           String // what it is commonly used for
+  relevance         String // nutritional / health relevance
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+  ingredient        Ingredient        @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+
+  @@unique([ingredientId, languageCode])
+}
+
+/// Ingredients seen on scanned labels that are not yet in the curated list.
+model UnknownIngredient {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  seenCount Int      @default(1)
+  lastSeen  DateTime @default(now())
+  dismissed Boolean  @default(false)
+}
+
+model Scan {
+  id        String   @id @default(cuid())
+  userId    String?
+  type      ScanType
+  imageKey  String? // only stored with explicit user consent
+  provider  String
+  result    Json
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// ───────────────────────── Alerts ─────────────────────────
+
+model Alert {
+  id          String        @id @default(cuid())
+  kind        AlertKind
+  severity    AlertSeverity @default(INFO)
+  status      ContentStatus @default(DRAFT)
+  sourceId    String?
+  sourceName  String
+  sourceUrl   String?
+  issuedAt    DateTime
+  expiresAt   DateTime?
+  productName String?
+  batchInfo   String?
+  region      String?
+  createdById String?
+  publishedAt DateTime?
+  pushSentAt  DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  source       Source?            @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  translations AlertTranslation[]
+  imports      AlertImport[]
+
+  @@index([status, issuedAt])
+}
+
+model AlertTranslation {
+  id                String            @id @default(cuid())
+  alertId           String
+  languageCode      String
+  title             String
+  body              String
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+  alert             Alert             @relation(fields: [alertId], references: [id], onDelete: Cascade)
+
+  @@unique([alertId, languageCode])
+}
+
+/// Official feeds (RSS/Atom) checked on a schedule; items land in a review queue.
+model AlertFeed {
+  id            String        @id @default(cuid())
+  name          String
+  url           String        @unique
+  enabled       Boolean       @default(true)
+  lastFetchedAt DateTime?
+  lastError     String?
+  createdAt     DateTime      @default(now())
+  imports       AlertImport[]
+}
+
+model AlertImport {
+  id           String       @id @default(cuid())
+  feedId       String
+  externalId   String
+  title        String
+  summary      String?
+  url          String?
+  publishedAt  DateTime?
+  status       ImportStatus @default(PENDING)
+  reviewedById String?
+  alertId      String?
+  createdAt    DateTime     @default(now())
+  feed         AlertFeed    @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  alert        Alert?       @relation(fields: [alertId], references: [id], onDelete: SetNull)
+
+  @@unique([feedId, externalId])
+  @@index([status])
+}
+
+// ───────────────────────── Push notifications ─────────────────────────
+
+model PushToken {
+  id           String   @id @default(cuid())
+  userId       String?
+  kind         PushKind
+  token        String   @unique // Expo token, or web-push endpoint
+  platform     String
+  subscription Json? // full web-push subscription
+  language     String   @default("en")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

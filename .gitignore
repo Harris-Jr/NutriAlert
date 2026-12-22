@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.expo/
+web-build/
+.astro/
+*.log
+.env
+.env.*
+!.env.example
+apps/backend/src/generated/
+apps/mobile/ios/
+apps/mobile/android/
+.DS_Store
+coverage/

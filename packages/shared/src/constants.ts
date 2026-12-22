@@ -1,0 +1,78 @@
+/** Languages supported in Phase 1. English is the base language: every
+ * piece of content is written and verified in English first; other
+ * languages are only shown to users once a verified reviewer confirms them. */
+export const BASE_LANGUAGE = 'en' as const;
+
+export const DEFAULT_LANGUAGES = [
+  { code: 'en', name: 'English', nativeName: 'English' },
+  { code: 'bem', name: 'Bemba', nativeName: 'Ichibemba' },
+  { code: 'nya', name: 'Nyanja', nativeName: 'Chinyanja' },
+  { code: 'toi', name: 'Tonga', nativeName: 'Chitonga' },
+] as const;
+
+export type LanguageCode = string;
+
+export const ROLES = ['USER', 'EDITOR', 'TRANSLATOR', 'REVIEWER', 'ADMIN'] as const;
+export type Role = (typeof ROLES)[number];
+
+/** Roles allowed into the admin panel. */
+export const STAFF_ROLES: Role[] = ['EDITOR', 'TRANSLATOR', 'REVIEWER', 'ADMIN'];
+/** Roles allowed to verify content / translations. */
+export const VERIFIER_ROLES: Role[] = ['REVIEWER', 'ADMIN'];
+
+export const TRANSLATION_STATUSES = ['DRAFT', 'PENDING_REVIEW', 'VERIFIED', 'REJECTED'] as const;
+export type TranslationStatus = (typeof TRANSLATION_STATUSES)[number];
+
+export const CONTENT_STATUSES = ['DRAFT', 'IN_REVIEW', 'PUBLISHED', 'ARCHIVED'] as const;
+export type ContentStatus = (typeof CONTENT_STATUSES)[number];
+
+export const DIFFICULTIES = ['EASY', 'MEDIUM', 'HARD'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+export const QUESTION_TYPES = ['MULTIPLE_CHOICE', 'TRUE_FALSE'] as const;
+export type QuestionType = (typeof QUESTION_TYPES)[number];
+
+export const QUIZ_MODES = ['PRACTICE', 'TIMED', 'TRUE_FALSE'] as const;
+export type QuizMode = (typeof QUIZ_MODES)[number];
+
+export const ALERT_KINDS = ['OFFICIAL', 'EDUCATIONAL'] as const;
+export type AlertKind = (typeof ALERT_KINDS)[number];
+
+export const ALERT_SEVERITIES = ['INFO', 'WARNING', 'CRITICAL'] as const;
+export type AlertSeverity = (typeof ALERT_SEVERITIES)[number];
+
+export const SOURCE_TYPES = [
+  'LEGISLATION',
+  'STANDARD',
+  'GUIDELINE',
+  'GOVERNMENT_NOTICE',
+  'FOOD_COMPOSITION_TABLE',
+  'REFERENCE',
+] as const;
+export type SourceType = (typeof SOURCE_TYPES)[number];
+
+export const INGREDIENT_KINDS = [
+  'ADDITIVE',
+  'SWEETENER',
+  'PRESERVATIVE',
+  'COLOUR',
+  'ALLERGEN',
+  'NUTRIENT',
+  'BASE',
+  'OTHER',
+] as const;
+export type IngredientKind = (typeof INGREDIENT_KINDS)[number];
+
+/** Entities whose text can be translated and verified in the admin panel. */
+export const TRANSLATABLE_ENTITIES = [
+  'article',
+  'category',
+  'question',
+  'alert',
+  'ingredient',
+  'food',
+] as const;
+export type TranslatableEntity = (typeof TRANSLATABLE_ENTITIES)[number];
+
+/** Seconds per question in timed challenges. */
+export const TIMED_SECONDS_PER_QUESTION = 20;

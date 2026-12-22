@@ -1,0 +1,37 @@
+{
+  "name": "nutrialert-zambia",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "ai:install": "node scripts/install-ai.mjs",
+    "ai:local": "node scripts/local-ai.mjs",
+    "build:shared": "npm run build -w @nutrialert/shared",
+    "postinstall": "npm run build:shared",
+    "dev:backend": "npm run dev -w @nutrialert/backend",
+    "dev:admin": "npm run dev -w @nutrialert/admin",
+    "dev:landing": "npm run dev -w @nutrialert/landing",
+    "dev:mobile": "npm run start -w @nutrialert/mobile",
+    "build:backend": "npm run build -w @nutrialert/backend",
+    "build:admin": "npm run build -w @nutrialert/admin",
+    "build:landing": "npm run build -w @nutrialert/landing",
+    "build:pwa": "npm run build:web -w @nutrialert/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate -w @nutrialert/backend",
+    "db:seed": "npm run db:seed -w @nutrialert/backend"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "minimatch@11.0.9": "11.0.20"
+  },
+  "devDependencies": {
+    "effect": "3.22.6",
+    "minimatch": "11.0.20"
+  }
+}

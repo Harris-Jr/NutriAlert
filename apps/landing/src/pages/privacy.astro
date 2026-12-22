@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+const CONTACT = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'hello@nutrialert.example';
+---
+
+<Base title="Privacy — NutriAlert Zambia" description="How NutriAlert Zambia handles your data and photos.">
+  <main class="wrap doc">
+    <a href="/" class="back"><BrandLogo variant="horizontal" width={150} eager /></a>
+    <h1>Privacy</h1>
+    <p class="note">
+      Template for the project team. Have it reviewed against Zambia's Data Protection Act, 2021, and fill in the data controller's details,
+      before launch.
+    </p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li>If you create an account: your name (optional), phone number or email address, and preferred language.</li>
+      <li>Your quiz answers and the guides you mark as read, so you can see your progress.</li>
+      <li>The results of label and meal scans.</li>
+      <li>If you turn on alerts: a notification token for your device.</li>
+    </ul>
+
+    <h2>Photos</h2>
+    <p>
+      Photos you scan are sent to our server, analysed, and then deleted. A photo is only kept if you switch on “Save my scan photos” under Settings → Privacy & notifications. Switching it off deletes saved photos.
+    </p>
+    <p>
+      Photos go to the NutriAlert server for analysis. The default setup runs Qwen locally on that server. Staff quiz drafting uses prepared lesson text and does not receive your scans or account details.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>From Settings → Profile you can download all the data we hold about you, or delete your account and all associated data at any time.</p>
+
+    <h2>Not medical advice</h2>
+    <p>NutriAlert provides education. It does not diagnose conditions, prescribe diets or replace a health worker or dietitian.</p>
+
+    <h2>Contact</h2>
+    <p><a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+  </main>
+</Base>
+
+<style>
+  .doc { max-width: 760px; padding-top: 2.5rem; padding-bottom: 5rem; }
+  .back { color: var(--leaf); font-weight: 700; text-decoration: none; }
+  h1 { font-size: 3rem; font-weight: 900; font-stretch: 75%; font-variation-settings: 'wdth' 75; margin: 1rem 0 1.5rem; }
+  h2 { font-size: 1.6rem; font-weight: 800; margin: 2.25rem 0 0.75rem; }
+  p, li { color: var(--ink-soft); }
+  p + p { margin-top: 0.75rem; }
+  ul { padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+  .note { background: var(--maize-soft); border-left: 4px solid var(--maize); padding: 0.9rem 1rem; color: var(--ink); }
+</style>

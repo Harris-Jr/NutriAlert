@@ -1,0 +1,199 @@
+---
+// Self-hosted fonts (bundled at build time, no remote requests):
+// Manrope for marketing headings, Inter for body text.
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/inter/wght.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('nutri-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E9F6EF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09152B" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'MobileApplication',
+        name: 'NutriAlert Zambia',
+        operatingSystem: 'Android, iOS, Web',
+        applicationCategory: 'HealthApplication',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'ZMW' },
+        inLanguage: ['en', 'bem', 'nya', 'toi'],
+        description,
+      })}
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    /* NutriAlert brand palette (palette.json → light). */
+    --leaf: #0b5147; /* primary */
+    --leaf-deep: #083e36;
+    --leaf-soft: #e9f6ef; /* soft mint */
+    --navy: #09152b;
+    --maize: #d9bd78; /* gold: decorative only */
+    --gold-text: #805c16;
+    --maize-soft: #fbf4e3;
+    --zambezi: #1d5a8c;
+    --ink: #101828;
+    --ink-soft: #526071;
+    --paper: #f7faf8; /* background */
+    --surface: #ffffff;
+    --line: #e4ebe8;
+    --focus: #0b5147;
+    --display: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --wrap: 1160px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    interpolate-size: allow-keywords;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    /* Jump links land below the sticky header, not under it. */
+    scroll-padding-top: 96px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+    animation-timing-function: ease;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+    line-height: 1.02;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin: 0;
+  }
+  a {
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: var(--leaf);
+    color: var(--on);
+    padding: 0.5rem 1rem;
+    z-index: 30;
+  }
+</style>
+<style is:global>
+  :root {
+    --on: #fff;
+    --panel: #f6f8f7;
+  }
+  /* palette.json → dark */
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: #f5f7fa;
+    --ink-soft: #a0aec0;
+    --leaf: #65d6b5;
+    --leaf-deep: #8fe3ca;
+    --leaf-soft: #153b38;
+    --paper: #09152b;
+    --surface: #111f36;
+    --on: #09152b;
+    --line: #23334b;
+    --maize: #e5cd91;
+    --gold-text: #e5cd91;
+    --maize-soft: #2e2a1e;
+    --focus: #65d6b5;
+    --panel: #111f36;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --ink: #f5f7fa;
+      --ink-soft: #a0aec0;
+      --leaf: #65d6b5;
+      --leaf-deep: #8fe3ca;
+      --leaf-soft: #153b38;
+      --paper: #09152b;
+      --surface: #111f36;
+      --on: #09152b;
+      --line: #23334b;
+      --maize: #e5cd91;
+      --gold-text: #e5cd91;
+      --maize-soft: #2e2a1e;
+      --focus: #65d6b5;
+      --panel: #111f36;
+    }
+  }
+</style>

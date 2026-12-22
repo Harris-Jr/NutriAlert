@@ -1,0 +1,89 @@
+---
+/**
+ * NutriAlert Zambia logo from the supplied SVG originals (public/brand).
+ *
+ * variant: full | horizontal | stacked | symbol
+ * tone:    'auto'  — light artwork on pale surfaces, dark artwork when the page is in dark mode
+ *          'light' — always the light artwork (pale surface)
+ *          'dark'  — always the dark artwork (navy surface, e.g. the footer)
+ * compact: on screens ≤ `compactBelow` px wide, swap to the horizontal mark so the
+ *          slogans are never shown too small to read (full logo only).
+ *
+ * Intrinsic width/height are always set, so the layout is reserved before the file loads.
+ * Exactly one accessible name ("NutriAlert Zambia") per logo; pass decorative to hide it.
+ */
+interface Props {
+  variant?: 'full' | 'horizontal' | 'stacked' | 'symbol';
+  tone?: 'auto' | 'light' | 'dark';
+  width: number;
+  compactBelow?: number;
+  decorative?: boolean;
+  class?: string;
+  eager?: boolean;
+}
+const { variant = 'horizontal', tone = 'auto', width, compactBelow, decorative = false, class: cls, eager = false } = Astro.props;
+
+const SIZE = {
+  full: [1344, 588],
+  horizontal: [1504, 512],
+  stacked: [860, 840],
+  symbol: [512, 512],
+} as const;
+const file = (v: keyof typeof SIZE, t: 'light' | 'dark') => (v === 'symbol' ? '/brand/symbol.svg' : `/brand/${v}-${t}.svg`);
+const [w, h] = SIZE[variant];
+const height = Math.round((width * h) / w);
+const alt = decorative ? '' : 'NutriAlert Zambia';
+const tones: ('light' | 'dark')[] = tone === 'auto' && variant !== 'symbol' ? ['light', 'dark'] : [tone === 'dark' ? 'dark' : 'light'];
+const compactWidth = Math.min(170, width);
+const compactHeight = Math.round((compactWidth * 512) / 1504);
+---
+
+{
+  tones.map((t) => (
+    <picture class:list={['brand-logo', tone === 'auto' && variant !== 'symbol' && `brand-${t}`, cls]} aria-hidden={decorative ? 'true' : undefined}>
+      {compactBelow && variant === 'full' && (
+        <source media={`(max-width: ${compactBelow}px)`} srcset={file('horizontal', t)} width={compactWidth} height={compactHeight} />
+      )}
+      <img
+        src={file(variant, t)}
+        width={width}
+        height={height}
+        alt={alt}
+        decoding="async"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    </picture>
+  ))
+}
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    flex: none;
+  }
+  .brand-logo img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  /* Auto tone: show the artwork that matches the page theme (display:none also hides it from screen readers). */
+  .brand-dark {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .brand-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .brand-dark {
+    display: inline-flex;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .brand-light {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .brand-dark {
+      display: inline-flex;
+    }
+  }
+</style>

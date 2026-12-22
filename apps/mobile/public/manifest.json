@@ -1,0 +1,43 @@
+{
+  "name": "NutriAlert Zambia",
+  "short_name": "NutriAlert",
+  "description": "Nutrition, food-safety and food-label education for Zambia.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09152B",
+  "theme_color": "#09152B",
+  "lang": "en",
+  "categories": [
+    "health",
+    "education",
+    "food"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "zm.nutrialert.app"
+    }
+  ],
+  "prefer_related_applications": false
+}

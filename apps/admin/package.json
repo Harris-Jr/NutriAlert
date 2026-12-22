@@ -1,0 +1,29 @@
+{
+  "name": "@nutrialert/admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@nutrialert/shared": "1.0.0",
+    "@tanstack/react-query": "^5.108.9",
+    "papaparse": "^5.7.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4"
+  }
+}

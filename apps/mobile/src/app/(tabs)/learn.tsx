@@ -1,0 +1,57 @@
+import { Text } from 'react-native';
+import { Image } from 'expo-image';
+import { router } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Screen, H, Loading, ErrorView, Small } from '@/components/ui';
+import { useTheme } from '@/components/theme';
+import { useI18n } from '@/lib/i18n';
+import { useLessons } from '@/components/Intro';
+import { errorMessage } from '@/lib/api';
+import { PressableScale } from '@/components/motion';
+export default function Learn() {
+  const { C, T } = useTheme(),
+    { t } = useI18n(),
+    { featured, query } = useLessons();
+  return (
+    <Screen edges={[]}>
+      <H level="display">{t('tabs.learn')}</H>
+      {featured ? (
+        <PressableScale
+          accessibilityRole="button"
+          style={{ gap: 15, paddingBottom: 12 }}
+          onPress={() => router.push({ pathname: '/article/[slug]', params: { slug: featured.slug } })}
+        >
+          <Image
+            source={featured.coverImageUrl || require('../../../assets/market.jpg')}
+            style={{ width: '100%', aspectRatio: 1.6, borderRadius: 22 }}
+          />
+          <H>{featured.title}</H>
+          <Text style={[T.heading, { color: C.leaf }]}>{t('nav.start')} →</Text>
+        </PressableScale>
+      ) : query.isLoading ? (
+        <Loading />
+      ) : query.error ? (
+        <ErrorView message={errorMessage(query.error)} onRetry={() => query.refetch()} />
+      ) : (
+        <Small>{t('nav.empty')}</Small>
+      )}
+      {(['topics', 'quiz'] as const).map((route) => (
+        <PressableScale
+          key={route}
+          accessibilityRole="button"
+          onPress={() => router.push(route === 'topics' ? '/topics' : '/quiz')}
+          style={{
+            minHeight: 56,
+            borderTopWidth: 1,
+            borderColor: C.line,
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}
+        >
+          <Text style={[T.body, { flex: 1 }]}>{t(route === 'topics' ? 'nav.browse' : 'nav.games')}</Text>
+          <Ionicons name="chevron-forward" size={19} color={C.inkSoft} />
+        </PressableScale>
+      ))}
+    </Screen>
+  );
+}

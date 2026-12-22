@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NutriAlert Zambia</title>
+    <meta name="description" content="Nutrition, food-safety and food-label education for Zambia." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7FAF8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09152B" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="NutriAlert" />
+    <style id="expo-reset">
+      html, body { height: 100%; background-color: #FFFFFF; overscroll-behavior-y: none; }
+      body { overflow: hidden; margin: 0; }
+      #root { display: flex; height: 100%; flex: 1; }
+      * { -webkit-tap-highlight-color: transparent; }
+      /* No double-tap-zoom delay: taps respond immediately. */
+      html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+      /* Long-pressing a button shouldn't select its label. */
+      [role="button"], [role="tab"], [role="radio"], [role="link"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      input, textarea, select { font-size: 16px; }
+      :focus-visible { outline: 3px solid #F4C542; outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+      /* Launch screen: same as the native splash, shown until the app has loaded. */
+      #launch { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #09152B; transition: opacity 300ms ease; }
+      #launch img { width: min(220px, 56vw); height: auto; aspect-ratio: 860 / 840; }
+      #launch.hide { opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <noscript>NutriAlert needs JavaScript to run.</noscript>
+    <div id="launch" role="img" aria-label="NutriAlert Zambia"><img src="/brand/stacked-dark.svg" width="860" height="840" alt="" /></div>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function (e) { console.warn('Service worker failed', e); });
+        });
+      }
+    </script>
+  </body>
+</html>
