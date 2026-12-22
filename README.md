@@ -70,6 +70,17 @@ Short evidence cards appear on Learn (one of each per day) and under **Learn →
 - **Evidence-bank entries** carry a review note: their sources were matched by topic from the bank's source list and must be confirmed. Entries 1–100 were not in the supplied PDF and can be added the same way when the client sends them.
 - **Translations** use the same translate-and-verify workflow as guides.
 
+## Health worker (clinical) verification
+
+Clinical tools (growth assessments, MUAC, the F-75/F-100 reference) will only open for verified health workers. Clinical access is separate from staff roles: an admin or reviewer does not get it automatically.
+
+1. **The health worker applies** in the app under **Settings → Health worker access**. They need a confirmed phone number or email. They give their name as registered, profession, council (HPCZ or NMCZ), registration number, workplace and, optionally, their practising certificate expiry, and agree to the check.
+2. **An administrator checks** the registration under **Health workers** in the admin: on the council's published register, by contacting the council, or by seeing the current practising certificate. They record which method they used.
+3. **Approval lasts until a set date,** usually the certificate's expiry and never more than 13 months. Practising certificates are renewed yearly, so access is re-checked each year. A rejection or revocation gives the person a reason they can act on.
+4. **Safeguards:** admins can't approve their own request, a new approval replaces older ones, and expiry and revocation take effect on the next request. Every step is in the activity log without the registration details. The person's data export includes their requests. Deleting an account deletes them.
+
+Clinical endpoints are protected with `ClinicalGuard` (`apps/backend/src/clinical/clinical.module.ts`). The app can call `GET /clinical/access` to decide whether to show clinical tools.
+
 ## What's in Phase 1
 
 | Concept feature | Where |

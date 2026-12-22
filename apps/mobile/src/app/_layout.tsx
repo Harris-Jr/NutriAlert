@@ -65,6 +65,7 @@ function Navigator() {
         <Stack.Screen name="about" options={{ title: t('profile.about') }} />
         <Stack.Screen name="topics" options={{ title: t('tabs.learn') }} />
         <Stack.Screen name="facts" options={{ title: t('facts.title') }} />
+        <Stack.Screen name="health-worker" options={{ title: t('clinical.title') }} />
         <Stack.Screen name="fact/[slug]" options={{ title: '' }} />
         <Stack.Screen name="quiz/index" options={{ title: t('tabs.quiz') }} />
         <Stack.Screen name="settings" options={{ title: t('nav.settings') }} />

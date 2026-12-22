@@ -18,6 +18,7 @@ import { LanguagesModule } from './languages/languages.controller.js';
 import { TranslationsModule } from './translations/translations.controller.js';
 import { ContentModule } from './content/content.controller.js';
 import { FactsModule } from './facts/facts.module.js';
+import { ClinicalModule } from './clinical/clinical.module.js';
 import { QuizModule } from './quiz/quiz.controller.js';
 import { FoodsModule } from './foods/foods.controller.js';
 import { IngredientsModule } from './ingredients/ingredients.controller.js';
@@ -47,6 +48,7 @@ import { AdminModule } from './admin/admin.controller.js';
     LanguagesModule,
     ContentModule,
     FactsModule,
+    ClinicalModule,
     QuizModule,
     FoodsModule,
     IngredientsModule,

@@ -244,3 +244,15 @@ export interface FactDto extends Localized {
   sources: SourceRef[];
   verifiedAt: string | null;
 }
+
+export interface ClinicalStatusDto {
+  /** True while a VERIFIED approval is in date. */
+  access: boolean;
+  status: 'NONE' | 'PENDING' | 'VERIFIED' | 'EXPIRED' | 'REJECTED' | 'REVOKED' | 'WITHDRAWN';
+  validUntil: string | null;
+  profession: string | null;
+  regulator: string | null;
+  /** Shown to the applicant when a request is rejected or access is revoked. */
+  reason: string | null;
+  submittedAt: string | null;
+}

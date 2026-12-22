@@ -35,15 +35,20 @@ export class UsersController {
   /** Right of access: everything we hold about the user, as JSON. */
   @Get('export')
   async export(@CurrentUser() u: RequestUser) {
-    const [user, attempts, reads, scans, devices] = await Promise.all([
+    const [user, attempts, reads, scans, devices, clinical] = await Promise.all([
       this.prisma.user.findUniqueOrThrow({ where: { id: u.id } }),
       this.prisma.quizAttempt.findMany({ where: { userId: u.id }, include: { answers: true } }),
       this.prisma.articleRead.findMany({ where: { userId: u.id } }),
       this.prisma.scan.findMany({ where: { userId: u.id } }),
       this.prisma.pushToken.findMany({ where: { userId: u.id }, select: { platform: true, createdAt: true } }),
+      this.prisma.clinicalVerification.findMany({
+        where: { userId: u.id },
+        // Everything the person gave us and the outcome; not which admin decided.
+        omit: { decidedById: true },
+      }),
     ]);
     const { passwordHash: _ignored, ...profile } = user;
-    return { exportedAt: new Date().toISOString(), profile, quizAttempts: attempts, articlesRead: reads, scans, devices };
+    return { exportedAt: new Date().toISOString(), profile, quizAttempts: attempts, articlesRead: reads, scans, devices, healthWorkerVerification: clinical };
   }
 
   /** Right to erasure. */

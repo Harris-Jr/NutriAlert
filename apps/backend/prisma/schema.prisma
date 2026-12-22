@@ -115,6 +115,14 @@ enum FactVerdict {
   CULTURAL_PRACTICE
 }
 
+enum ClinicalStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  REVOKED
+  WITHDRAWN
+}
+
 enum PushKind {
   EXPO
   WEBPUSH
@@ -145,6 +153,7 @@ model User {
   scans         Scan[]
   pushTokens    PushToken[]
   auditLogs     AuditLog[]
+  clinicalVerifications ClinicalVerification[]
 }
 
 model RefreshToken {
@@ -657,6 +666,42 @@ model FactSource {
   source   Source @relation(fields: [sourceId], references: [id], onDelete: Cascade)
 
   @@id([factId, sourceId])
+}
+
+// ───────────────────────── Health worker (clinical) verification ─────────────────────────
+
+/// A request for clinical access. Clinical access is separate from staff roles:
+/// it is granted only after an admin checks the person's registration with their
+/// council (HPCZ or NMCZ) and lasts until the practising certificate expires.
+/// Rows are kept as a history; the newest VERIFIED row in date decides access.
+model ClinicalVerification {
+  id                 String         @id @default(cuid())
+  userId             String
+  /// Name exactly as it appears on the council register.
+  registeredName     String
+  /// MEDICAL_DOCTOR, CLINICAL_OFFICER, NURSE, MIDWIFE, NUTRITIONIST, DIETITIAN or OTHER_HEALTH.
+  profession         String
+  /// HPCZ, NMCZ or OTHER.
+  regulator          String
+  registrationNumber String
+  facility           String
+  district           String?
+  /// Practising certificate expiry the applicant reported.
+  licenceExpiresOn   DateTime?
+  status             ClinicalStatus @default(PENDING)
+  /// How the admin checked: REGISTER, COUNCIL_CONTACT or CERTIFICATE_SEEN.
+  method             String?
+  validUntil         DateTime?
+  decisionNote       String?
+  decidedById        String?
+  decidedAt          DateTime?
+  consentAt          DateTime
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([status, createdAt])
 }
 
 // ───────────────────────── Push notifications ─────────────────────────

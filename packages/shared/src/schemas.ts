@@ -6,6 +6,9 @@ import {
   FACT_KINDS,
   FACT_VERDICTS,
   FACT_AUDIENCES,
+  CLINICAL_PROFESSIONS,
+  CLINICAL_REGULATORS,
+  CLINICAL_CHECK_METHODS,
   DIFFICULTIES,
   INGREDIENT_KINDS,
   QUESTION_TYPES,
@@ -237,3 +240,22 @@ export const factSchema = z.object({
     .array(z.object({ sourceId: z.string(), section: z.string().optional().nullable() }))
     .default([]),
 });
+
+export const clinicalApplicationSchema = z.object({
+  registeredName: z.string().trim().min(3).max(120),
+  profession: z.enum(CLINICAL_PROFESSIONS),
+  regulator: z.enum(CLINICAL_REGULATORS),
+  registrationNumber: z.string().trim().min(3).max(40),
+  facility: z.string().trim().min(3).max(160),
+  district: z.string().trim().max(80).optional().nullable(),
+  licenceExpiresOn: z.iso.date().optional().nullable(),
+  /** The applicant agrees to their registration being checked with the council. */
+  consent: z.literal(true),
+});
+
+export const clinicalDecisionSchema = z.object({
+  method: z.enum(CLINICAL_CHECK_METHODS),
+  validUntil: z.iso.date(),
+  note: z.string().trim().max(500).optional().nullable(),
+});
+export const clinicalReasonSchema = z.object({ reason: z.string().trim().min(5).max(500) });

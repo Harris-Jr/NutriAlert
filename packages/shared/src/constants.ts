@@ -84,3 +84,14 @@ export type FactKind = (typeof FACT_KINDS)[number];
 export const FACT_VERDICTS = ['FALSE', 'NEEDS_CONTEXT', 'TRUE', 'FOOD_SAFETY', 'INSUFFICIENT_EVIDENCE', 'CULTURAL_PRACTICE'] as const;
 export type FactVerdict = (typeof FACT_VERDICTS)[number];
 export const FACT_AUDIENCES = ['PREGNANCY', 'CHILDREN'] as const;
+
+/** Health worker (clinical) verification. */
+export const CLINICAL_PROFESSIONS = ['MEDICAL_DOCTOR', 'CLINICAL_OFFICER', 'NURSE', 'MIDWIFE', 'NUTRITIONIST', 'DIETITIAN', 'OTHER_HEALTH'] as const;
+export type ClinicalProfession = (typeof CLINICAL_PROFESSIONS)[number];
+/** HPCZ: Health Professions Council of Zambia. NMCZ: Nursing and Midwifery Council of Zambia. */
+export const CLINICAL_REGULATORS = ['HPCZ', 'NMCZ', 'OTHER'] as const;
+export type ClinicalRegulator = (typeof CLINICAL_REGULATORS)[number];
+export const CLINICAL_CHECK_METHODS = ['REGISTER', 'COUNCIL_CONTACT', 'CERTIFICATE_SEEN'] as const;
+export type ClinicalCheckMethod = (typeof CLINICAL_CHECK_METHODS)[number];
+/** Longest an approval can last. Practising certificates are renewed yearly. */
+export const CLINICAL_MAX_MONTHS = 13;

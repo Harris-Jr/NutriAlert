@@ -13,6 +13,7 @@ import { AlertEdit, AlertFeeds, Alerts } from './pages/Alerts';
 import { FoodEdit, FoodImport, Foods } from './pages/Foods';
 import { IngredientEdit, Ingredients } from './pages/Ingredients';
 import { Sources } from './pages/Sources';
+import { Clinical } from './pages/Clinical';
 import { UiStrings } from './pages/UiStrings';
 import { Audit, Languages, Users } from './pages/Settings';
 import { BrandLogo } from './components/BrandLogo';
@@ -45,6 +46,7 @@ export function App() {
         <Route path="sources" element={<Sources />} />
         <Route path="ui-strings" element={<UiStrings />} />
         <Route path="users" element={<Users />} />
+        <Route path="health-workers" element={<Clinical />} />
         <Route path="languages" element={<Languages />} />
         <Route path="audit" element={<Audit />} />
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -56,6 +58,13 @@ export function App() {
 function Layout() {
   const { user, logout } = useAuth();
   const queue = useQuery({ queryKey: ['review-queue'], queryFn: () => api<unknown[]>('/admin/translations/queue'), refetchInterval: 60_000 });
+  // Health worker requests waiting for an admin. Only admins can see them.
+  const clinicalQueue = useQuery({
+    queryKey: ['clinical', 'PENDING', 'count'],
+    queryFn: () => api<{ total: number }>('/admin/clinical', { query: { status: 'PENDING', pageSize: 1 } }),
+    enabled: user?.role === 'ADMIN',
+    refetchInterval: 60_000,
+  });
   const link = (to: string, label: string, badge?: number) => (
     <NavLink to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
       {label}
@@ -90,6 +99,7 @@ function Layout() {
         {link('/languages', 'Languages')}
         <p className="nav-group">Admin</p>
         {link('/users', 'People & roles')}
+        {user?.role === 'ADMIN' && link('/health-workers', 'Health workers', clinicalQueue.data?.total)}
         {link('/audit', 'Activity log')}
         <div className="me">
           <span>{user?.name ?? user?.email}</span>

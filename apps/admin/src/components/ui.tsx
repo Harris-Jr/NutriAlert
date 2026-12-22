@@ -24,6 +24,9 @@ const STATUS_TONE: Record<string, string> = {
   DRAFT: 'muted',
   REJECTED: 'bad',
   ARCHIVED: 'muted',
+  REVOKED: 'bad',
+  EXPIRED: 'muted',
+  WITHDRAWN: 'muted',
 };
 
 export function Status({ value }: { value: string }) {

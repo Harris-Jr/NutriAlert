@@ -170,6 +170,22 @@ export default function Settings() {
       {!!error && <Small style={{ color: C.danger }}>{error}</Small>}
       <PressableScale
         accessibilityRole="button"
+        onPress={() => router.push('/health-worker')}
+        style={{
+          flexDirection: 'row',
+          gap: 10,
+          alignItems: 'center',
+          borderTopWidth: 1,
+          borderColor: C.line,
+          minHeight: 60,
+        }}
+      >
+        <Ionicons name="medkit-outline" color={C.leaf} size={21} />
+        <Text style={[T.body, { flex: 1 }]}>{t('clinical.row')}</Text>
+        <Ionicons name="chevron-forward" size={18} color={C.muted} />
+      </PressableScale>
+      <PressableScale
+        accessibilityRole="button"
         onPress={() => router.push('/about')}
         style={{
           flexDirection: 'row',
