@@ -6,7 +6,7 @@ import { DISCLAIMERS, type ArticleDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
-import { R, S, useTheme } from '@/components/theme';
+import { R, S, useTheme, font } from '@/components/theme';
 import { Markdown } from '@/components/Markdown';
 import {
   Button,
@@ -59,7 +59,7 @@ export default function ArticleScreen() {
           />
         )}
       </Row>
-      <Text style={[T.body, { color: C.inkSoft, fontSize: 18, lineHeight: 26 }]}>{a.summary}</Text>
+      <Text style={[T.reading, { color: C.inkSoft, fontSize: 19, lineHeight: 28 }]}>{a.summary}</Text>
       <Markdown source={a.body} />
 
       {a.sources.length > 0 && (
@@ -70,7 +70,7 @@ export default function ArticleScreen() {
               <Text
                 style={[
                   T.small,
-                  { color: C.ink, fontWeight: '600' },
+                  { color: C.ink, ...font('600') },
                   s.url ? { textDecorationLine: 'underline' } : null,
                 ]}
                 onPress={s.url && /^https?:\/\//i.test(s.url) ? () => Linking.openURL(s.url!) : undefined}

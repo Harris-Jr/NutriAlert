@@ -6,7 +6,7 @@ import { Linking, StyleSheet, Text, View } from 'react-native';
 import type { AnswerResultDto, QuizResultDto, QuizStartDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
-import { R, S, useTheme, type Palette } from '@/components/theme';
+import { R, S, useTheme, type Palette, font } from '@/components/theme';
 import { Button, Card, Empty, ErrorView, FallbackNotice, H, Loading, Row, Screen, Small } from '@/components/ui';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Appear, haptic, PressableScale, SPRING } from '@/components/motion';
@@ -214,7 +214,7 @@ export default function QuizPlay() {
                 isWrongPick && { borderColor: C.danger, backgroundColor: C.dangerSoft },
               ]}
             >
-              <Text style={[T.body, { flex: 1, fontWeight: '600' }]}>{o.text}</Text>
+              <Text style={[T.body, { flex: 1, ...font('600') }]}>{o.text}</Text>
               {isCorrect && <Ionicons name="checkmark-circle" size={22} color={C.leaf} />}
               {isWrongPick && <Ionicons name="close-circle" size={22} color={C.danger} />}
               {answer.isPending && chosen === o.id && <Ionicons name="ellipsis-horizontal" size={22} color={C.muted} />}
@@ -274,5 +274,5 @@ const makeStyles = (C: Palette) =>
       backgroundColor: C.white,
     },
     score: { alignItems: 'center', paddingVertical: S.xl, gap: S.sm },
-    scoreBig: { fontSize: 64, fontWeight: '900', color: C.leaf, letterSpacing: -2 },
+    scoreBig: { fontSize: 64, ...font('900'), color: C.leaf, letterSpacing: -2 },
   });

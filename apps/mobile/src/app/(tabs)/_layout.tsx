@@ -197,15 +197,33 @@ function TabBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTa
   const [width, setWidth] = useState(0);
   const count = state.routes.length;
   const slot = width / count;
+  // Scan is the main action, so its icon and selection pill are a little larger.
+  const size = (name: string) => (name === 'scan' ? { w: 78, h: 48, icon: 31 } : { w: 66, h: 40, icon: 25 });
   const x = useSharedValue(0);
+  const w = useSharedValue(66);
+  const h = useSharedValue(40);
   const placed = useRef(false);
   useEffect(() => {
     if (!slot) return;
-    const target = state.index * slot + (slot - 66) / 2;
-    x.value = placed.current ? withSpring(target, SPRING.move) : target;
+    const { w: tw, h: th } = size(state.routes[state.index].name);
+    const target = state.index * slot + (slot - tw) / 2;
+    if (placed.current) {
+      x.value = withSpring(target, SPRING.move);
+      w.value = withSpring(tw, SPRING.move);
+      h.value = withSpring(th, SPRING.move);
+    } else {
+      x.value = target;
+      w.value = tw;
+      h.value = th;
+    }
     placed.current = true;
-  }, [state.index, slot, x]);
-  const pill = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  }, [state.index, slot, x, w, h, state.routes]);
+  const pill = useAnimatedStyle(() => ({
+    width: w.value,
+    height: h.value,
+    top: 31 - h.value / 2,
+    transform: [{ translateX: x.value }],
+  }));
   return (
     <View style={{ backgroundColor: C.paper, paddingBottom: insets.bottom }}>
       <View style={{ width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: '6%' }}>
@@ -218,7 +236,7 @@ function TabBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTa
           <Animated.View
             pointerEvents="none"
             style={[
-              { position: 'absolute', left: 0, top: 11, width: 66, height: 40, borderRadius: 22, backgroundColor: C.pill },
+              { position: 'absolute', left: 0, borderRadius: 24, backgroundColor: C.pill },
               pill,
             ]}
           />
@@ -239,9 +257,9 @@ function TabBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTa
                 const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
                 if (!focused && !event.defaultPrevented) navigateToTab(route.key);
               }}
-              style={{ flex: 1, height: 44, alignItems: 'center', justifyContent: 'center' }}
+              style={{ flex: 1, height: route.name === 'scan' ? 52 : 44, alignItems: 'center', justifyContent: 'center' }}
             >
-              <Ionicons name={focused ? solid : outline} size={25} color={focused ? C.ink : C.inkSoft} />
+              <Ionicons name={focused ? solid : outline} size={size(route.name).icon} color={focused ? C.ink : C.inkSoft} />
             </PressableScale>
           );
         })}

@@ -7,7 +7,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { I18nProvider, useI18n } from '@/lib/i18n';
 import { QueryProvider } from '@/lib/query';
-import { useTheme, ThemeProvider } from '@/components/theme';
+import { useTheme, ThemeProvider, font, FONT_FILES } from '@/components/theme';
+import { useFonts } from 'expo-font';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 // Fade the native splash out instead of cutting to the first screen.
@@ -26,13 +27,18 @@ function hideWebLaunch() {
 
 function Navigator() {
   const { C, dark } = useTheme();
-  const { ready } = useAuth();
+  const { ready: authReady } = useAuth();
   const { t } = useI18n();
+  // Fonts ship inside the app, so this resolves almost at once. If loading ever
+  // fails, carry on with the system font rather than holding the splash.
+  const [fontsLoaded, fontError] = useFonts(FONT_FILES);
+  const ready = authReady && (fontsLoaded || !!fontError);
   useEffect(() => {
     if (!ready) return;
     void SplashScreen.hideAsync().catch(() => undefined);
     hideWebLaunch();
   }, [ready]);
+  if (!fontsLoaded && !fontError) return null;
 
   return (
     <>
@@ -41,7 +47,7 @@ function Navigator() {
         screenOptions={{
           headerStyle: { backgroundColor: C.paper },
           headerTintColor: C.leaf,
-          headerTitleStyle: { color: C.ink, fontWeight: '700' },
+          headerTitleStyle: { color: C.ink, ...font('700') },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: C.paper },
           headerBackTitle: t('common.back'),

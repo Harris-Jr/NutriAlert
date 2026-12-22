@@ -6,7 +6,7 @@ import type { ProgressDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
-import { R, S, useTheme, type Palette } from '@/components/theme';
+import { R, S, useTheme, type Palette, font } from '@/components/theme';
 import { Button, Card, H, Row, Screen, Small, Stat, Tag, type IconName } from '@/components/ui';
 import { PressableScale } from '@/components/motion';
 
@@ -158,7 +158,7 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    avatarText: { color: C.onLeaf, fontWeight: '800', fontSize: 20 },
+    avatarText: { color: C.onLeaf, ...font('800'), fontSize: 20 },
     bar: { height: 6, backgroundColor: C.line, borderRadius: 3, overflow: 'hidden' },
     barFill: { height: 6 },
     link: {

@@ -5,7 +5,7 @@ import type { AuthTokens } from '@nutrialert/shared';
 import { api, ApiError, errorMessage } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
-import { S, useTheme } from '@/components/theme';
+import { S, useTheme, font } from '@/components/theme';
 import { Button, Card, Chip, Field, H, Row, Screen, Small } from '@/components/ui';
 import { BrandLogo } from '@/components/BrandLogo';
 
@@ -271,7 +271,7 @@ function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
   const { C, T } = useTheme();
   return (
     <Pressable onPress={onPress} accessibilityRole="link" hitSlop={8}>
-      <Text style={[T.small, { color: C.leaf, fontWeight: '700' }]}>{label}</Text>
+      <Text style={[T.small, { color: C.leaf, ...font('700') }]}>{label}</Text>
     </Pressable>
   );
 }

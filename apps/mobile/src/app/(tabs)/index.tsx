@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Screen, H, Button, Small } from '@/components/ui';
-import { useTheme } from '@/components/theme';
+import { useTheme, font } from '@/components/theme';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { useLessons } from '@/components/Intro';
@@ -45,7 +45,7 @@ export default function Home() {
             style={{ width: 68, height: 56, borderRadius: 14 }}
           />
           <View style={{ flex: 1 }}>
-            <Text numberOfLines={2} style={[T.body, { fontWeight: '600' }]}>
+            <Text numberOfLines={2} style={[T.body, { ...font('600') }]}>
               {featured?.title || t('nav.browse')}
             </Text>
             {featured && <Small>{t('common.minutes', { n: featured.readMinutes })}</Small>}

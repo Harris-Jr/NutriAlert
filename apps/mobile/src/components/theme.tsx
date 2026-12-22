@@ -59,23 +59,61 @@ const night: Palette = {
   gold: '#E5CD91',
   goldText: '#E5CD91',
 };
-/** Inter for app text when the device has it; otherwise the platform system font. */
-const fontFamily = Platform.select({
-  web: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-  default: undefined,
-});
+/**
+ * Two bundled typefaces: a serif (Source Serif 4)
+ * for headlines and reading text, and Inter for interface text. Both ship with
+ * the app (SIL Open Font License), so native and web look the same and nothing
+ * is fetched at runtime. React Native needs one family name per weight, so
+ * weights are chosen through font() rather than fontWeight.
+ */
+export const FONT_FILES = {
+  Inter_400Regular: require('@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'),
+  Inter_500Medium: require('@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf'),
+  Inter_600SemiBold: require('@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf'),
+  Inter_700Bold: require('@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf'),
+  Inter_800ExtraBold: require('@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.ttf'),
+  SourceSerif4_400Regular: require('@expo-google-fonts/source-serif-4/400Regular/SourceSerif4_400Regular.ttf'),
+  SourceSerif4_600SemiBold: require('@expo-google-fonts/source-serif-4/600SemiBold/SourceSerif4_600SemiBold.ttf'),
+  SourceSerif4_700Bold: require('@expo-google-fonts/source-serif-4/700Bold/SourceSerif4_700Bold.ttf'),
+};
+type Weight = '400' | '500' | '600' | '700' | '800' | '900';
+const SANS: Record<Weight, string> = {
+  '400': 'Inter_400Regular',
+  '500': 'Inter_500Medium',
+  '600': 'Inter_600SemiBold',
+  '700': 'Inter_700Bold',
+  '800': 'Inter_800ExtraBold',
+  '900': 'Inter_800ExtraBold',
+};
+const SERIF: Record<Weight, string> = {
+  '400': 'SourceSerif4_400Regular',
+  '500': 'SourceSerif4_400Regular',
+  '600': 'SourceSerif4_600SemiBold',
+  '700': 'SourceSerif4_700Bold',
+  '800': 'SourceSerif4_700Bold',
+  '900': 'SourceSerif4_700Bold',
+};
+const fallback = Platform.select({ web: ', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', default: '' });
+const serifFallback = Platform.select({ web: ', Georgia, "Times New Roman", serif', default: '' });
+/** Font family for a weight. Use instead of fontWeight so native picks the right file. */
+export function font(weight: Weight = '400', family: 'sans' | 'serif' = 'sans') {
+  return family === 'serif'
+    ? { fontFamily: SERIF[weight] + serifFallback }
+    : { fontFamily: SANS[weight] + fallback };
+}
 export const S = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
 export const R = { sm: 6, md: 16, lg: 22, pill: 999 } as const;
 
 const typography = (C: Palette) => ({
-  // fontFamily is only set on the web; native uses the system font (Inter isn't bundled).
-  display: { fontFamily, fontSize: 30, lineHeight: 34, fontWeight: '800' as const, letterSpacing: -0.6, color: C.ink },
-  title: { fontFamily, fontSize: 22, lineHeight: 28, fontWeight: '800' as const, letterSpacing: -0.3, color: C.ink },
-  heading: { fontFamily, fontSize: 17, lineHeight: 22, fontWeight: '700' as const, letterSpacing: -0.2, color: C.ink },
-  body: { fontFamily, fontSize: 16, lineHeight: 24, color: C.ink },
-  small: { fontFamily, fontSize: 14, lineHeight: 20, letterSpacing: 0.1, color: C.inkSoft },
-  tiny: { fontFamily, fontSize: 12, lineHeight: 16, letterSpacing: 0.2, color: C.muted },
+  // Serif for headlines and long reading text; Inter for everything you tap or scan.
+  display: { ...font('600', 'serif'), fontSize: 32, lineHeight: 38, letterSpacing: -0.5, color: C.ink },
+  title: { ...font('600', 'serif'), fontSize: 24, lineHeight: 30, letterSpacing: -0.3, color: C.ink },
+  heading: { ...font('600'), fontSize: 17, lineHeight: 22, letterSpacing: -0.2, color: C.ink },
+  body: { ...font('400'), fontSize: 16, lineHeight: 24, color: C.ink },
+  reading: { ...font('400', 'serif'), fontSize: 18, lineHeight: 28, color: C.ink },
+  small: { ...font('400'), fontSize: 14, lineHeight: 20, letterSpacing: 0.1, color: C.inkSoft },
+  tiny: { ...font('400'), fontSize: 12, lineHeight: 16, letterSpacing: 0.2, color: C.muted },
 });
 
 export const MAX_WIDTH = 680;

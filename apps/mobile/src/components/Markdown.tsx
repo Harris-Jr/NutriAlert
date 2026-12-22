@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
-import { S, useTheme } from './theme';
+import { S, font, useTheme } from './theme';
 
 /**
  * Small Markdown renderer for guides: headings (##), bullet lists (-),
@@ -45,10 +45,10 @@ function renderBlock(block: string, i: number, { C, T }: Pick<ReturnType<typeof 
           const numbered = l.match(/^\s*(\d+)\.\s/);
           return (
             <View key={j} style={{ flexDirection: 'row', gap: S.sm }}>
-              <Text style={[T.body, { color: C.leaf, fontWeight: '800', minWidth: 18 }]}>
+              <Text style={[T.reading, { color: C.leaf, ...font('700'), minWidth: 18 }]}>
                 {numbered ? `${numbered[1]}.` : '•'}
               </Text>
-              <Text style={[T.body, { flex: 1 }]}>{inline(l.replace(/^\s*([-*]|\d+\.)\s/, ''))}</Text>
+              <Text style={[T.reading, { flex: 1 }]}>{inline(l.replace(/^\s*([-*]|\d+\.)\s/, ''))}</Text>
             </View>
           );
         })}
@@ -56,7 +56,7 @@ function renderBlock(block: string, i: number, { C, T }: Pick<ReturnType<typeof 
     );
   }
   return (
-    <Text key={i} style={T.body}>
+    <Text key={i} style={T.reading}>
       {inline(lines.join(' '))}
     </Text>
   );
@@ -65,7 +65,7 @@ function renderBlock(block: string, i: number, { C, T }: Pick<ReturnType<typeof 
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith('**') && part.endsWith('**') ? (
-      <Text key={i} style={{ fontWeight: '800' }}>
+      <Text key={i} style={font('700', 'serif')}>
         {part.slice(2, -2)}
       </Text>
     ) : (

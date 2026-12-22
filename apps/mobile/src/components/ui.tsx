@@ -16,7 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { haptic, PressableScale, SPRING } from './motion';
-import { MAX_WIDTH, R, S, useTheme, type Palette } from './theme';
+import { MAX_WIDTH, R, S, useTheme, type Palette, font } from './theme';
 import { useI18n } from '@/lib/i18n';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -214,7 +214,7 @@ export function Field(props: TextInputProps & { label: string; error?: string })
   const [focused, setFocused] = useState(false);
   return (
     <View style={{ gap: S.xs }}>
-      <Text style={[T.small, { color: C.ink, fontWeight: '600' }]}>{label}</Text>
+      <Text style={[T.small, { color: C.ink, ...font('600') }]}>{label}</Text>
       <TextInput
         placeholderTextColor={C.muted}
         style={[styles.input, focused && { borderColor: C.leaf }, error ? { borderColor: C.danger } : null, style]}
@@ -423,7 +423,7 @@ const buildStyles = (C: Palette) =>
       gap: S.sm,
       borderWidth: 1.5,
     },
-    buttonText: { flexShrink: 1, textAlign: 'center', fontSize: 16, fontWeight: '700' },
+    buttonText: { flexShrink: 1, textAlign: 'center', fontSize: 16, ...font('700') },
     chip: {
       paddingHorizontal: S.md,
       paddingVertical: S.sm,
@@ -432,7 +432,7 @@ const buildStyles = (C: Palette) =>
       borderColor: C.line,
       backgroundColor: C.white,
     },
-    chipText: { fontSize: 14, fontWeight: '600', color: C.ink },
+    chipText: { fontSize: 14, ...font('600'), color: C.ink },
     tag: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -442,7 +442,7 @@ const buildStyles = (C: Palette) =>
       borderRadius: R.sm,
       alignSelf: 'flex-start',
     },
-    tagText: { fontSize: 12, fontWeight: '700' },
+    tagText: { fontSize: 12, ...font('700') },
     input: {
       minHeight: 50,
       borderWidth: 1.5,

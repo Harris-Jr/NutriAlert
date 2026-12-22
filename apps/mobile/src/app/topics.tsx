@@ -6,7 +6,7 @@ import type { ArticleSummaryDto, CategoryDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
-import { R, S, useTheme, type Palette } from '@/components/theme';
+import { R, S, useTheme, type Palette, font } from '@/components/theme';
 import { ErrorView, H, Loading, Screen, Small, type IconName } from '@/components/ui';
 import { ArticleRow } from '@/components/ArticleRow';
 import { PressableScale } from '@/components/motion';
@@ -64,7 +64,7 @@ export default function LearnScreen() {
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
-    brand: { color: C.leaf, fontWeight: '800', fontSize: 14 },
+    brand: { color: C.leaf, ...font('800'), fontSize: 14 },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: S.sm },
     topic: {
       flexBasis: '47%',

@@ -3,7 +3,7 @@ import { Linking, Text, View, useWindowDimensions } from 'react-native';
 import type { SourceRef } from '@nutrialert/shared';
 import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
-import { S, useTheme } from '@/components/theme';
+import { S, useTheme, font } from '@/components/theme';
 import { Card, Disclaimer, Screen, Small } from '@/components/ui';
 import { BrandLogo } from '@/components/BrandLogo';
 
@@ -24,7 +24,7 @@ export default function About() {
           <Text
             style={[
               T.body,
-              { fontWeight: '600' },
+              { ...font('600') },
               s.url ? { color: C.zambezi, textDecorationLine: 'underline' } : null,
             ]}
             onPress={s.url && /^https?:\/\//i.test(s.url) ? () => Linking.openURL(s.url!) : undefined}

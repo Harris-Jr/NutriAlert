@@ -8,7 +8,7 @@ import type { FoodMatch, FoodScanResultDto } from '@nutrialert/shared';
 import { api } from '@/lib/api';
 import { scanStore, useScanStore } from '@/lib/scan-store';
 import { useI18n } from '@/lib/i18n';
-import { R, S, useTheme, type Palette } from '@/components/theme';
+import { R, S, useTheme, type Palette, font } from '@/components/theme';
 import { Button, Card, Chip, Disclaimer, Empty, Row, Screen, Small, Tag } from '@/components/ui';
 import { haptic, PressableScale } from '@/components/motion';
 
@@ -123,7 +123,7 @@ export default function MealResult() {
           )}
 
           <PressableScale onPress={() => setPicking(picking === l.key ? null : l.key)} accessibilityRole="button">
-            <Text style={[T.small, { color: C.leaf, fontWeight: '700' }]}>{t('scan.notThis')}</Text>
+            <Text style={[T.small, { color: C.leaf, ...font('700') }]}>{t('scan.notThis')}</Text>
           </PressableScale>
           {picking === l.key && (
             <FoodPicker
@@ -238,7 +238,7 @@ function FoodPicker({ suggestions, onPick }: { suggestions: FoodMatch[]; onPick:
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: R.md, backgroundColor: C.line },
-    total: { fontSize: 44, fontWeight: '900', color: C.leafDark, letterSpacing: -1 },
+    total: { fontSize: 44, ...font('900'), color: C.leafDark, letterSpacing: -1 },
     step: {
       width: 44,
       height: 44,

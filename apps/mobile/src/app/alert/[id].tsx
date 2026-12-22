@@ -4,7 +4,7 @@ import { Linking, Text, View } from 'react-native';
 import type { AlertDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
-import { S, useTheme } from '@/components/theme';
+import { S, useTheme, font } from '@/components/theme';
 import { Card, ErrorView, FallbackNotice, H, Loading, Row, Screen, Small, Tag } from '@/components/ui';
 
 export default function AlertDetail() {
@@ -44,7 +44,7 @@ export default function AlertDetail() {
             .map(([k, v]) => (
               <View key={k} style={{ gap: 2 }}>
                 <Small>{k}</Small>
-                <Text style={[T.body, { fontWeight: '600' }]}>{v}</Text>
+                <Text style={[T.body, { ...font('600') }]}>{v}</Text>
               </View>
             ))}
         </Card>

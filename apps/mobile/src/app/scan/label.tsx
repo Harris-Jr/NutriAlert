@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { IngredientExplanation, NutritionPanel } from '@nutrialert/shared';
 import { useScanStore } from '@/lib/scan-store';
 import { useI18n } from '@/lib/i18n';
-import { R, S, useTheme, type Palette } from '@/components/theme';
+import { R, S, useTheme, type Palette, font } from '@/components/theme';
 import { Button, Card, Disclaimer, Empty, H, Row, Screen, Small, Tag } from '@/components/ui';
 import { Appear, PressableScale } from '@/components/motion';
 
@@ -84,7 +84,7 @@ export default function LabelResult() {
           <Text style={T.heading}>{t('scan.dateMarks')}</Text>
           {label.dateMarks.map((d) => (
             <Text key={d.type + d.value} style={T.body}>
-              <Text style={{ fontWeight: '700' }}>{d.type}:</Text> {d.value}
+              <Text style={{ ...font('700') }}>{d.type}:</Text> {d.value}
             </Text>
           ))}
         </Card>
@@ -111,7 +111,7 @@ function IngredientRow({ i }: { i: IngredientExplanation }) {
       style={styles.ingredient}
     >
       <Row style={{ justifyContent: 'space-between' }}>
-        <Text style={[T.body, { fontWeight: '600', flex: 1 }]}>
+        <Text style={[T.body, { ...font('600'), flex: 1 }]}>
           {i.name}
           {i.eNumber ? <Text style={{ color: C.muted }}> ({i.eNumber})</Text> : null}
         </Text>
@@ -162,7 +162,7 @@ function Nutrition({ n }: { n: NutritionPanel }) {
         .map(([k, v, u]) => (
           <Row key={k} style={styles.nrow}>
             <Text style={[T.small, { color: C.ink, flex: 1 }]}>{k}</Text>
-            <Text style={[T.small, { color: C.ink, fontWeight: '700' }]}>
+            <Text style={[T.small, { color: C.ink, ...font('700') }]}>
               {v} {u}
             </Text>
           </Row>
