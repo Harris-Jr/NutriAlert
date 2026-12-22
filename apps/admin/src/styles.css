@@ -261,3 +261,32 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(46, 107, 
   .brand .brand-symbol { display: inline-flex; }
 }
 .brand .brand-symbol { display: none; }
+
+/* Myths & facts: bulk review */
+.bulk-bar {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 6px 18px rgba(9, 21, 43, 0.08);
+}
+.bulk-bar > span { margin-right: auto; }
+.table .check { width: 2.25rem; }
+.table .check input { width: 1.05rem; height: 1.05rem; accent-color: var(--leaf); }
+.notice.info {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--subtle);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  max-width: 72ch;
+}

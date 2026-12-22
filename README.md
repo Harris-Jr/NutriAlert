@@ -60,6 +60,16 @@ Run `npm run build:shared` and `npm run db:seed` with your database and seed cre
 
 Re-running the seed adds missing items without overwriting editor changes or changing existing publication states. On older databases, archive outdated sample items in the admin console. Turning preview off does not remove existing preview data. Use separate production and demo databases.
 
+## Myths & facts ("Did you know?" and "Myth Buster")
+
+Short evidence cards appear on Learn (one of each per day) and under **Learn → Myths & facts**. They will also feed the thrice-weekly reminders.
+
+- **Where the content lives:** `apps/backend/prisma/seed-data/facts.json`. Nothing is written into the app code. It holds 200 entries from the client's Food Myths & Evidence Bank (EB-101 to EB-300) and 44 entries researched for launch, each with its sources.
+- **Adding more:** append entries to the JSON file and run `npm run db:seed`, or create cards in the admin under **Myths & facts**. The seed only adds new cards (matched by `slug`), so a reviewer's edits are never overwritten.
+- **Review before publishing:** seeded cards start as *in review* (or as published previews when `SEED_PREVIEW=true` on a demo database). A reviewer checks each card against its sources. They can publish one at a time or select several and choose **Approve English and publish**, which records each approval in the activity log. A card with no source cannot be published.
+- **Evidence-bank entries** carry a review note: their sources were matched by topic from the bank's source list and must be confirmed. Entries 1–100 were not in the supplied PDF and can be added the same way when the client sends them.
+- **Translations** use the same translate-and-verify workflow as guides.
+
 ## What's in Phase 1
 
 | Concept feature | Where |

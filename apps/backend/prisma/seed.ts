@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, type IngredientKind } from '../src/generated/prisma/client.js';
 import { DEFAULT_LANGUAGES, UI_STRINGS_EN } from '@nutrialert/shared';
+import { readFileSync } from 'node:fs';
 
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 const now = new Date();
@@ -563,7 +564,62 @@ async function main() {
       },
     },
   });
+  await seedFacts({ preview, publication, createdById: admin.id });
   console.log(`Seed complete. Admin: ${email}`);
+}
+
+/**
+ * "Did you know?" and "Myth Buster" cards from prisma/seed-data/facts.json:
+ * the client's evidence bank plus entries researched for launch. Cards are only
+ * created, never overwritten, so reviewer edits survive a re-seed. To add more,
+ * append to the JSON file (or create them in the admin) and run the seed again.
+ */
+interface SeedSource { title: string; type: 'GUIDELINE' | 'REFERENCE' | 'LEGISLATION' | 'STANDARD'; publisher?: string; year?: number; url?: string }
+interface SeedFact {
+  slug: string; kind: 'DID_YOU_KNOW' | 'MYTH_BUSTER'; verdict: string | null; context: string | null; topic: string | null;
+  audience: string | null; refCode: string | null; origin: string; reviewNote: string; title: string; body: string;
+  detail: string | null; sources: string[]; section?: string | null;
+}
+async function seedFacts(opts: { preview: boolean; publication: 'PUBLISHED' | 'IN_REVIEW'; createdById: string }) {
+  const data = JSON.parse(readFileSync(new URL('./seed-data/facts.json', import.meta.url), 'utf8')) as {
+    sources: Record<string, SeedSource>;
+    facts: SeedFact[];
+  };
+  const sourceIds: Record<string, string> = {};
+  for (const [key, s] of Object.entries(data.sources)) {
+    const row = await prisma.source.upsert({
+      where: { title: s.title },
+      create: { title: s.title, type: s.type, publisher: s.publisher ?? null, year: s.year ?? null, url: s.url ?? null },
+      update: {},
+    });
+    sourceIds[key] = row.id;
+  }
+  const existing = new Set((await prisma.fact.findMany({ select: { slug: true } })).map((f) => f.slug));
+  let created = 0;
+  for (const f of data.facts) {
+    if (existing.has(f.slug)) continue;
+    await prisma.fact.create({
+      data: {
+        slug: f.slug,
+        kind: f.kind,
+        verdict: f.verdict as never,
+        context: f.context,
+        topic: f.topic,
+        audience: f.audience,
+        refCode: f.refCode,
+        origin: f.origin,
+        reviewNote: f.reviewNote,
+        status: opts.publication,
+        publishedAt: opts.preview ? now : null,
+        createdById: opts.createdById,
+        sources: { create: f.sources.map((key) => ({ sourceId: sourceIds[key], section: f.section ?? null })) },
+        // Text arrives unreviewed. A reviewer verifies it in the admin before it is published for real.
+        translations: { create: { languageCode: 'en', title: f.title, body: f.body, detail: f.detail, status: 'PENDING_REVIEW' } },
+      },
+    });
+    created++;
+  }
+  console.log(`Facts: ${created} new, ${data.facts.length - created} already present.`);
 }
 
 main()

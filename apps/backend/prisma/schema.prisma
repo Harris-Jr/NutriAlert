@@ -101,6 +101,20 @@ enum ScanType {
   FOOD
 }
 
+enum FactKind {
+  DID_YOU_KNOW
+  MYTH_BUSTER
+}
+
+enum FactVerdict {
+  FALSE
+  NEEDS_CONTEXT
+  TRUE
+  FOOD_SAFETY
+  INSUFFICIENT_EVIDENCE
+  CULTURAL_PRACTICE
+}
+
 enum PushKind {
   EXPO
   WEBPUSH
@@ -216,6 +230,7 @@ model Source {
   foods       Food[]
   ingredients Ingredient[]
   alerts      Alert[]
+  facts       FactSource[]
 }
 
 // ───────────────────────── Learning hub ─────────────────────────
@@ -579,6 +594,69 @@ model AlertImport {
 
   @@unique([feedId, externalId])
   @@index([status])
+}
+
+// ───────────────────────── Did you know? / Myth Buster ─────────────────────────
+
+/// Short evidence cards for Learn and the thrice-weekly reminders. Seeded from
+/// prisma/seed-data/facts.json and reviewed in the admin before publishing.
+model Fact {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  kind        FactKind
+  verdict     FactVerdict?
+  /// Where the belief is documented (e.g. "Zambia", "Ghana"); never a whole tribe without evidence.
+  context     String?
+  topic       String?
+  /// PREGNANCY, CHILDREN or null for everyone.
+  audience    String?
+  /// Reference in the client's evidence bank, e.g. EB-101.
+  refCode     String?
+  /// CLIENT (evidence bank), RESEARCH (added for launch) or STAFF (written in the admin).
+  origin      String        @default("STAFF")
+  status      ContentStatus @default(DRAFT)
+  reviewNote  String?
+  createdById String?
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  translations FactTranslation[]
+  sources      FactSource[]
+
+  @@index([status, kind])
+}
+
+model FactTranslation {
+  id                String            @id @default(cuid())
+  factId            String
+  languageCode      String
+  /// The fact, or the myth as people say it.
+  title             String
+  /// What the evidence says.
+  body              String
+  /// Optional supporting detail, e.g. the nutrients involved.
+  detail            String?
+  status            TranslationStatus @default(DRAFT)
+  machineTranslated Boolean           @default(false)
+  translatedById    String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  reviewNote        String?
+  updatedAt         DateTime          @updatedAt
+  fact              Fact              @relation(fields: [factId], references: [id], onDelete: Cascade)
+
+  @@unique([factId, languageCode])
+}
+
+model FactSource {
+  factId   String
+  sourceId String
+  section  String?
+  fact     Fact   @relation(fields: [factId], references: [id], onDelete: Cascade)
+  source   Source @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@id([factId, sourceId])
 }
 
 // ───────────────────────── Push notifications ─────────────────────────

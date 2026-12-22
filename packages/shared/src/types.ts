@@ -229,3 +229,18 @@ export interface Paginated<T> {
   page: number;
   pageSize: number;
 }
+
+export interface FactDto extends Localized {
+  id: string;
+  slug: string;
+  kind: 'DID_YOU_KNOW' | 'MYTH_BUSTER';
+  verdict: 'FALSE' | 'NEEDS_CONTEXT' | 'TRUE' | 'FOOD_SAFETY' | 'INSUFFICIENT_EVIDENCE' | 'CULTURAL_PRACTICE' | null;
+  context: string | null;
+  topic: string | null;
+  audience: string | null;
+  title: string;
+  body: string;
+  detail: string | null;
+  sources: SourceRef[];
+  verifiedAt: string | null;
+}

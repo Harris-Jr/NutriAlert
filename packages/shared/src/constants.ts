@@ -71,8 +71,16 @@ export const TRANSLATABLE_ENTITIES = [
   'alert',
   'ingredient',
   'food',
+  'fact',
 ] as const;
 export type TranslatableEntity = (typeof TRANSLATABLE_ENTITIES)[number];
 
 /** Seconds per question in timed challenges. */
 export const TIMED_SECONDS_PER_QUESTION = 20;
+
+/** "Did you know?" facts and "Myth Buster" cards. */
+export const FACT_KINDS = ['DID_YOU_KNOW', 'MYTH_BUSTER'] as const;
+export type FactKind = (typeof FACT_KINDS)[number];
+export const FACT_VERDICTS = ['FALSE', 'NEEDS_CONTEXT', 'TRUE', 'FOOD_SAFETY', 'INSUFFICIENT_EVIDENCE', 'CULTURAL_PRACTICE'] as const;
+export type FactVerdict = (typeof FACT_VERDICTS)[number];
+export const FACT_AUDIENCES = ['PREGNANCY', 'CHILDREN'] as const;

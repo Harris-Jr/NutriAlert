@@ -117,8 +117,8 @@ export class ContentService {
   }
 
   /** Publishing requires a verified English version. */
-  async assertPublishable(kind: 'article' | 'question' | 'alert', id: string) {
-    const model = { article: 'articleTranslation', question: 'questionTranslation', alert: 'alertTranslation' }[kind];
+  async assertPublishable(kind: 'article' | 'question' | 'alert' | 'fact', id: string) {
+    const model = { article: 'articleTranslation', question: 'questionTranslation', alert: 'alertTranslation', fact: 'factTranslation' }[kind];
     const key = `${kind}Id`;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const en = await (this.prisma as any)[model].findUnique({ where: { [`${key}_languageCode`]: { [key]: id, languageCode: 'en' } } });

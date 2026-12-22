@@ -68,6 +68,15 @@ const REGISTRY: Record<TranslatableEntity, EntityDef> = {
     titleField: 'name',
     hasPublishStatus: false,
   },
+  fact: {
+    model: 'factTranslation',
+    parentKey: 'factId',
+    parentModel: 'fact',
+    fields: ['title', 'body', 'detail'],
+    required: ['title', 'body'],
+    titleField: 'title',
+    hasPublishStatus: true,
+  },
   food: {
     model: 'foodName',
     parentKey: 'foodId',

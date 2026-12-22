@@ -7,6 +7,7 @@ import { Dashboard } from './pages/Dashboard';
 import { ReviewQueue } from './pages/ReviewQueue';
 import { ArticleEdit, Articles } from './pages/Articles';
 import { Categories } from './pages/Categories';
+import { FactEdit, Facts } from './pages/Facts';
 import { QuestionEdit, QuestionImport, Questions } from './pages/Questions';
 import { AlertEdit, AlertFeeds, Alerts } from './pages/Alerts';
 import { FoodEdit, FoodImport, Foods } from './pages/Foods';
@@ -28,6 +29,8 @@ export function App() {
         <Route path="articles" element={<Articles />} />
         <Route path="articles/:id" element={<ArticleEdit />} />
         <Route path="categories" element={<Categories />} />
+        <Route path="facts" element={<Facts />} />
+        <Route path="facts/:id" element={<FactEdit />} />
         <Route path="questions" element={<Questions />} />
         <Route path="questions/import" element={<QuestionImport />} />
         <Route path="questions/:id" element={<QuestionEdit />} />
@@ -74,6 +77,7 @@ function Layout() {
         {link('/articles', 'Guides')}
         {link('/categories', 'Topics')}
         {link('/questions', 'Question bank')}
+        {link('/facts', 'Myths & facts')}
         <p className="nav-group">Scanning</p>
         {link('/foods', 'Food table')}
         {link('/ingredients', 'Ingredients')}

@@ -1,0 +1,4463 @@
+{
+ "sources": {
+  "healthyDiet": {
+   "title": "WHO Healthy Diet Fact Sheet",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+  },
+  "fiveKeys": {
+   "title": "WHO Five Keys to Safer Food",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/docs/default-source/food-safety/five-keys-to-safer-food-poster/5keys-en.pdf"
+  },
+  "fbdg": {
+   "title": "Zambia Food-Based Dietary Guidelines: Technical Recommendations 2021",
+   "type": "GUIDELINE",
+   "publisher": "Ministry of Agriculture, Zambia and FAO",
+   "year": 2021,
+   "url": "https://openknowledge.fao.org/items/8a91e104-e4da-4bac-bf1f-364f0bf5e454"
+  },
+  "chawama": {
+   "title": "Cultural and health beliefs of pregnant women in Zambia regarding pregnancy and child birth",
+   "type": "REFERENCE",
+   "publisher": "Curationis",
+   "year": 2015,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6091768/"
+  },
+  "mazabuka": {
+   "title": "'No sister, the breast alone is not enough for my baby': exclusive breastfeeding in southern Zambia",
+   "type": "REFERENCE",
+   "publisher": "International Breastfeeding Journal",
+   "year": 2008,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2614965/"
+  },
+  "aflatoxin": {
+   "title": "Aflatoxin contamination of groundnut and maize in Zambia: observed and potential concentrations",
+   "type": "REFERENCE",
+   "publisher": "Journal of Applied Microbiology",
+   "year": 2017,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5518274/"
+  },
+  "sugarVitA": {
+   "title": "Retail sugar from one Zambian community does not meet statutory requirements for vitamin A fortification",
+   "type": "REFERENCE",
+   "publisher": "Food and Nutrition Bulletin",
+   "year": 2017,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28978232/"
+  },
+  "salt": {
+   "title": "WHO Sodium Reduction Fact Sheet",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
+  },
+  "potassium": {
+   "title": "WHO guidance on dietary salt and potassium (2013)",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "year": 2013,
+   "url": "https://www.who.int/news-room/detail/31-01-2013-who-issues-new-guidance-on-dietary-salt-and-potassium"
+  },
+  "iycf": {
+   "title": "WHO Infant and Young Child Feeding Fact Sheet",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding"
+  },
+  "nlis": {
+   "title": "WHO Nutrition Landscape Information System: infant and young child feeding",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/data/nutrition/nlis/info/infant-and-young-child-feeding"
+  },
+  "childQa": {
+   "title": "WHO Questions and Answers: Child health and development",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/news-room/questions-and-answers/item/child-health-and-development"
+  },
+  "safeFood": {
+   "title": "WHO: Promoting safe food handling",
+   "type": "GUIDELINE",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/activities/promoting-safe-food-handling"
+  },
+  "ofsp": {
+   "title": "Tackling vitamin A deficiency with biofortified sweetpotato in sub-Saharan Africa",
+   "type": "REFERENCE",
+   "publisher": "Global Food Security",
+   "year": 2017,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5614018/"
+  },
+  "ofspZambia": {
+   "title": "Breeding nutritious sweetpotatoes in Zambia",
+   "type": "REFERENCE",
+   "publisher": "International Potato Center (CIP)",
+   "url": "https://cipotato.org/blog/breeding-nutritious-sweetpotatoes-zambia/"
+  },
+  "foodPolicy": {
+   "title": "Mapping of food environment policies in Zambia: a qualitative document analysis",
+   "type": "REFERENCE",
+   "publisher": "BMC Nutrition",
+   "year": 2023,
+   "url": "https://bmcnutr.biomedcentral.com/articles/10.1186/s40795-023-00766-1"
+  },
+  "cassavaA": {
+   "title": "Cassava cyanide and safety research (African Journal of Food Science)",
+   "type": "REFERENCE",
+   "publisher": "African Journal of Food Science",
+   "url": "https://academicjournals.org/journal/AJFS/article-abstract/A475EF871684"
+  },
+  "cassavaB": {
+   "title": "Cassava safety research including Zambian regions (Food and Chemical Toxicology)",
+   "type": "REFERENCE",
+   "publisher": "Food and Chemical Toxicology",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0278691510004795"
+  },
+  "fermented": {
+   "title": "Zambian fermented foods research (PubMed 32384114)",
+   "type": "REFERENCE",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32384114/"
+  },
+  "ssaTaboos": {
+   "title": "Food taboos in sub-Saharan Africa: systematic review",
+   "type": "REFERENCE",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11786486/"
+  },
+  "acholi": {
+   "title": "Food taboos among the Acholi of northern Uganda",
+   "type": "REFERENCE",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10629057/"
+  },
+  "ethiopia": {
+   "title": "Food taboos in Ethiopia: systematic review",
+   "type": "REFERENCE",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9933406/"
+  },
+  "ghana": {
+   "title": "Food taboos in Upper Manya Krobo, Ghana",
+   "type": "REFERENCE",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4504131/"
+  },
+  "ahaEggs": {
+   "title": "Dietary cholesterol and cardiovascular risk: top things to know",
+   "type": "GUIDELINE",
+   "publisher": "American Heart Association",
+   "url": "https://professional.heart.org/en/science-news/dietary-cholesterol-and-cardiovascular-risk/top-things-to-know"
+  },
+  "nciMyths": {
+   "title": "Common cancer myths and misconceptions",
+   "type": "REFERENCE",
+   "publisher": "National Cancer Institute (US)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/myths"
+  },
+  "nciSweet": {
+   "title": "Artificial sweeteners and cancer",
+   "type": "REFERENCE",
+   "publisher": "National Cancer Institute (US)",
+   "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/artificial-sweeteners-fact-sheet"
+  },
+  "nccih": {
+   "title": "Detoxes and cleanses: what you need to know",
+   "type": "REFERENCE",
+   "publisher": "NCCIH (US)",
+   "url": "https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know"
+  }
+ },
+ "facts": [
+  {
+   "slug": "myth-101-nshima-is-unhealthy-because-it-is-white",
+   "refCode": "EB-101",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Nshima",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Nshima is unhealthy because it is white.",
+   "body": "Colour alone does not determine healthfulness; the overall meal matters.",
+   "detail": "Maize meal mainly supplies carbohydrate/energy; nutrient content depends on milling and fortification.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-102-the-more-nshima-you-eat-the-healthier-you-are-be",
+   "refCode": "EB-102",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Nshima",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "The more nshima you eat, the healthier you are because a full stomach means good nutrition.",
+   "body": "Large portions can provide energy while still lacking micronutrient diversity.",
+   "detail": "Nshima supplies energy but is not nutritionally complete by itself.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-103-vegetables-are-optional-when-eating-nshima",
+   "refCode": "EB-103",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Nshima + vegetables",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Vegetables are optional when eating nshima.",
+   "body": "Nshima and vegetables complement each other nutritionally.",
+   "detail": "Vegetables provide vitamins, minerals and fibre.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-104-nshima-alone-gives-children-everything-they-need",
+   "refCode": "EB-104",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Nshima + protein",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Nshima alone gives children everything they need to grow.",
+   "body": "Children need protein, iron, zinc, vitamin A and other nutrients.",
+   "detail": "Mainly carbohydrate; limited protein compared with many animal/legume foods.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-105-all-maize-meal-has-exactly-the-same-nutritional",
+   "refCode": "EB-105",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Maize",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "All maize meal has exactly the same nutritional value.",
+   "body": "Whole/milled whole grains can provide more fibre and nutrients.",
+   "detail": "Milling can alter fibre and micronutrient content.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-106-roller-meal-has-no-nutritional-value",
+   "refCode": "EB-106",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Maize",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Roller meal has no nutritional value.",
+   "body": "Less nutritious than whole meal does not mean no nutritional value.",
+   "detail": "It can provide carbohydrate, protein, some fibre and micronutrients depending on processing/fortification.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-107-maize-porridge-is-enough-for-a-child-every-morni",
+   "refCode": "EB-107",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Maize porridge",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Maize porridge is enough for a child every morning regardless of later diet.",
+   "body": "Overall dietary variety is important.",
+   "detail": "Provides energy; nutrient density depends on ingredients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-108-anyone-with-diabetes-must-completely-stop-eating",
+   "refCode": "EB-108",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Nshima",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Anyone with diabetes must completely stop eating nshima.",
+   "body": "Diabetes management involves portion, meal composition, activity and treatment—not simply eliminating one staple.",
+   "detail": "Maize meal is carbohydrate and can affect blood glucose.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-109-nshima-itself-automatically-causes-obesity",
+   "refCode": "EB-109",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Nshima",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Nshima itself automatically causes obesity.",
+   "body": "Nshima is not inherently obesity-causing; portions and overall diet matter.",
+   "detail": "Carbohydrate supplies energy; weight is influenced by total energy balance and dietary pattern.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-110-carbohydrates-have-no-nutritional-value",
+   "refCode": "EB-110",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Carbohydrates",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Carbohydrates have no nutritional value.",
+   "body": "Carbohydrate quality and quantity matter.",
+   "detail": "Carbohydrates are a major energy source; whole grains can provide fibre and micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-111-nshima-gives-strength-so-a-person-does-not-need",
+   "refCode": "EB-111",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Nshima",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Nshima gives strength, so a person does not need protein.",
+   "body": "Energy and protein have different physiological roles.",
+   "detail": "Carbohydrate provides energy; protein supplies amino acids.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-112-eating-different-staples-is-unnecessary-because",
+   "refCode": "EB-112",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Staples",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eating different staples is unnecessary because nshima should always be the main food.",
+   "body": "Dietary diversity can include different staple foods.",
+   "detail": "Millet, sorghum, cassava, sweet potatoes and other staples can contribute different nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-113-cassava-has-no-nutritional-value",
+   "refCode": "EB-113",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cassava has no nutritional value.",
+   "body": "Cassava is an important energy food but is not nutritionally complete alone.",
+   "detail": "Mainly carbohydrate/energy; small amounts of protein, fibre and minerals.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-114-cassava-is-a-good-replacement-for-all-protein-fo",
+   "refCode": "EB-114",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cassava is a good replacement for all protein foods.",
+   "body": "Combine with legumes, nuts, fish, insects, meat or other protein sources.",
+   "detail": "Cassava is relatively low in protein.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-115-cassava-is-always-safe-because-people-have-eaten",
+   "refCode": "EB-115",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cassava is always safe because people have eaten it for generations.",
+   "body": "Proper processing reduces cyanogenic compounds.",
+   "detail": "Some cassava contains cyanogenic compounds.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-116-drying-cassava-automatically-removes-all-cyanide",
+   "refCode": "EB-116",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Drying cassava automatically removes all cyanide.",
+   "body": "Drying alone should not be assumed to guarantee safety.",
+   "detail": "Cyanide reduction depends on variety and processing.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-117-white-clean-cassava-flour-is-automatically-safe",
+   "refCode": "EB-117",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "White, clean cassava flour is automatically safe.",
+   "body": "Proper processing and safety controls matter.",
+   "detail": "Appearance does not measure cyanogenic content.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-118-cassava-can-replace-a-diverse-diet-for-children",
+   "refCode": "EB-118",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cassava can replace a diverse diet for children.",
+   "body": "Children need diverse complementary foods.",
+   "detail": "Mainly energy; relatively little protein.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-119-cassava-itself-causes-poisoning-every-time-it-is",
+   "refCode": "EB-119",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cassava itself causes poisoning every time it is eaten.",
+   "body": "Risk relates to cyanogenic compounds and inadequate processing.",
+   "detail": "Properly processed cassava can be consumed safely.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-120-all-cassava-varieties-can-be-processed-exactly-t",
+   "refCode": "EB-120",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cassava",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "All cassava varieties can be processed exactly the same way.",
+   "body": "Appropriate processing depends on variety and product.",
+   "detail": "Cyanogenic content varies among varieties.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-121-millet-is-only-traditional-food-for-poor-househo",
+   "refCode": "EB-121",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Millet",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Millet is only traditional food for poor households.",
+   "body": "Socioeconomic status does not determine nutritional value.",
+   "detail": "Provides carbohydrate, fibre, protein and minerals depending on variety/processing.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-122-millet-porridge-cannot-help-children-grow",
+   "refCode": "EB-122",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Millet",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Millet porridge cannot help children grow.",
+   "body": "It can contribute to a varied diet, especially when nutrient-dense ingredients are added.",
+   "detail": "Provides energy, some protein and minerals.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-123-millet-is-only-for-older-people",
+   "refCode": "EB-123",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Millet",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Millet is only for older people.",
+   "body": "There is no general age restriction.",
+   "detail": "Whole grains provide carbohydrate, fibre and micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-124-sorghum-has-no-nutritional-advantage-over-refine",
+   "refCode": "EB-124",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sorghum",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sorghum has no nutritional advantage over refined maize meal.",
+   "body": "Nutrient composition differs by grain and processing.",
+   "detail": "Whole sorghum contains fibre, protein and micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-125-sorghum-automatically-prevents-diabetes",
+   "refCode": "EB-125",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sorghum",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sorghum automatically prevents diabetes.",
+   "body": "No single food guarantees disease prevention.",
+   "detail": "Whole grains can provide fibre but are still carbohydrate foods.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-126-eating-millet-means-a-person-cannot-develop-diab",
+   "refCode": "EB-126",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Millet",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eating millet means a person cannot develop diabetes.",
+   "body": "It is nutritious but not a guarantee against diabetes.",
+   "detail": "Millet contains carbohydrate.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-127-traditional-grains-are-nutritionally-inferior-be",
+   "refCode": "EB-127",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Traditional grains",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Traditional grains are nutritionally inferior because they are old-fashioned.",
+   "body": "Age/cultural origin does not determine nutritional quality.",
+   "detail": "Whole grains can provide fibre and micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-128-mixing-millet-or-sorghum-with-maize-makes-nshima",
+   "refCode": "EB-128",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Mixed grains",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Mixing millet or sorghum with maize makes nshima unhealthy.",
+   "body": "There is no general scientific reason to consider properly prepared mixed-grain nshima unhealthy.",
+   "detail": "Combining cereals can increase dietary variety.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-129-sweet-potatoes-are-only-for-poor-people",
+   "refCode": "EB-129",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sweet potato",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sweet potatoes are only for poor people.",
+   "body": "Nutritional value is not determined by income or status.",
+   "detail": "Carbohydrate, fibre; orange varieties can be rich in provitamin A carotenoids.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-130-all-sweet-potatoes-contain-exactly-the-same-vita",
+   "refCode": "EB-130",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sweet potato",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "All sweet potatoes contain exactly the same vitamin A.",
+   "body": "Variety matters nutritionally.",
+   "detail": "Orange-fleshed varieties generally contain more provitamin A carotenoids than white-fleshed varieties.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-131-sweet-potatoes-automatically-cause-obesity",
+   "refCode": "EB-131",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sweet potato",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sweet potatoes automatically cause obesity.",
+   "body": "Weight gain depends on overall energy intake and lifestyle.",
+   "detail": "Mainly carbohydrate; fibre varies with preparation.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-132-sweet-potatoes-cannot-affect-blood-glucose",
+   "refCode": "EB-132",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sweet potato",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sweet potatoes cannot affect blood glucose.",
+   "body": "Amount, preparation and meal composition matter.",
+   "detail": "They contain carbohydrate.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-133-sweet-potatoes-cannot-support-child-nutrition-be",
+   "refCode": "EB-133",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sweet potato",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sweet potatoes cannot support child nutrition because they are not meat.",
+   "body": "They can contribute meaningfully alongside protein-rich foods.",
+   "detail": "Energy, fibre and micronutrients; orange varieties provide provitamin A.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-134-only-maize-can-provide-enough-energy-for-a-house",
+   "refCode": "EB-134",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Roots",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Only maize can provide enough energy for a household.",
+   "body": "Other staples can contribute to healthy diets.",
+   "detail": "Roots/tubers can provide substantial carbohydrate and energy.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-135-caterpillars-are-just-snacks-and-cannot-contribu",
+   "refCode": "EB-135",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Caterpillars",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Caterpillars are just snacks and cannot contribute to child nutrition.",
+   "body": "They can contribute to dietary protein and micronutrients.",
+   "detail": "Edible insects can provide protein, fats and minerals.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-136-eating-caterpillars-means-a-person-cannot-afford",
+   "refCode": "EB-136",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Caterpillars",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eating caterpillars means a person cannot afford proper protein.",
+   "body": "Nutritional value is not determined by price or social status.",
+   "detail": "Protein and micronutrient content can be significant.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-137-caterpillars-have-no-nutritional-value-compared",
+   "refCode": "EB-137",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Caterpillars",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Caterpillars have no nutritional value compared with meat.",
+   "body": "They are legitimate animal-source foods.",
+   "detail": "Can provide protein, fat and minerals depending on species/processing.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-138-small-fish-like-kapenta-have-no-important-nutrie",
+   "refCode": "EB-138",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Kapenta",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Small fish like kapenta have no important nutrients because they are too small.",
+   "body": "Fish size does not determine nutritional value.",
+   "detail": "Small fish can provide protein and calcium when bones are eaten.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-139-only-fish-flesh-is-nutritious-bones-are-useless",
+   "refCode": "EB-139",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fish bones",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Only fish flesh is nutritious; bones are useless.",
+   "body": "Safely edible bones can contribute minerals.",
+   "detail": "Edible small-fish bones can contribute calcium and phosphorus.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-140-fish-is-only-a-source-of-protein",
+   "refCode": "EB-140",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fish",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fish is only a source of protein.",
+   "body": "Fish provides multiple nutrients.",
+   "detail": "Protein, B12, iodine in some species and omega-3 fats in some species.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-141-because-caterpillars-are-insects-they-are-automa",
+   "refCode": "EB-141",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Edible insects",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Because caterpillars are insects, they are automatically unsafe.",
+   "body": "Being an insect does not automatically make a food unsafe.",
+   "detail": "Safety depends on species, harvesting, processing and storage.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-142-modern-packaged-protein-is-always-better-than-tr",
+   "refCode": "EB-142",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Traditional animal foods",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Modern packaged protein is always better than traditional animal foods.",
+   "body": "Fresh/minimally processed local foods can be nutrient-dense.",
+   "detail": "Nutritional quality varies enormously among foods.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-143-baobab-fruit-is-just-a-traditional-snack",
+   "refCode": "EB-143",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Baobab",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Baobab fruit is just a traditional snack.",
+   "body": "It can contribute meaningful nutrients.",
+   "detail": "Pulp contains vitamin C, fibre and minerals.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-144-avocado-is-unhealthy-because-it-contains-fat",
+   "refCode": "EB-144",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Avocado",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Avocado is unhealthy because it contains fat.",
+   "body": "Dietary fat is not automatically unhealthy.",
+   "detail": "Rich in unsaturated fats and fibre.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-145-avocado-is-only-for-people-trying-to-gain-weight",
+   "refCode": "EB-145",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Avocado",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Avocado is only for people trying to gain weight.",
+   "body": "It can fit many diets; portion and total intake matter.",
+   "detail": "Energy-dense with healthy fats, fibre and micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-146-bananas-contain-only-sugar",
+   "refCode": "EB-146",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Banana",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Bananas contain only sugar.",
+   "body": "A banana is more than its sugar content.",
+   "detail": "Carbohydrate, fibre, potassium, vitamin B6 and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-147-sweet-mangoes-are-unhealthy-because-they-contain",
+   "refCode": "EB-147",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Mango",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sweet mangoes are unhealthy because they contain natural sugar.",
+   "body": "Whole fruit is not nutritionally equivalent to added-sugar foods.",
+   "detail": "Carbohydrate, fibre, vitamin C and carotenoids depending on variety.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-148-eating-fruit-means-you-do-not-need-vegetables",
+   "refCode": "EB-148",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fruit",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eating fruit means you do not need vegetables.",
+   "body": "Both are recommended as part of dietary diversity.",
+   "detail": "Fruits and vegetables have overlapping but different nutrient profiles.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-149-imported-fruits-are-automatically-more-nutritiou",
+   "refCode": "EB-149",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fruit",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Imported fruits are automatically more nutritious than Zambian fruits.",
+   "body": "Origin alone does not determine nutritional value.",
+   "detail": "Nutrient composition varies by fruit, variety, maturity and storage.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-150-seasonal-fruit-has-little-nutritional-value-beca",
+   "refCode": "EB-150",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Seasonal fruit",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Seasonal fruit has little nutritional value because it is cheap or abundant.",
+   "body": "Price and abundance do not determine nutrient value.",
+   "detail": "Fresh fruit can provide vitamins, minerals, fibre and water.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-151-leafy-vegetables-are-mainly-water-and-do-not-bui",
+   "refCode": "EB-151",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Leafy vegetables",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Leafy vegetables are mainly water and do not build the body.",
+   "body": "They provide essential micronutrients and fibre.",
+   "detail": "Folate, vitamin K, vitamin C, carotenoids, minerals and fibre vary by vegetable.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-152-pumpkin-leaves-are-filler-when-there-is-no-meat",
+   "refCode": "EB-152",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Pumpkin leaves",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pumpkin leaves are filler when there is no meat.",
+   "body": "Leafy vegetables can make an important nutritional contribution.",
+   "detail": "Can provide carotenoids, calcium, iron and other micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-153-traditional-leafy-vegetables-are-nutritionally-i",
+   "refCode": "EB-153",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Traditional greens",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Traditional leafy vegetables are nutritionally inferior to supermarket vegetables.",
+   "body": "Nutritional value depends on the specific vegetable and preparation.",
+   "detail": "Many provide vitamins, minerals and fibre.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-154-cabbage-has-no-vitamins-because-it-is-cheap",
+   "refCode": "EB-154",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Cabbage",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cabbage has no vitamins because it is cheap.",
+   "body": "Price does not measure nutrient content.",
+   "detail": "Vitamin C, vitamin K, folate and fibre.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-155-cooking-vegetables-always-destroys-all-nutrients",
+   "refCode": "EB-155",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Vegetable cooking",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cooking vegetables always destroys all nutrients.",
+   "body": "Effects differ by nutrient, temperature, time and method.",
+   "detail": "Heat can reduce some vitamins but may improve availability of some nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-156-the-greener-a-vegetable-is-the-more-nutritious-i",
+   "refCode": "EB-156",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Vegetable colour",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "The greener a vegetable is, the more nutritious it is in every way.",
+   "body": "Colour gives clues but cannot predict every nutrient.",
+   "detail": "Dark-green vegetables often contain carotenoids, folate and minerals.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-157-raw-vegetables-are-always-healthier-than-cooked",
+   "refCode": "EB-157",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Raw vegetables",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Raw vegetables are always healthier than cooked vegetables.",
+   "body": "Raw is not universally better.",
+   "detail": "Cooking can increase availability of some compounds and reduce others.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-158-pregnant-women-should-avoid-green-vegetables-bec",
+   "refCode": "EB-158",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Pregnancy",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pregnant women should avoid green vegetables because they make the baby too big.",
+   "body": "No evidence that ordinary vegetable intake causes excessive fetal size.",
+   "detail": "Leafy greens provide folate, vitamin C, carotenoids and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-159-children-do-not-need-vegetables-until-adulthood",
+   "refCode": "EB-159",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Children",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Children do not need vegetables until adulthood.",
+   "body": "Vegetables can contribute from complementary feeding onward when appropriately prepared.",
+   "detail": "Children need micronutrients for growth and development.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-160-when-someone-is-sick-vegetables-should-always-be",
+   "refCode": "EB-160",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Illness",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "When someone is sick, vegetables should always be stopped.",
+   "body": "Restriction depends on the illness, not simply being sick.",
+   "detail": "Nutritional needs often remain important during illness.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-161-beans-are-poor-people-s-meat",
+   "refCode": "EB-161",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Beans",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Beans are poor people's meat.",
+   "body": "Beans are nutritionally valuable in their own right.",
+   "detail": "Protein, fibre, folate, iron, magnesium and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-162-beans-do-not-contain-real-protein",
+   "refCode": "EB-162",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Beans",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Beans do not contain real protein.",
+   "body": "Plant proteins are legitimate dietary proteins.",
+   "detail": "Beans contain substantial plant protein.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-163-groundnuts-are-only-fat-and-therefore-unhealthy",
+   "refCode": "EB-163",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Groundnuts are only fat and therefore unhealthy.",
+   "body": "They are energy-dense but can be part of a healthy diet.",
+   "detail": "Unsaturated fats, protein, fibre, magnesium and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-164-anyone-trying-to-lose-weight-must-completely-sto",
+   "refCode": "EB-164",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Anyone trying to lose weight must completely stop eating groundnuts.",
+   "body": "Portion and total intake matter.",
+   "detail": "High energy density but also protein, unsaturated fats and fibre.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-165-children-cannot-get-useful-protein-from-beans",
+   "refCode": "EB-165",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Beans",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Children cannot get useful protein from beans.",
+   "body": "Beans can contribute substantially to children's protein intake.",
+   "detail": "Plant protein plus folate, iron, fibre and minerals.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-166-groundnuts-make-children-infertile",
+   "refCode": "EB-166",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Groundnuts make children infertile.",
+   "body": "No established evidence that ordinary groundnut consumption causes infertility.",
+   "detail": "Protein, healthy fats, magnesium and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-167-pregnant-women-should-avoid-groundnuts-because-t",
+   "refCode": "EB-167",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pregnant women should avoid groundnuts because they make the baby too big.",
+   "body": "No evidence supports this claim.",
+   "detail": "Protein, unsaturated fats, folate and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-168-plant-foods-cannot-provide-iron",
+   "refCode": "EB-168",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Plant iron",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Plant foods cannot provide iron.",
+   "body": "Plant iron contributes to intake; vitamin C can improve absorption.",
+   "detail": "Beans and other legumes contain non-heme iron.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-169-milk-is-only-for-children",
+   "refCode": "EB-169",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Milk",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk is only for children.",
+   "body": "Adults can also benefit nutritionally if tolerated.",
+   "detail": "Protein, calcium, phosphorus and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-170-drinking-milk-automatically-makes-adults-fat",
+   "refCode": "EB-170",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Milk",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Drinking milk automatically makes adults fat.",
+   "body": "Weight gain is influenced by overall energy balance.",
+   "detail": "Energy depends on type and amount; milk supplies protein and micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-171-fermented-milk-is-spoiled-milk",
+   "refCode": "EB-171",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Mabisi",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fermented milk is spoiled milk.",
+   "body": "Controlled fermentation is not the same as uncontrolled spoilage.",
+   "detail": "Fermentation changes acidity, flavour and microbial composition.",
+   "sources": [
+    "fermented"
+   ]
+  },
+  {
+   "slug": "myth-172-fermented-foods-have-no-nutritional-value",
+   "refCode": "EB-172",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fermented foods",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fermented foods have no nutritional value.",
+   "body": "Fermentation does not automatically eliminate nutrients.",
+   "detail": "Depending on product, they can provide protein, energy and micronutrients.",
+   "sources": [
+    "fermented"
+   ]
+  },
+  {
+   "slug": "myth-173-anyone-who-gets-stomach-discomfort-from-milk-is",
+   "refCode": "EB-173",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Milk intolerance",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Anyone who gets stomach discomfort from milk is allergic to milk.",
+   "body": "One involves lactose digestion; the other an immune response to milk proteins.",
+   "detail": "Lactose intolerance and milk allergy differ.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-174-milk-is-the-only-way-to-obtain-calcium",
+   "refCode": "EB-174",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Calcium",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk is the only way to obtain calcium.",
+   "body": "Dairy is important but not the only source.",
+   "detail": "Calcium also occurs in fish with edible bones, some leafy vegetables, fortified foods and others.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-175-traditional-fermented-drinks-should-automaticall",
+   "refCode": "EB-175",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fermented foods",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Traditional fermented drinks should automatically replace breastmilk.",
+   "body": "Fermented foods do not replace exclusive breastfeeding recommendations.",
+   "detail": "Infants have specific feeding requirements.",
+   "sources": [
+    "fermented"
+   ]
+  },
+  {
+   "slug": "myth-176-milk-sticks-to-the-baby-s-head-inside-the-womb",
+   "refCode": "EB-176",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Milk",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk sticks to the baby's head inside the womb.",
+   "body": "There is no physiological mechanism supporting this belief.",
+   "detail": "Milk provides protein, calcium and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-177-kapenta-is-too-small-to-provide-meaningful-nutri",
+   "refCode": "EB-177",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Kapenta",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Kapenta is too small to provide meaningful nutrition.",
+   "body": "Small size does not mean low nutritional value.",
+   "detail": "Protein; calcium can be significant when bones are eaten.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-178-fish-makes-children-infertile",
+   "refCode": "EB-178",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fish",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fish makes children infertile.",
+   "body": "No established evidence that ordinary fish causes infertility.",
+   "detail": "Protein, B12, iodine and other nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-179-pregnant-women-should-avoid-all-fish",
+   "refCode": "EB-179",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fish",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pregnant women should avoid all fish.",
+   "body": "Some fish should be limited for contaminants, but not all fish avoided.",
+   "detail": "Fish provides protein, iodine, B12 and omega-3 fats.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-180-fish-bones-have-no-nutritional-value",
+   "refCode": "EB-180",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fish bones",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fish bones have no nutritional value.",
+   "body": "Safely eaten bones can contribute minerals.",
+   "detail": "Edible small-fish bones can provide calcium and phosphorus.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-181-drying-fish-removes-all-nutrients",
+   "refCode": "EB-181",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Dried fish",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Drying fish removes all nutrients.",
+   "body": "Processing does not make fish nutritionally worthless.",
+   "detail": "Drying removes water while concentrating many nutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-182-smoked-fish-is-automatically-unsafe",
+   "refCode": "EB-182",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Smoked fish",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Smoked fish is automatically unsafe.",
+   "body": "Safety depends on hygiene, smoking conditions, storage and contamination.",
+   "detail": "Smoking is a preservation method.",
+   "sources": [
+    "fiveKeys"
+   ]
+  },
+  {
+   "slug": "myth-183-fish-only-benefits-the-brain",
+   "refCode": "EB-183",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Fish",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fish only benefits the brain.",
+   "body": "Fish has several nutritional roles.",
+   "detail": "Protein, fats, B vitamins and minerals support multiple functions.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-184-liver-is-leftover-meat-with-no-special-nutrition",
+   "refCode": "EB-184",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Liver",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Liver is leftover meat with no special nutritional value.",
+   "body": "Liver is exceptionally nutrient-dense.",
+   "detail": "Rich in vitamin A, B12, iron, folate and copper.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-185-all-offal-is-unhealthy",
+   "refCode": "EB-185",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Offal",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "All offal is unhealthy.",
+   "body": "Offal is a broad category; organs differ nutritionally.",
+   "detail": "Nutrient profiles vary by organ.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-186-eating-liver-during-pregnancy-is-always-benefici",
+   "refCode": "EB-186",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Liver",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eating liver during pregnancy is always beneficial because it contains iron.",
+   "body": "Large amounts can provide excessive vitamin A in pregnancy.",
+   "detail": "Liver is rich in iron and preformed vitamin A.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-187-red-meat-is-completely-poisonous",
+   "refCode": "EB-187",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Red meat",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Red meat is completely poisonous.",
+   "body": "Moderate intake can provide valuable nutrients; amount and processing matter.",
+   "detail": "Protein, iron, zinc and B12.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-188-chicken-has-no-nutritional-value-because-it-is-w",
+   "refCode": "EB-188",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Chicken",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Chicken has no nutritional value because it is white meat.",
+   "body": "Meat colour does not determine nutritional value.",
+   "detail": "High-quality protein, B vitamins and minerals.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-189-removing-all-fat-from-meat-automatically-makes-i",
+   "refCode": "EB-189",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Meat fat",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Removing all fat from meat automatically makes it healthier.",
+   "body": "Type and amount of fat matter.",
+   "detail": "Some fats are essential; excessive saturated fat may be undesirable.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-190-the-more-meat-you-eat-the-stronger-you-become",
+   "refCode": "EB-190",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Meat",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "The more meat you eat, the stronger you become.",
+   "body": "Strength also requires training, adequate energy, sleep and overall nutrition.",
+   "detail": "Protein supports muscle and tissue maintenance.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-191-tea-is-a-substitute-for-food-because-it-gives-th",
+   "refCode": "EB-191",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Tea",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Tea is a substitute for food because it gives the body everything it needs.",
+   "body": "It cannot replace balanced meals.",
+   "detail": "Tea provides fluids and bioactive compounds but little energy/protein.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-192-tea-always-improves-iron-absorption",
+   "refCode": "EB-192",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Tea",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Tea always improves iron absorption.",
+   "body": "Timing matters when iron status is a concern.",
+   "detail": "Tea polyphenols can inhibit non-heme iron absorption when consumed with meals.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-193-coffee-permanently-dehydrates-everyone-who-drink",
+   "refCode": "EB-193",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Coffee",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Coffee permanently dehydrates everyone who drinks it.",
+   "body": "Moderate intake can contribute to hydration.",
+   "detail": "Coffee contains caffeine and also contributes fluid.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-194-brown-sugar-is-healthy-regardless-of-quantity",
+   "refCode": "EB-194",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Brown sugar",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Brown sugar is healthy regardless of quantity.",
+   "body": "Colour does not make unlimited sugar healthy.",
+   "detail": "Still primarily added sugar.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-195-honey-is-healthy-so-unlimited-amounts-are-fine",
+   "refCode": "EB-195",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Honey",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Honey is healthy so unlimited amounts are fine.",
+   "body": "Natural does not mean unlimited.",
+   "detail": "Mainly sugars with relatively little protein or micronutrients.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-196-diet-zero-sugar-soft-drinks-automatically-make-s",
+   "refCode": "EB-196",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Soft drinks",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Diet/zero-sugar soft drinks automatically make someone healthy.",
+   "body": "Removing sugar does not make a soft drink a health food.",
+   "detail": "Usually little/no sugar but not nutrient-dense.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-197-fruit-juice-is-nutritionally-identical-to-whole",
+   "refCode": "EB-197",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Juice",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fruit juice is nutritionally identical to whole fruit.",
+   "body": "Whole fruit is generally preferable for fruit intake.",
+   "detail": "Whole fruit contains fibre and food structure; juice can contain concentrated sugars.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-198-warm-water-melts-body-fat",
+   "refCode": "EB-198",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Water",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Warm water melts body fat.",
+   "body": "Fat mobilisation involves metabolism and energy balance, not water temperature.",
+   "detail": "Water supports hydration but has no fat-burning magic.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-199-a-special-drink-can-remove-all-toxins-from-the-b",
+   "refCode": "EB-199",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Detox",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "A special drink can remove all toxins from the body.",
+   "body": "No drink replaces normal physiological detoxification.",
+   "detail": "Liver and kidneys perform major detoxification functions.",
+   "sources": [
+    "nccih"
+   ]
+  },
+  {
+   "slug": "myth-200-the-body-needs-a-lot-of-salt-because-sweating-re",
+   "refCode": "EB-200",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Salt",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "The body needs a lot of salt because sweating removes salt every day.",
+   "body": "Sodium is necessary but excessive intake can increase blood pressure.",
+   "detail": "Sodium is essential for fluid balance, nerves and muscles.",
+   "sources": [
+    "fbdg",
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-201-snails-make-the-baby-excessively-slimy",
+   "refCode": "EB-201",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ghana",
+   "topic": "Snails",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Snails make the baby excessively slimy.",
+   "body": "No biological mechanism; documented as an Upper Manya Krobo taboo.",
+   "detail": "Protein, iron, zinc.",
+   "sources": [
+    "ghana"
+   ]
+  },
+  {
+   "slug": "myth-202-eating-rats-makes-the-baby-resemble-a-rat",
+   "refCode": "EB-202",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ghana",
+   "topic": "Rats",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eating rats makes the baby resemble a rat.",
+   "body": "Maternal food cannot determine fetal animal resemblance.",
+   "detail": "Protein and minerals; safety is crucial.",
+   "sources": [
+    "ghana"
+   ]
+  },
+  {
+   "slug": "myth-203-hot-foods-deform-the-baby",
+   "refCode": "EB-203",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ghana",
+   "topic": "Hot foods",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Hot foods deform the baby.",
+   "body": "No general evidence that culturally 'hot' foods cause fetal deformity.",
+   "detail": "Varies by food; some provide useful nutrients.",
+   "sources": [
+    "ghana"
+   ]
+  },
+  {
+   "slug": "myth-204-lungs-cause-abnormal-babies",
+   "refCode": "EB-204",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ghana",
+   "topic": "Animal lungs",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Lungs cause abnormal babies.",
+   "body": "No evidence for fetal abnormality from properly prepared lungs.",
+   "detail": "Protein and micronutrients.",
+   "sources": [
+    "ghana"
+   ]
+  },
+  {
+   "slug": "myth-205-snails-make-children-drool-excessively",
+   "refCode": "EB-205",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Nigeria",
+   "topic": "Snails",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Snails make children drool excessively.",
+   "body": "No evidence for this effect.",
+   "detail": "Protein, iron, selenium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-206-okra-slime-transfers-to-the-baby",
+   "refCode": "EB-206",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Nigeria",
+   "topic": "Okra",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Okra slime transfers to the baby.",
+   "body": "Food mucilage is digested; it does not coat the fetus.",
+   "detail": "Folate, vitamin C, fibre.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-207-palm-oil-automatically-makes-a-very-large-baby",
+   "refCode": "EB-207",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Nigeria",
+   "topic": "Palm oil",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Palm oil automatically makes a very large baby.",
+   "body": "Fetal growth is multifactorial.",
+   "detail": "Fat and energy; carotenoids in red palm oil.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-208-eggs-make-children-thieves-or-troublesome",
+   "refCode": "EB-208",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Nigeria",
+   "topic": "Eggs",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eggs make children thieves or troublesome.",
+   "body": "No evidence that eggs determine behaviour.",
+   "detail": "Protein, choline, B12, selenium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-209-fish-makes-children-forgetful",
+   "refCode": "EB-209",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Nigeria",
+   "topic": "Fish",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fish makes children forgetful.",
+   "body": "Fish does not cause memory loss; several nutrients support brain function.",
+   "detail": "Protein, B12, iodine; omega-3 in some fish.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-210-milk-and-fish-together-are-poisonous",
+   "refCode": "EB-210",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Nigeria",
+   "topic": "Milk + fish",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk and fish together are poisonous.",
+   "body": "No established toxic interaction.",
+   "detail": "Protein, calcium, iodine.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-211-bananas-make-the-fetus-stick-to-the-womb",
+   "refCode": "EB-211",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Kenya",
+   "topic": "Banana",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Bananas make the fetus stick to the womb.",
+   "body": "No physiological mechanism supports attachment.",
+   "detail": "Potassium, B6, fibre.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-212-milk-makes-the-fetus-excessively-large",
+   "refCode": "EB-212",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Kenya",
+   "topic": "Milk",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk makes the fetus excessively large.",
+   "body": "Normal milk intake does not independently determine fetal size.",
+   "detail": "Protein, calcium, iodine.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-213-goat-meat-causes-fetal-abnormality",
+   "refCode": "EB-213",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Kenya",
+   "topic": "Goat meat",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Goat meat causes fetal abnormality.",
+   "body": "No evidence when safely prepared.",
+   "detail": "Protein, iron, zinc, B12.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-214-eggs-make-delivery-difficult",
+   "refCode": "EB-214",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Kenya",
+   "topic": "Eggs",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eggs make delivery difficult.",
+   "body": "Eggs do not mechanically obstruct delivery.",
+   "detail": "Protein, choline, B12, selenium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-215-avocado-makes-babies-excessively-fat",
+   "refCode": "EB-215",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Kenya",
+   "topic": "Avocado",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Avocado makes babies excessively fat.",
+   "body": "Energy density is not the same as causing unhealthy infant fat.",
+   "detail": "Unsaturated fat, fibre, potassium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-216-offal-wraps-the-umbilical-cord-around-the-neck",
+   "refCode": "EB-216",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Uganda–Acholi",
+   "topic": "Offal",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Offal wraps the umbilical cord around the neck.",
+   "body": "Cord position is not caused by organ meat; belief is clan-specific.",
+   "detail": "Iron, B vitamins, protein vary by organ.",
+   "sources": [
+    "acholi"
+   ]
+  },
+  {
+   "slug": "myth-217-chicken-causes-fetal-problems",
+   "refCode": "EB-217",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Uganda–Acholi",
+   "topic": "Chicken",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Chicken causes fetal problems.",
+   "body": "No evidence for the claimed fetal effect.",
+   "detail": "Protein, B12, zinc.",
+   "sources": [
+    "acholi"
+   ]
+  },
+  {
+   "slug": "myth-218-wild-birds-harm-the-fetus",
+   "refCode": "EB-218",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Uganda–Acholi",
+   "topic": "Wild birds",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Wild birds harm the fetus.",
+   "body": "The cultural claim is unsupported; zoonotic risk is a separate issue.",
+   "detail": "Protein; wildlife may carry food-safety risks.",
+   "sources": [
+    "acholi"
+   ]
+  },
+  {
+   "slug": "myth-219-mushrooms-cause-pregnancy-problems",
+   "refCode": "EB-219",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Uganda–Acholi",
+   "topic": "Mushrooms",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Mushrooms cause pregnancy problems.",
+   "body": "Known edible species are foods; poisonous species are the real safety concern.",
+   "detail": "Fibre, B vitamins, minerals in edible species.",
+   "sources": [
+    "acholi"
+   ]
+  },
+  {
+   "slug": "myth-220-oranges-and-mangoes-harm-the-fetus",
+   "refCode": "EB-220",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Uganda–Acholi",
+   "topic": "Sour fruits",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Oranges and mangoes harm the fetus.",
+   "body": "No general evidence for fetal harm.",
+   "detail": "Vitamin C, fibre, carotenoids.",
+   "sources": [
+    "acholi"
+   ]
+  },
+  {
+   "slug": "myth-221-groundnuts-cause-infertility",
+   "refCode": "EB-221",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Uganda–Acholi",
+   "topic": "Groundnuts",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Groundnuts cause infertility.",
+   "body": "No established evidence for infertility.",
+   "detail": "Protein, unsaturated fats, fibre, magnesium.",
+   "sources": [
+    "acholi"
+   ]
+  },
+  {
+   "slug": "myth-222-goat-meat-causes-infertility",
+   "refCode": "EB-222",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Uganda–Acholi",
+   "topic": "Goat meat",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Goat meat causes infertility.",
+   "body": "No established causal mechanism.",
+   "detail": "Protein, iron, zinc, B12.",
+   "sources": [
+    "acholi"
+   ]
+  },
+  {
+   "slug": "myth-223-eggs-make-the-baby-too-big",
+   "refCode": "EB-223",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Tanzania",
+   "topic": "Eggs",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eggs make the baby too big.",
+   "body": "One food does not independently determine fetal size.",
+   "detail": "Protein, choline, B12.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-224-fish-makes-children-weak",
+   "refCode": "EB-224",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Tanzania",
+   "topic": "Fish",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fish makes children weak.",
+   "body": "Fish can support growth; safety depends on species and preparation.",
+   "detail": "Protein, iodine, B12; omega-3 in some fish.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-225-pineapple-always-causes-miscarriage",
+   "refCode": "EB-225",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Tanzania",
+   "topic": "Pineapple",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pineapple always causes miscarriage.",
+   "body": "A blanket miscarriage claim is unsupported for ordinary dietary intake.",
+   "detail": "Vitamin C, manganese, fibre.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-226-honey-causes-fetal-abnormality",
+   "refCode": "EB-226",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Tanzania",
+   "topic": "Honey",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Honey causes fetal abnormality.",
+   "body": "No evidence for maternal honey causing fetal abnormality.",
+   "detail": "Mostly sugars.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-227-sugarcane-makes-the-baby-too-large",
+   "refCode": "EB-227",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Malawi",
+   "topic": "Sugarcane",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sugarcane makes the baby too large.",
+   "body": "Does not independently determine fetal size.",
+   "detail": "Carbohydrate and water.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-228-fish-makes-the-baby-smell",
+   "refCode": "EB-228",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Malawi",
+   "topic": "Fish",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fish makes the baby smell.",
+   "body": "No evidence for abnormal infant odour.",
+   "detail": "Protein and micronutrients.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-229-pumpkin-is-only-filler-for-children",
+   "refCode": "EB-229",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Malawi",
+   "topic": "Pumpkin",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pumpkin is only filler for children.",
+   "body": "Can contribute useful micronutrients and energy.",
+   "detail": "Carotenoids, fibre, potassium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-230-pregnant-women-must-never-eat-cassava",
+   "refCode": "EB-230",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Mozambique",
+   "topic": "Cassava",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pregnant women must never eat cassava.",
+   "body": "Properly processed cassava can be safe; cyanogenic compounds are the key concern.",
+   "detail": "Carbohydrate; safety depends on processing.",
+   "sources": [
+    "cassavaA",
+    "cassavaB"
+   ]
+  },
+  {
+   "slug": "myth-231-coconut-makes-the-baby-too-slippery-to-deliver",
+   "refCode": "EB-231",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Mozambique",
+   "topic": "Coconut",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Coconut makes the baby too slippery to deliver.",
+   "body": "No biological mechanism supports this claim.",
+   "detail": "Fat, fibre, minerals.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-232-shellfish-causes-allergy-in-everyone",
+   "refCode": "EB-232",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Mozambique",
+   "topic": "Shellfish",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Shellfish causes allergy in everyone.",
+   "body": "Allergy is individual, not universal.",
+   "detail": "Protein, zinc, B12.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-233-all-avocado-fat-becomes-body-fat",
+   "refCode": "EB-233",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "South Africa",
+   "topic": "Avocado",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "All avocado fat becomes body fat.",
+   "body": "Dietary fat is not automatically stored as body fat.",
+   "detail": "Unsaturated fat, fibre.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-234-brown-bread-is-always-healthier-because-it-is-br",
+   "refCode": "EB-234",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "South Africa",
+   "topic": "Bread",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Brown bread is always healthier because it is brown.",
+   "body": "Colour alone does not prove whole grain.",
+   "detail": "Whole-grain bread can be fibre-rich.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-235-burnt-meat-is-safe-because-fire-destroys-everyth",
+   "refCode": "EB-235",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "South Africa",
+   "topic": "Cooking",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Burnt meat is safe because fire destroys everything harmful.",
+   "body": "High-temperature cooking can form HCAs/PAHs; charring is not automatically safe.",
+   "detail": "Protein, iron, zinc.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-236-eggs-make-babies-bald",
+   "refCode": "EB-236",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zimbabwe",
+   "topic": "Eggs",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eggs make babies bald.",
+   "body": "Hair development is not determined by maternal egg intake.",
+   "detail": "Protein, choline, B12, selenium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-237-papaya-always-causes-miscarriage",
+   "refCode": "EB-237",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zimbabwe",
+   "topic": "Ripe papaya",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Papaya always causes miscarriage.",
+   "body": "Blanket claims are unsupported; unripe papaya is a separate food- safety/biological question.",
+   "detail": "Vitamin C, carotenoids, fibre.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-238-milk-should-be-stopped-whenever-a-child-has-a-co",
+   "refCode": "EB-238",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zimbabwe",
+   "topic": "Milk",
+   "audience": "CHILDREN",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk should be stopped whenever a child has a cold.",
+   "body": "A cold alone is not a reason to eliminate milk.",
+   "detail": "Protein, calcium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-239-honey-sticks-to-the-fetal-head",
+   "refCode": "EB-239",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ethiopia",
+   "topic": "Honey",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Honey sticks to the fetal head.",
+   "body": "Digestion prevents physical coating of the fetus.",
+   "detail": "Sugars; minor micronutrients.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-240-dairy-plasters-onto-the-fetal-head",
+   "refCode": "EB-240",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ethiopia",
+   "topic": "Milk",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Dairy plasters onto the fetal head.",
+   "body": "No physiological mechanism.",
+   "detail": "Protein, calcium, iodine.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-241-banana-attaches-to-the-fetal-head",
+   "refCode": "EB-241",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ethiopia",
+   "topic": "Banana",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Banana attaches to the fetal head.",
+   "body": "No physiological mechanism.",
+   "detail": "Potassium, B6, fibre.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-242-cabbage-disturbs-the-fetus",
+   "refCode": "EB-242",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ethiopia",
+   "topic": "Cabbage",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cabbage disturbs the fetus.",
+   "body": "No evidence for ordinary intake causing fetal disturbance.",
+   "detail": "Vitamin C, K, folate, fibre.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-243-pepper-burns-the-fetus",
+   "refCode": "EB-243",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ethiopia",
+   "topic": "Pepper",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pepper burns the fetus.",
+   "body": "Capsaicin causes a heat sensation but does not burn a fetus.",
+   "detail": "Vitamin C and phytochemicals.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-244-beans-chickpeas-cause-abortion",
+   "refCode": "EB-244",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ethiopia",
+   "topic": "Legumes",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Beans/chickpeas cause abortion.",
+   "body": "Gas or discomfort is not the same as causing miscarriage.",
+   "detail": "Protein, folate, iron, fibre.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-245-coffee-burns-the-fetus",
+   "refCode": "EB-245",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Ethiopia",
+   "topic": "Coffee",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Coffee burns the fetus.",
+   "body": "Pregnancy caffeine should be moderated, but coffee does not literally burn a fetus.",
+   "detail": "Caffeine and polyphenols.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-246-coca-cola-causes-abortion",
+   "refCode": "EB-246",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Ethiopia",
+   "topic": "Coca-Cola",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Coca-Cola causes abortion.",
+   "body": "Excess is undesirable, but universal abortion causation is unsupported.",
+   "detail": "Sugar; caffeine in caffeinated products.",
+   "sources": [
+    "ethiopia"
+   ]
+  },
+  {
+   "slug": "myth-247-meat-makes-the-fetus-too-large",
+   "refCode": "EB-247",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Sudan",
+   "topic": "Meat",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Meat makes the fetus too large.",
+   "body": "Meat can support maternal nutrition; fetal size is multifactorial.",
+   "detail": "Protein, iron, zinc, B12.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-248-milk-makes-delivery-difficult",
+   "refCode": "EB-248",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Sudan",
+   "topic": "Milk",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk makes delivery difficult.",
+   "body": "No evidence that milk physically obstructs labour.",
+   "detail": "Protein, calcium.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-249-eggs-make-the-fetus-too-large",
+   "refCode": "EB-249",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Cameroon",
+   "topic": "Eggs",
+   "audience": "PREGNANCY",
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eggs make the fetus too large.",
+   "body": "One food does not independently determine fetal size.",
+   "detail": "Protein, choline, B12.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-250-couscous-alone-is-nutritionally-complete",
+   "refCode": "EB-250",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Senegal",
+   "topic": "Couscous",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Couscous alone is nutritionally complete.",
+   "body": "A balanced diet needs several food groups.",
+   "detail": "Mostly carbohydrate; depends on grain and accompaniments.",
+   "sources": [
+    "ssaTaboos"
+   ]
+  },
+  {
+   "slug": "myth-251-eggs-are-automatically-bad-for-the-heart",
+   "refCode": "EB-251",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "USA",
+   "topic": "Eggs",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eggs are automatically bad for the heart.",
+   "body": "Current guidance emphasizes overall diet and saturated fat rather than banning eggs.",
+   "detail": "Protein, choline, B12, selenium.",
+   "sources": [
+    "ahaEggs"
+   ]
+  },
+  {
+   "slug": "myth-252-everyone-needs-cow-s-milk-for-calcium",
+   "refCode": "EB-252",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Dairy",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Everyone needs cow's milk for calcium.",
+   "body": "Milk is one source, not the only source.",
+   "detail": "Calcium can come from dairy, fortified foods, fish bones, tofu, greens.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-253-everyone-should-avoid-gluten",
+   "refCode": "EB-253",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Gluten",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Everyone should avoid gluten.",
+   "body": "Avoidance is medically necessary for some people, not everyone.",
+   "detail": "Gluten is wheat/barley/rye protein.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-254-microwaving-makes-food-radioactive",
+   "refCode": "EB-254",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Microwave",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Microwaving makes food radioactive.",
+   "body": "Microwaving does not make food radioactive.",
+   "detail": "Non-ionizing electromagnetic energy.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-255-msg-is-inherently-toxic-at-normal-food-use-level",
+   "refCode": "EB-255",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "MSG",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "MSG is inherently toxic at normal food-use levels.",
+   "body": "Blanket toxicity claims are unsupported by safety assessments.",
+   "detail": "Glutamate and sodium.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-256-sugar-feeds-cancer-so-stopping-sugar-cures-cance",
+   "refCode": "EB-256",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Cancer",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Sugar feeds cancer, so stopping sugar cures cancer.",
+   "body": "Stopping sugar does not shrink or cure cancer; high-sugar patterns may contribute to obesity risk.",
+   "detail": "Glucose is used by normal and cancer cells.",
+   "sources": [
+    "nciMyths"
+   ]
+  },
+  {
+   "slug": "myth-257-all-artificial-sweeteners-cause-cancer",
+   "refCode": "EB-257",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Sweeteners",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "All artificial sweeteners cause cancer.",
+   "body": "No blanket conclusion applies to all sweeteners.",
+   "detail": "Different sweeteners have different evidence.",
+   "sources": [
+    "nciSweet"
+   ]
+  },
+  {
+   "slug": "myth-258-juice-cleanses-remove-toxins",
+   "refCode": "EB-258",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Detox",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Juice cleanses remove toxins.",
+   "body": "Evidence for commercial detoxes is weak and not compelling for toxin elimination.",
+   "detail": "Mostly water and carbohydrate; often low energy.",
+   "sources": [
+    "nccih"
+   ]
+  },
+  {
+   "slug": "myth-259-all-carbohydrates-are-unhealthy",
+   "refCode": "EB-259",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Carbohydrates",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "All carbohydrates are unhealthy.",
+   "body": "Carbohydrate quality matters.",
+   "detail": "Whole grains, fruits, vegetables and pulses provide useful carbohydrate/fibre.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-260-eating-fat-automatically-makes-you-fat",
+   "refCode": "EB-260",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "USA",
+   "topic": "Fat",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Eating fat automatically makes you fat.",
+   "body": "Total intake and dietary pattern determine weight change.",
+   "detail": "Fat is essential and energy-dense.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-261-frozen-vegetables-have-no-vitamins",
+   "refCode": "EB-261",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Canada",
+   "topic": "Frozen vegetables",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Frozen vegetables have no vitamins.",
+   "body": "Freezing can preserve nutrients effectively.",
+   "detail": "Often retain many nutrients after freezing.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-262-frozen-fruit-has-no-nutritional-value",
+   "refCode": "EB-262",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Canada",
+   "topic": "Frozen fruit",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Frozen fruit has no nutritional value.",
+   "body": "Frozen fruit can be nutritious.",
+   "detail": "Fibre, vitamins and phytochemicals.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-263-spicy-food-causes-ulcers-in-everyone",
+   "refCode": "EB-263",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Mexico",
+   "topic": "Chili",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Spicy food causes ulcers in everyone.",
+   "body": "H. pylori and NSAIDs are major ulcer causes; spicy foods may worsen symptoms for some.",
+   "detail": "Capsaicin; foods vary.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-264-avocado-dairy-is-poisonous",
+   "refCode": "EB-264",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Mexico",
+   "topic": "Food combinations",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Avocado + dairy is poisonous.",
+   "body": "No established toxic interaction.",
+   "detail": "Unsaturated fat, fibre plus dairy nutrients.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-265-beans-and-rice-should-not-be-eaten-together",
+   "refCode": "EB-265",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Brazil",
+   "topic": "Beans + rice",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Beans and rice should not be eaten together.",
+   "body": "They can complement amino-acid patterns and form a nutritious meal.",
+   "detail": "Protein, carbohydrate, fibre, folate, minerals.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-266-acai-detoxifies-the-body-by-itself",
+   "refCode": "EB-266",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Brazil",
+   "topic": "Acai",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Acai detoxifies the body by itself.",
+   "body": "No single fruit detoxifies the body.",
+   "detail": "Polyphenols, fibre, fats depending on product.",
+   "sources": [
+    "nccih"
+   ]
+  },
+  {
+   "slug": "myth-267-any-amount-of-red-meat-is-automatically-unhealth",
+   "refCode": "EB-267",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Argentina",
+   "topic": "Red meat",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Any amount of red meat is automatically unhealthy.",
+   "body": "Amount, processing and overall pattern matter.",
+   "detail": "Protein, iron, zinc, B12.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-268-bread-always-causes-weight-gain",
+   "refCode": "EB-268",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "UK",
+   "topic": "Bread",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Bread always causes weight gain.",
+   "body": "Weight depends on total intake and pattern; whole-grain bread can be nutritious.",
+   "detail": "Carbohydrate, fibre and micronutrients vary.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-269-potatoes-are-nutritionally-empty",
+   "refCode": "EB-269",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "UK",
+   "topic": "Potatoes",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Potatoes are nutritionally empty.",
+   "body": "Preparation matters; potatoes can be nutrient-dense.",
+   "detail": "Potassium, vitamin C, carbohydrate, fibre.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-270-skipping-breakfast-automatically-causes-obesity",
+   "refCode": "EB-270",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "UK",
+   "topic": "Breakfast",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Skipping breakfast automatically causes obesity.",
+   "body": "Not a universal cause of obesity.",
+   "detail": "Energy intake and patterns vary.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-271-cheese-is-always-unhealthy",
+   "refCode": "EB-271",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "France",
+   "topic": "Cheese",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cheese is always unhealthy.",
+   "body": "Portion and overall diet matter.",
+   "detail": "Protein, calcium; saturated fat varies.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-272-pasta-turns-directly-into-body-fat",
+   "refCode": "EB-272",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Italy",
+   "topic": "Pasta",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Pasta turns directly into body fat.",
+   "body": "Excess energy can be stored as fat; pasta itself is not directly converted into body fat in every meal.",
+   "detail": "Carbohydrate.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-273-cooking-tomatoes-destroys-all-nutrients",
+   "refCode": "EB-273",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Italy",
+   "topic": "Tomatoes",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Cooking tomatoes destroys all nutrients.",
+   "body": "Cooking changes nutrient availability rather than destroying everything.",
+   "detail": "Lycopene availability can rise with cooking; some vitamins fall.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-274-healthy-olive-oil-can-be-consumed-without-limits",
+   "refCode": "EB-274",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Spain",
+   "topic": "Olive oil",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Healthy olive oil can be consumed without limits.",
+   "body": "Healthy fats still contain substantial energy.",
+   "detail": "Mostly monounsaturated fat; energy-dense.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-275-potatoes-are-as-unhealthy-as-sweets-because-both",
+   "refCode": "EB-275",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Germany",
+   "topic": "Potatoes",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Potatoes are as unhealthy as sweets because both are carbs.",
+   "body": "Food source and nutrient density matter.",
+   "detail": "Potassium, vitamin C, fibre versus mainly free sugars in sweets.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-276-raw-fish-is-always-safe",
+   "refCode": "EB-276",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Japan",
+   "topic": "Sushi",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Raw fish is always safe.",
+   "body": "Raw fish requires safe sourcing, handling and appropriate controls.",
+   "detail": "Protein, B12, iodine; possible parasite risk.",
+   "sources": [
+    "fiveKeys"
+   ]
+  },
+  {
+   "slug": "myth-277-white-rice-is-toxic-because-it-lacks-fibre",
+   "refCode": "EB-277",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Japan",
+   "topic": "Rice",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "White rice is toxic because it lacks fibre.",
+   "body": "Lower fibre is not the same as toxicity.",
+   "detail": "Carbohydrate, some protein.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-278-every-fermented-food-is-automatically-probiotic",
+   "refCode": "EB-278",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "South Korea",
+   "topic": "Kimchi",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Every fermented food is automatically probiotic.",
+   "body": "Products vary; not every fermented food delivers the same live cultures.",
+   "detail": "Fermentation may involve live microbes.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-279-soy-foods-cause-infertility-in-everyone",
+   "refCode": "EB-279",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "China",
+   "topic": "Soy",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Soy foods cause infertility in everyone.",
+   "body": "Human evidence does not support a universal infertility effect.",
+   "detail": "Protein, fibre, unsaturated fats, isoflavones.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-280-msg-causes-severe-reactions-in-everyone",
+   "refCode": "EB-280",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "China",
+   "topic": "MSG",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "MSG causes severe reactions in everyone.",
+   "body": "Universal reaction claims are unsupported.",
+   "detail": "Glutamate and sodium.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-281-banana-and-milk-create-toxins",
+   "refCode": "EB-281",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "India",
+   "topic": "Banana + milk",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Banana and milk create toxins.",
+   "body": "No established toxic interaction.",
+   "detail": "Carbohydrate, potassium, B6 plus dairy nutrients.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-282-yogurt-at-night-always-causes-respiratory-diseas",
+   "refCode": "EB-282",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "India",
+   "topic": "Yogurt",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Yogurt at night always causes respiratory disease.",
+   "body": "Timing does not make yogurt universally disease-causing.",
+   "detail": "Protein, calcium, fermented-food microbes.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-283-reheated-rice-is-always-safe-if-it-smells-fine",
+   "refCode": "EB-283",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "India",
+   "topic": "Rice safety",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Reheated rice is always safe if it smells fine.",
+   "body": "Rapid cooling, refrigeration and safe reheating matter; smell is unreliable.",
+   "detail": "Cooked rice can support Bacillus cereus growth.",
+   "sources": [
+    "fiveKeys"
+   ]
+  },
+  {
+   "slug": "myth-284-ghee-burns-body-fat",
+   "refCode": "EB-284",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "India",
+   "topic": "Ghee",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Ghee burns body fat.",
+   "body": "No food automatically burns body fat.",
+   "detail": "Mostly fat and energy-dense.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-285-dates-are-unhealthy-because-they-contain-natural",
+   "refCode": "EB-285",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Middle East",
+   "topic": "Dates",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Dates are unhealthy because they contain natural sugar.",
+   "body": "Whole dates contain nutrients, though portions matter.",
+   "detail": "Carbohydrate, fibre, potassium.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-286-tahini-is-unhealthy-because-it-contains-fat",
+   "refCode": "EB-286",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Middle East",
+   "topic": "Tahini",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Tahini is unhealthy because it contains fat.",
+   "body": "Its fat is part of its nutrient profile; portion matters.",
+   "detail": "Unsaturated fats, protein, minerals.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-287-fruit-destroys-yogurt-s-nutrients",
+   "refCode": "EB-287",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Turkey",
+   "topic": "Yogurt + fruit",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fruit destroys yogurt's nutrients.",
+   "body": "No evidence of nutrient destruction from combining them.",
+   "detail": "Protein, calcium, fruit fibre/vitamins.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-288-gluten-free-foods-are-automatically-healthier",
+   "refCode": "EB-288",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Australia",
+   "topic": "Gluten-free",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Gluten-free foods are automatically healthier.",
+   "body": "Gluten-free is not automatically healthier.",
+   "detail": "Products vary in fibre, sugar, fat and micronutrients.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-289-local-honey-cures-every-allergy",
+   "refCode": "EB-289",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Australia",
+   "topic": "Honey",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Local honey cures every allergy.",
+   "body": "Evidence does not establish universal allergy cure.",
+   "detail": "Sugars and minor bioactive compounds.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-290-milk-always-increases-respiratory-mucus",
+   "refCode": "EB-290",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "New Zealand",
+   "topic": "Milk mucus",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Milk always increases respiratory mucus.",
+   "body": "Evidence does not support universal increased airway mucus production.",
+   "detail": "Protein, calcium.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-291-detox-tea-cleanses-the-liver-better-than-food",
+   "refCode": "EB-291",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Europe",
+   "topic": "Detox tea",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Detox tea cleanses the liver better than food.",
+   "body": "No strong evidence that commercial detox teas improve liver detoxification.",
+   "detail": "Herbal ingredients and fluids vary.",
+   "sources": [
+    "nccih"
+   ]
+  },
+  {
+   "slug": "myth-292-raw-food-is-always-healthier-than-cooked-food",
+   "refCode": "EB-292",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Europe",
+   "topic": "Raw food",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Raw food is always healthier than cooked food.",
+   "body": "Some nutrients become more available with cooking; others are heat-sensitive.",
+   "detail": "Nutrient effects vary by cooking method.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-293-organic-food-is-automatically-more-nutritious-in",
+   "refCode": "EB-293",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Europe",
+   "topic": "Organic food",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Organic food is automatically more nutritious in every way.",
+   "body": "Organic status alone does not guarantee superior nutrition.",
+   "detail": "Nutrient differences vary by crop and conditions.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-294-food-can-permanently-change-blood-ph-and-prevent",
+   "refCode": "EB-294",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Europe",
+   "topic": "Alkaline diet",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Food can permanently change blood pH and prevent disease.",
+   "body": "Diet can affect urine acidity but not permanently shift normal blood pH in healthy people.",
+   "detail": "Body tightly regulates blood pH.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-295-lemon-water-melts-belly-fat",
+   "refCode": "EB-295",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Europe",
+   "topic": "Lemon water",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Lemon water melts belly fat.",
+   "body": "No selective fat-melting effect.",
+   "detail": "Water and vitamin C.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-296-celery-has-negative-calories",
+   "refCode": "EB-296",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "North America",
+   "topic": "Celery",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Celery has negative calories.",
+   "body": "Digestion uses energy, but celery does not reliably create a net calorie loss.",
+   "detail": "Water, fibre and small amounts of micronutrients.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-297-coconut-oil-automatically-burns-fat",
+   "refCode": "EB-297",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "North America",
+   "topic": "Coconut oil",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Coconut oil automatically burns fat.",
+   "body": "No automatic fat-burning effect; moderation is appropriate.",
+   "detail": "Mostly saturated fat and energy-dense.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-298-fruit-must-be-eaten-alone-or-it-ferments-in-the",
+   "refCode": "EB-298",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Global",
+   "topic": "Fruit timing",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Fruit must be eaten alone or it ferments in the stomach.",
+   "body": "The stomach's acidic environment and digestion do not work like room-temperature fermentation.",
+   "detail": "Fibre, carbohydrate, vitamins, minerals.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-299-water-with-meals-stops-digestion",
+   "refCode": "EB-299",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Global",
+   "topic": "Water timing",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "Water with meals stops digestion.",
+   "body": "Normal water intake with meals does not stop digestion.",
+   "detail": "Water and electrolytes.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-300-if-a-little-vitamin-is-good-very-high-doses-are",
+   "refCode": "EB-300",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Global",
+   "topic": "Vitamins",
+   "audience": null,
+   "origin": "CLIENT",
+   "reviewNote": "From the client's Food Myths & Evidence Bank. Sources were matched by topic from the bank's source list: confirm each one supports this entry, and expand the explanation if needed, before publishing.",
+   "title": "If a little vitamin is good, very high doses are better.",
+   "body": "More is not always better and some vitamins can be toxic at high doses.",
+   "detail": "Vitamins have physiological roles; some can accumulate.",
+   "sources": [
+    "healthyDiet"
+   ]
+  },
+  {
+   "slug": "myth-eggs-pregnancy-bald-baby",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Eggs",
+   "audience": "PREGNANCY",
+   "title": "Eating eggs in pregnancy makes the baby be born without hair.",
+   "body": "A baby’s hair grows according to genes and normal development, not because of eggs the mother ate. In a Lusaka antenatal study, about half of the women agreed with this belief, which can lead them to skip a cheap, nutritious food.",
+   "detail": "Eggs provide protein, choline, vitamin B12 and other nutrients that support a healthy pregnancy.",
+   "sources": [
+    "chawama"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-okra-pregnancy-drooling",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Okra",
+   "audience": "PREGNANCY",
+   "title": "Okra in pregnancy makes the baby drool and produce too much mucus.",
+   "body": "Okra’s slime is digested like any other food. It does not pass to the baby or change how much a newborn drools. The belief was reported by women attending antenatal care in Lusaka.",
+   "detail": "Okra provides fibre, folate and vitamin C.",
+   "sources": [
+    "chawama"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-offal-pregnancy-cord",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Offal",
+   "audience": "PREGNANCY",
+   "title": "Eating offal in pregnancy wraps the cord around the baby’s neck.",
+   "body": "How the umbilical cord lies depends on the baby’s movement in the womb, not on what the mother eats. Properly cooked organ meats can be part of a pregnancy diet in normal amounts.",
+   "detail": "Organ meats can provide iron and B vitamins. Liver is very high in vitamin A, so large amounts should be avoided in pregnancy.",
+   "sources": [
+    "chawama"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-bones-pregnancy-labour",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Bones",
+   "audience": "PREGNANCY",
+   "title": "Chewing bones in pregnancy gives the baby a high head and a long labour.",
+   "body": "There is no way for food to change the shape of the baby’s head or the length of labour. This belief was recorded among pregnant women in Lusaka.",
+   "detail": "Soft edible bones, such as those in small fish, can add calcium.",
+   "sources": [
+    "chawama"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-sugarcane-pregnancy-skin",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sugar cane",
+   "audience": "PREGNANCY",
+   "title": "Sugar cane in pregnancy gives the baby rough, cracked skin.",
+   "body": "A baby’s skin is not affected by sugar cane the mother eats. Like any sweet food, sugar cane is best eaten in moderation, but it does not harm the baby’s skin.",
+   "detail": "Sugar cane is mostly sugar and water.",
+   "sources": [
+    "chawama"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-salt-after-delivery-cord",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Salt",
+   "audience": "PREGNANCY",
+   "title": "New mothers must avoid salt until the baby’s cord stump heals.",
+   "body": "The cord stump heals through clean, dry care, not through the mother’s salt intake. Three in four women in a Lusaka study agreed with this belief. Adults should still keep salt below about one teaspoon (5 g) a day.",
+   "detail": "Salt is not needed in large amounts, but avoiding it completely is not needed for cord healing.",
+   "sources": [
+    "chawama",
+    "salt"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-meat-vegetables-after-delivery",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Meat",
+   "audience": "PREGNANCY",
+   "title": "Meat and vegetables soon after delivery cause severe stomach pain.",
+   "body": "After giving birth, a mother needs good food to recover and to breastfeed. Most women in a Lusaka study disagreed with this belief, and there is no evidence that meat or vegetables cause the pain.",
+   "detail": "Meat provides protein and iron; vegetables provide vitamins, minerals and fibre.",
+   "sources": [
+    "chawama"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-colostrum-dirty",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Breastfeeding",
+   "audience": "CHILDREN",
+   "title": "The first yellow breast milk (colostrum) is dirty and should be thrown away.",
+   "body": "Colostrum is the baby’s first food and is meant to be given. WHO and UNICEF recommend starting breastfeeding within the first hour after birth.",
+   "detail": "Colostrum is thick and yellowish because it is concentrated, not because it is dirty.",
+   "sources": [
+    "iycf"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-water-before-six-months",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Breastfeeding",
+   "audience": "CHILDREN",
+   "title": "Babies under six months need water when it is hot.",
+   "body": "Exclusive breastfeeding means giving only breast milk for the first six months, with no other food or water. Breast milk already contains the water a baby needs.",
+   "detail": "Giving water early can fill the baby’s stomach and replace breast milk.",
+   "sources": [
+    "nlis"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-breast-not-enough",
+   "kind": "MYTH_BUSTER",
+   "verdict": "NEEDS_CONTEXT",
+   "context": "Zambia",
+   "topic": "Breastfeeding",
+   "audience": "CHILDREN",
+   "title": "Breast milk alone is not enough, so babies need porridge before six months.",
+   "body": "For the first six months, breast milk on its own meets a baby’s needs. From six months, other foods are added while breastfeeding continues. Feeling that milk is not enough was a common reason mothers in southern Zambia gave for starting other foods early. A health worker can help if you are worried about supply.",
+   "detail": "Feeding often helps the body make more milk.",
+   "sources": [
+    "mazabuka",
+    "iycf"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-mouldy-groundnuts-roast",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": null,
+   "title": "Mouldy groundnuts are fine once you remove the mould or roast them.",
+   "body": "Mould on groundnuts and maize can produce aflatoxins, harmful substances linked to stunting and weakened immunity. You cannot see aflatoxin, and cooking does not reliably remove it. Throw away mouldy, shrivelled or discoloured nuts and grain.",
+   "detail": "Clean, dry, well-stored groundnuts are a nutritious source of protein and healthy fats.",
+   "sources": [
+    "aflatoxin"
+   ],
+   "section": "Introduction and discussion",
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-clean-groundnuts-safe",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FOOD_SAFETY",
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": null,
+   "title": "If groundnuts look clean, they cannot contain aflatoxin.",
+   "body": "Aflatoxin is invisible. In a Zambian study, 17% of maize and groundnut samples from markets were above the national safety limit. Buy from sellers who store food dry and off the ground, and throw away damaged nuts.",
+   "detail": "Pounded groundnut powder hides the warning signs, such as mould and discolouration, that you can see in whole nuts.",
+   "sources": [
+    "aflatoxin"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-storage-doesnt-matter",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FOOD_SAFETY",
+   "context": "Zambia",
+   "topic": "Maize",
+   "audience": null,
+   "title": "Once maize or groundnuts are dry and bought, storage doesn’t matter.",
+   "body": "In a Zambian study, storing safe maize and groundnuts in hot, damp conditions for one week raised aflatoxin more than a thousand times. Keep them in a cool, dry place, off the floor, in clean bags or containers.",
+   "detail": "Good storage protects food you have already paid for.",
+   "sources": [
+    "aflatoxin"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-sugar-vitamin-a",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Sugar",
+   "audience": null,
+   "title": "Zambian sugar has vitamin A, so eating more sugar is a healthy way to get it.",
+   "body": "Zambia has required sugar to be fortified with vitamin A since 1998, but a study of retail sugar found only about one sample in nine met the required level. Vitamin A is better found in orange and dark-green foods, liver, eggs and milk. Free sugars should stay below 10% of daily energy.",
+   "detail": "Fortification helps a little, but it does not make sugar a health food.",
+   "sources": [
+    "sugarVitA",
+    "healthyDiet"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-iodised-salt-more",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Salt",
+   "audience": null,
+   "title": "Iodised salt is healthy, so it is fine to eat a lot of it.",
+   "body": "Iodised salt is the best salt to use, but the amount still matters. WHO advises adults to eat less than 5 g of salt a day, about one teaspoon, including salt already in food.",
+   "detail": "Too much salt raises blood pressure, which increases the risk of stroke and heart disease.",
+   "sources": [
+    "salt"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-children-adult-salt",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Salt",
+   "audience": "CHILDREN",
+   "title": "Children can eat food as salty as adults do.",
+   "body": "Children need less salt than adults, and no salt should be added to a baby’s food. WHO sets children’s limits below the adult limit, based on how much energy they need.",
+   "detail": "Cook family food with little salt and add flavour with herbs, onions and tomatoes.",
+   "sources": [
+    "salt",
+    "healthyDiet"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-insects-poor-food",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FALSE",
+   "context": "Zambia",
+   "topic": "Caterpillars",
+   "audience": null,
+   "title": "Caterpillars and edible insects are only food for hard times.",
+   "body": "Zambian food policy encourages traditional foods such as edible insects and caterpillars because they are nutrient-rich and add variety to the diet.",
+   "detail": "Edible insects can provide protein, fat and minerals.",
+   "sources": [
+    "foodPolicy"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-reheat-food-many-times",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FOOD_SAFETY",
+   "context": "Zambia",
+   "topic": "Leftovers",
+   "audience": null,
+   "title": "Leftover food is safe as long as you heat it again, however long it has been out.",
+   "body": "Germs grow quickly in cooked food left at room temperature. Keep cooked food hot (above 60 °C) or cold (below 5 °C), and do not leave it out for more than two hours.",
+   "detail": "Reheating does not undo all the harm once food has been left out too long.",
+   "sources": [
+    "fiveKeys"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "myth-same-board-raw-cooked",
+   "kind": "MYTH_BUSTER",
+   "verdict": "FOOD_SAFETY",
+   "context": "Zambia",
+   "topic": "Food safety",
+   "audience": null,
+   "title": "It’s fine to use the same board for raw meat and ready-to-eat food without washing it.",
+   "body": "Raw meat, chicken and fish can carry germs that spread to other foods. Keep them separate, and wash boards and knives before using them for cooked food or salad.",
+   "detail": "Separating raw and cooked food is one of WHO’s five keys to safer food.",
+   "sources": [
+    "fiveKeys"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-salt-teaspoon",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Salt",
+   "audience": null,
+   "title": "Adults should eat less than one teaspoon of salt a day.",
+   "body": "WHO recommends less than 5 g of salt a day for adults, about one level teaspoon. That includes the salt already in bread, stock cubes and snacks.",
+   "detail": null,
+   "sources": [
+    "salt"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-salt-world-average",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Salt",
+   "audience": null,
+   "title": "Most people eat about twice the salt they should.",
+   "body": "In 2021, adults worldwide ate about 11 g of salt a day on average, more than double WHO’s recommended limit.",
+   "detail": null,
+   "sources": [
+    "salt"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-salt-swaps",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Salt",
+   "audience": null,
+   "title": "Herbs and spices can replace a lot of salt.",
+   "body": "Cooking with little salt, removing the salt shaker from the table and flavouring food with herbs and spices are simple ways WHO suggests to eat less salt.",
+   "detail": null,
+   "sources": [
+    "salt"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-free-sugars",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Sugar",
+   "audience": null,
+   "title": "About 12 teaspoons is the upper limit for free sugars in a day.",
+   "body": "WHO advises keeping free sugars below 10% of daily energy, about 50 g or 12 teaspoons for most adults. Less than 5% brings extra benefits.",
+   "detail": null,
+   "sources": [
+    "healthyDiet"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-400g-fruit-veg",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Vegetables",
+   "audience": null,
+   "title": "Aim for at least 400 g of fruit and vegetables a day.",
+   "body": "WHO recommends at least 400 g of fruit and vegetables a day for everyone over 10, roughly five handfuls. Children aged 2 to 5 need at least 250 g.",
+   "detail": null,
+   "sources": [
+    "healthyDiet"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-fats",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Fats",
+   "audience": null,
+   "title": "The type of fat matters as much as the amount.",
+   "body": "WHO advises that saturated fat stays under 10% of daily energy and trans fat under 1%. Fats from groundnuts, fish and vegetable oils are better choices than fatty meat and hard fats.",
+   "detail": null,
+   "sources": [
+    "healthyDiet"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-potassium-beans",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Beans",
+   "audience": null,
+   "title": "Beans are one of the richest sources of potassium.",
+   "body": "Beans and peas contain about 1,300 mg of potassium per 100 g. WHO recommends adults get at least 3,510 mg a day, which helps balance the effect of salt on blood pressure.",
+   "detail": null,
+   "sources": [
+    "potassium"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-first-hour",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Breastfeeding",
+   "audience": "CHILDREN",
+   "title": "Breastfeeding should start within the first hour after birth.",
+   "body": "WHO and UNICEF recommend starting breastfeeding within one hour of birth, then giving only breast milk for the first six months.",
+   "detail": null,
+   "sources": [
+    "iycf"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-breastfeed-two-years",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Breastfeeding",
+   "audience": "CHILDREN",
+   "title": "Breastfeeding is recommended up to two years and beyond.",
+   "body": "From six months, babies start eating other foods, but WHO recommends continuing to breastfeed up to two years of age or beyond.",
+   "detail": null,
+   "sources": [
+    "iycf"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-complementary-no-salt-sugar",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Child feeding",
+   "audience": "CHILDREN",
+   "title": "Baby food needs no added salt or sugar.",
+   "body": "From six months, WHO recommends nutrient-rich foods with no added salt or sugar, and a varied diet that includes animal-source foods, fruits and vegetables.",
+   "detail": null,
+   "sources": [
+    "healthyDiet"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-meals-by-age",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Child feeding",
+   "audience": "CHILDREN",
+   "title": "Young children need more meals as they grow.",
+   "body": "WHO advises complementary foods 2 to 3 times a day at 6 to 8 months, 3 to 4 times a day at 9 to 11 months, and 3 to 4 meals a day from 12 to 23 months, alongside breastfeeding.",
+   "detail": null,
+   "sources": [
+    "childQa"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-thick-porridge",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Child feeding",
+   "audience": "CHILDREN",
+   "title": "A baby’s first porridge should be thick, not watery.",
+   "body": "WHO advises starting at six months with thick porridge and well-mashed foods, then moving on to mashed family foods as the baby grows.",
+   "detail": null,
+   "sources": [
+    "childQa"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-undernutrition-deaths",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Child health",
+   "audience": "CHILDREN",
+   "title": "Undernutrition is linked to almost half of child deaths.",
+   "body": "WHO estimates that undernutrition is associated with about 45% of deaths among children under five. Good feeding in the first two years makes a lasting difference.",
+   "detail": null,
+   "sources": [
+    "iycf"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-exclusive-bf-global",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Breastfeeding",
+   "audience": "CHILDREN",
+   "title": "Fewer than half of babies worldwide are exclusively breastfed.",
+   "body": "Only about 47% of infants under six months worldwide were exclusively breastfed between 2018 and 2025, according to WHO.",
+   "detail": null,
+   "sources": [
+    "iycf"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-five-keys",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Food safety",
+   "audience": null,
+   "title": "Five habits prevent most food poisoning at home.",
+   "body": "WHO’s five keys to safer food are: keep clean, separate raw and cooked, cook thoroughly, keep food at safe temperatures, and use safe water and raw materials.",
+   "detail": null,
+   "sources": [
+    "fiveKeys"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-danger-zone",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Food safety",
+   "audience": null,
+   "title": "Germs multiply fastest between 5 °C and 60 °C.",
+   "body": "WHO calls this range the danger zone. Keep cooked food above 60 °C or below 5 °C, and don’t leave it at room temperature for more than two hours.",
+   "detail": null,
+   "sources": [
+    "fiveKeys"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-cook-70",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Food safety",
+   "audience": null,
+   "title": "Cooking food until it is steaming hot kills most germs.",
+   "body": "WHO advises cooking food thoroughly, especially meat, chicken, eggs and fish, so that it reaches 70 °C. Soups and stews should be brought to the boil.",
+   "detail": null,
+   "sources": [
+    "fiveKeys"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-200-diseases",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Food safety",
+   "audience": null,
+   "title": "More than 200 diseases can be caused by unsafe food.",
+   "body": "Illnesses from unsafe food range from diarrhoea to cancers, according to WHO. Clean hands, safe water and proper cooking prevent most of them.",
+   "detail": null,
+   "sources": [
+    "safeFood"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-zambia-fbdg",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": "Zambia",
+   "topic": "Healthy diet",
+   "audience": null,
+   "title": "Zambia has its own food-based dietary guidelines.",
+   "body": "Zambia published its first food-based dietary guidelines in November 2021. They group foods into six food groups and give practical advice for healthy Zambian meals.",
+   "detail": null,
+   "sources": [
+    "fbdg"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-sugar-fortified-1998",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": "Zambia",
+   "topic": "Vitamin A",
+   "audience": null,
+   "title": "Zambia has fortified sugar with vitamin A since 1998.",
+   "body": "Sugar sold in Zambia must be fortified with vitamin A. Studies have found that many retail samples fall short of the required level, so vitamin A-rich foods are still important.",
+   "detail": null,
+   "sources": [
+    "sugarVitA"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-ofsp-100g",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": null,
+   "topic": "Sweet potato",
+   "audience": "CHILDREN",
+   "title": "A small orange sweet potato can cover a child’s vitamin A for the day.",
+   "body": "About 100 g of orange-fleshed sweet potato can meet a young child’s daily vitamin A needs. White-fleshed varieties contain much less.",
+   "detail": null,
+   "sources": [
+    "ofsp"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-ofsp-zambia",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": "Zambia",
+   "topic": "Sweet potato",
+   "audience": null,
+   "title": "Zambia has bred its own orange-fleshed sweet potato varieties.",
+   "body": "Zambian breeders have released orange-fleshed sweet potato varieties that are rich in vitamin A, and some also give leaves to cook as a vegetable.",
+   "detail": null,
+   "sources": [
+    "ofspZambia"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-aflatoxin-storage",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": null,
+   "title": "Damp storage can make aflatoxin soar within a week.",
+   "body": "A Zambian study found that keeping maize and groundnuts hot and damp for one week raised aflatoxin levels more than a thousand times. Dry, cool storage keeps food safe.",
+   "detail": null,
+   "sources": [
+    "aflatoxin"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-aflatoxin-markets",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": "Zambia",
+   "topic": "Groundnuts",
+   "audience": null,
+   "title": "Some market maize and groundnuts exceed Zambia’s aflatoxin limit.",
+   "body": "In a study across 27 Zambian districts, 17% of market samples had more aflatoxin than Zambia allows (10 µg per kg). Choose whole, clean, undamaged nuts and grain.",
+   "detail": null,
+   "sources": [
+    "aflatoxin"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  },
+  {
+   "slug": "dyk-traditional-foods-policy",
+   "kind": "DID_YOU_KNOW",
+   "verdict": null,
+   "context": "Zambia",
+   "topic": "Traditional foods",
+   "audience": null,
+   "title": "Zambian food policy promotes traditional foods.",
+   "body": "Zambian policies encourage eating nutrient-rich traditional foods, including edible insects and caterpillars, to add variety to the diet.",
+   "detail": null,
+   "sources": [
+    "foodPolicy"
+   ],
+   "section": null,
+   "refCode": null,
+   "origin": "RESEARCH",
+   "reviewNote": "Researched for launch. Each claim was checked against the cited source on 22 Dec 2026."
+  }
+ ]
+}

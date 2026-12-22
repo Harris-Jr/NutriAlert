@@ -3,6 +3,9 @@ import {
   ALERT_KINDS,
   ALERT_SEVERITIES,
   CONTENT_STATUSES,
+  FACT_KINDS,
+  FACT_VERDICTS,
+  FACT_AUDIENCES,
   DIFFICULTIES,
   INGREDIENT_KINDS,
   QUESTION_TYPES,
@@ -219,4 +222,18 @@ export const pushTokenSchema = z.object({
   token: z.string().min(10),
   platform: z.enum(['ios', 'android', 'web']),
   subscription: z.any().optional(),
+});
+
+export const factSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/, 'Use lowercase letters, numbers and dashes'),
+  kind: z.enum(FACT_KINDS),
+  verdict: z.enum(FACT_VERDICTS).optional().nullable(),
+  context: z.string().trim().max(80).optional().nullable(),
+  topic: z.string().trim().max(80).optional().nullable(),
+  audience: z.enum(FACT_AUDIENCES).optional().nullable(),
+  refCode: z.string().trim().max(40).optional().nullable(),
+  reviewNote: z.string().optional().nullable(),
+  sources: z
+    .array(z.object({ sourceId: z.string(), section: z.string().optional().nullable() }))
+    .default([]),
 });
