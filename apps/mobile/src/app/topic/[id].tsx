@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import type { ArticleSummaryDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
-import { Button, Empty, ErrorView, H, Loading, Screen } from '@/components/ui';
+import { Button, Empty, ErrorView, H, Loading, Screen, PagedList } from '@/components/ui';
 import { ArticleRow } from '@/components/ArticleRow';
 
 export default function TopicScreen() {
@@ -15,7 +15,7 @@ export default function TopicScreen() {
   });
 
   return (
-    <Screen edges={[]}>
+    <Screen edges={[]} onRefresh={() => q.refetch()}>
       <Stack.Screen options={{ title: name ?? '' }} />
       <H>{name}</H>
       {q.isLoading ? (
@@ -23,7 +23,7 @@ export default function TopicScreen() {
       ) : q.error ? (
         <ErrorView message={errorMessage(q.error)} onRetry={() => q.refetch()} />
       ) : q.data?.length ? (
-        q.data.map((a) => <ArticleRow key={a.id} a={a} />)
+        <PagedList items={q.data} size={8} keyOf={(a) => a.id} render={(a) => <ArticleRow a={a} />} />
       ) : (
         <Empty icon="book-outline" message={t('learn.empty')} />
       )}

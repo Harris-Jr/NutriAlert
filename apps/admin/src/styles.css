@@ -27,6 +27,10 @@
   --focus: #0b5147;
   /* Motion: strong ease-out for responses, quick and never bouncy (this is a work tool). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Springs back past rest a touch, then settles. */
+  --spring-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Card expand: fast first, then slow. */
+  --expand: cubic-bezier(0.33, 1, 0.68, 1);
   font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 15px;
   line-height: 1.5;
@@ -165,10 +169,10 @@ h2 { letter-spacing: -0.012em; }
 
 /* Buttons answer on press-down: a small sink, released quickly. */
 .btn {
-  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: transform 380ms var(--spring-back), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   -webkit-tap-highlight-color: transparent;
 }
-.btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 80ms; }
+.btn:active:not(:disabled) { transform: scale(0.95); transition: transform 110ms var(--ease-out); }
 .tab { transition: color 150ms ease, border-color 150ms ease; }
 .tab:active { transform: scale(0.98); }
 .link:active { transform: scale(0.9); }
@@ -432,4 +436,86 @@ dl.facts dd { margin: 0; }
   .shell:has(.sidebar.collapsed) { grid-template-columns: 1fr; }
   .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   .sidebar-nav { overflow: visible; }
+}
+
+/* ───────── Motion ───────── */
+
+/* 06 Success tick: circle draws first, then the tick. 470 ms in all. */
+.success-tick { flex: none; vertical-align: middle; }
+.success-tick-circle, .success-tick-check {
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.success-tick-circle { transform: rotate(-90deg); transform-origin: 12px 12px; animation: draw 270ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.success-tick-check { animation: draw 200ms var(--ease-out) 270ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.saved { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--leaf-dark); font-weight: 600; }
+
+/* 03 Rolling number: each digit rolls up into place, 100 ms apart. */
+.rolling { display: inline-flex; line-height: 1.15; }
+.rolling-digit { display: inline-block; height: 1.15em; overflow: hidden; }
+.rolling-strip { display: flex; flex-direction: column; animation: roll 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rolling-strip > span { height: 1.15em; line-height: 1.15em; }
+@keyframes roll { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
+
+/* 05 Card expand: ease-out, fast first then slow, 350 ms. */
+.expand { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 350ms var(--expand), opacity 200ms ease; }
+.expand.open { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 350ms var(--expand), opacity 350ms var(--expand); }
+.expand > .expand-inner { overflow: hidden; min-height: 0; }
+.expand-toggle { display: inline-flex; align-items: center; gap: 0.3rem; }
+.expand-toggle .chev { transition: transform 350ms var(--expand); }
+.expand-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+/* A new page of a list fades in. */
+.page-fade { animation: page-in 200ms var(--ease-out); }
+@keyframes page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* 04 Drag to reorder: the lifted row grows to 105%, the others slide out of the way. */
+.reorder { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+.reorder-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.4fr) minmax(0, 1fr) 80px 90px minmax(0, 1fr) 112px;
+  column-gap: 0.75rem;
+  row-gap: 0;
+  align-items: center;
+  padding: 0.6rem 0.75rem 0.6rem 0.25rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: transform 220ms var(--ease-out), box-shadow 200ms ease;
+  position: relative;
+}
+.reorder-row.head { background: transparent; border-color: transparent; padding-top: 0; padding-bottom: 0; color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; }
+.reorder-row.lifted {
+  z-index: 3;
+  transition: box-shadow 200ms ease;
+  box-shadow: 0 14px 34px rgba(9, 21, 43, 0.18), 0 2px 6px rgba(9, 21, 43, 0.08);
+  cursor: grabbing;
+}
+.reorder-row.settling { transition: transform 260ms var(--spring-back), box-shadow 260ms ease; }
+.drag-handle {
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft);
+  cursor: grab; touch-action: none;
+}
+.drag-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.reorder-editor { padding: 0.75rem 0.5rem 0.5rem 3.25rem; }
+.reorder.instant .reorder-row { transition: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (hover: hover) and (pointer: fine) { .drag-handle:hover { background: var(--paper); color: var(--ink); } }
+@media (max-width: 900px) {
+  .reorder-row { grid-template-columns: 44px minmax(0, 1fr) 112px; }
+  .reorder-row .hide-narrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-tick-circle, .success-tick-check { animation: none; stroke-dashoffset: 0; }
+  .rolling-strip { animation: none; }
+  .expand, .expand.open, .expand-toggle .chev, .reorder-row, .reorder-row.settling, .btn { transition: none; }
+  .page-fade { animation: none; }
 }

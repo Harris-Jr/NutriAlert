@@ -12,12 +12,12 @@ export default function Home() {
   const { C, T } = useTheme(),
     { t } = useI18n(),
     { user } = useAuth();
-  const { featured } = useLessons();
+  const { featured, query } = useLessons();
   const { height, width } = useWindowDimensions();
   const size = Math.min(376, width * 0.82, height * 0.365);
   const name = user?.name?.trim().split(/\s+/)[0];
   return (
-    <Screen edges={[]}>
+    <Screen edges={[]} onRefresh={() => query.refetch()}>
       <H level="heading">{name ? t('nav.hi', { name }) : t('nav.noName')}</H>
       <Image
         source={require('../../../assets/meal.png')}

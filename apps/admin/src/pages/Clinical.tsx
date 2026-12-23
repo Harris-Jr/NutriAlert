@@ -4,6 +4,7 @@ import { CLINICAL_MAX_MONTHS, type Paginated } from '@nutrialert/shared';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { Empty, ErrorBox, Field, PageHeader, Pager, Status } from '../components/ui';
+import { SuccessTick } from '../components/motion';
 
 interface Request {
   id: string;
@@ -60,6 +61,7 @@ function maxDate() {
 
 export function Clinical() {
   const [status, setStatus] = useState('PENDING');
+  const [notice, setNotice] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const { user } = useAuth();
   const q = useQuery({
@@ -86,29 +88,51 @@ export function Clinical() {
         </select>
       </div>
       <ErrorBox error={q.error} />
+      {notice && (
+        <p className="saved" role="status" key={notice}>
+          <SuccessTick /> {notice}
+        </p>
+      )}
       {q.data && !q.data.items.length && <Empty>{status === 'PENDING' ? 'No requests are waiting.' : 'Nothing to show.'}</Empty>}
       <div className="stack">
-        {q.data?.items.map((r) => <RequestCard key={r.id} r={r} />)}
+        {q.data?.items.map((r) => <RequestCard key={r.id} r={r} onDone={setNotice} />)}
       </div>
       {q.data && <Pager page={q.data.page} pageSize={q.data.pageSize} total={q.data.total} onPage={setPage} />}
     </>
   );
 }
 
-function RequestCard({ r }: { r: Request }) {
+function RequestCard({ r, onDone }: { r: Request; onDone: (msg: string) => void }) {
   const qc = useQueryClient();
   const [method, setMethod] = useState('');
   // Pre-fill with the reported certificate expiry, if it is within the allowed window.
   const [until, setUntil] = useState(r.licenceExpiresOn && r.licenceExpiresOn.slice(0, 10) <= maxDate() ? r.licenceExpiresOn.slice(0, 10) : '');
   const [note, setNote] = useState('');
   const [reason, setReason] = useState('');
+  // Decided requests start folded so the list stays short; pending ones are open.
+  const [open, setOpen] = useState(r.status === 'PENDING');
   const done = () => void qc.invalidateQueries({ queryKey: ['clinical'] });
   const approve = useMutation({
     mutationFn: () => api(`/admin/clinical/${r.id}/approve`, { body: { method, validUntil: until, note: note || null } }),
-    onSuccess: done,
+    onSuccess: () => {
+      onDone(`${r.registeredName} is verified until ${fmt(`${until}T12:00:00Z`)}`);
+      done();
+    },
   });
-  const reject = useMutation({ mutationFn: () => api(`/admin/clinical/${r.id}/reject`, { body: { reason } }), onSuccess: done });
-  const revoke = useMutation({ mutationFn: () => api(`/admin/clinical/${r.id}/revoke`, { body: { reason } }), onSuccess: done });
+  const reject = useMutation({
+    mutationFn: () => api(`/admin/clinical/${r.id}/reject`, { body: { reason } }),
+    onSuccess: () => {
+      onDone(`${r.registeredName}’s request was not approved`);
+      done();
+    },
+  });
+  const revoke = useMutation({
+    mutationFn: () => api(`/admin/clinical/${r.id}/revoke`, { body: { reason } }),
+    onSuccess: () => {
+      onDone(`${r.registeredName}’s access was revoked`);
+      done();
+    },
+  });
   const reg = REGULATOR[r.regulator] ?? REGULATOR.OTHER;
   const contact = [r.user.phone && `${r.user.phone}${r.user.phoneVerifiedAt ? ' (confirmed)' : ''}`, r.user.email && `${r.user.email}${r.user.emailVerifiedAt ? ' (confirmed)' : ''}`]
     .filter(Boolean)
@@ -117,8 +141,26 @@ function RequestCard({ r }: { r: Request }) {
     <section className="card">
       <div className="row space">
         <h2 className="card-title">{r.registeredName}</h2>
-        <Status value={r.expired ? 'EXPIRED' : r.status} />
+        <div className="row">
+          <Status value={r.expired ? 'EXPIRED' : r.status} />
+          {r.status !== 'PENDING' && (
+            <button className="btn ghost expand-toggle" aria-expanded={open} aria-controls={`req-${r.id}`} onClick={() => setOpen(!open)}>
+              {open ? 'Hide details' : 'Details'}
+              <svg className="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
+      {!open && (
+        <p className="muted" style={{ margin: '0.25rem 0 0' }}>
+          {PROFESSION[r.profession] ?? r.profession}, {r.regulator} {r.registrationNumber}
+          {r.status === 'VERIFIED' && r.validUntil ? `. Access until ${fmt(r.validUntil)}` : ''}
+        </p>
+      )}
+      <div id={`req-${r.id}`} className={`expand${open ? ' open' : ''}`}>
+        <div className="expand-inner">
       <dl className="facts">
         <dt>Profession</dt>
         <dd>{PROFESSION[r.profession] ?? r.profession}</dd>
@@ -149,6 +191,8 @@ function RequestCard({ r }: { r: Request }) {
           </>
         )}
       </dl>
+        </div>
+      </div>
 
       {r.status === 'PENDING' && (
         <>

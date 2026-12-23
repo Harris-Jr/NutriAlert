@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { api } from '../api';
 import { useLanguages } from '../hooks';
-import { Empty, ErrorBox, PageHeader } from '../components/ui';
+import { Empty, ErrorBox, PageHeader, Pager } from '../components/ui';
+import { useClientPage } from '../components/motion';
 
 interface Item {
   entity: string;
@@ -26,6 +27,7 @@ const LABEL: Record<string, string> = { article: 'Guide', question: 'Question', 
 
 export function ReviewQueue() {
   const q = useQuery({ queryKey: ['review-queue'], queryFn: () => api<Item[]>('/admin/translations/queue') });
+  const paged = useClientPage(q.data, 20);
   const { data: langs } = useLanguages();
   const name = (c: string) => langs?.find((l) => l.code === c)?.name ?? c;
   return (
@@ -34,6 +36,7 @@ export function ReviewQueue() {
       <ErrorBox error={q.error} />
       {q.data && !q.data.length && <Empty>Nothing waiting for review.</Empty>}
       {!!q.data?.length && (
+        <>
         <table className="table">
           <thead>
             <tr>
@@ -43,8 +46,8 @@ export function ReviewQueue() {
               <th>Submitted</th>
             </tr>
           </thead>
-          <tbody>
-            {q.data.map((i) => (
+          <tbody key={paged.page} className="page-fade">
+            {paged.pageItems.map((i) => (
               <tr key={`${i.entity}-${i.parentId}-${i.languageCode}`}>
                 <td>{LABEL[i.entity] ?? i.entity}</td>
                 <td>
@@ -59,6 +62,8 @@ export function ReviewQueue() {
             ))}
           </tbody>
         </table>
+          <Pager page={paged.page} pageSize={paged.pageSize} total={paged.total} onPage={paged.setPage} />
+        </>
       )}
     </>
   );

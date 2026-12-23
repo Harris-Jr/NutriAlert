@@ -1,31 +1,38 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { View } from 'react-native';
 import type { FactDto, Paginated } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
-import { S } from '@/components/theme';
 import { FactCard } from '@/components/FactCard';
-import { Button, Empty, ErrorView, Loading, Screen, Segmented, Small } from '@/components/ui';
+import { Empty, ErrorView, Loading, Pager, Screen, Segmented, Small } from '@/components/ui';
+import { Appear } from '@/components/motion';
+
+const PAGE_SIZE = 10;
 
 type Filter = 'all' | 'DID_YOU_KNOW' | 'MYTH_BUSTER';
 
 export default function FactsScreen() {
   const { t, lang } = useI18n();
   const [filter, setFilter] = useState<Filter>('all');
-  const q = useInfiniteQuery({
-    queryKey: ['facts', lang, filter],
-    initialPageParam: 1,
-    queryFn: ({ pageParam }) =>
-      api<Paginated<FactDto>>('/facts', { query: { page: pageParam, pageSize: 20, kind: filter === 'all' ? undefined : filter } }),
-    getNextPageParam: (last) => (last.page * last.pageSize < last.total ? last.page + 1 : undefined),
+  const [page, setPage] = useState(1);
+  const q = useQuery({
+    queryKey: ['facts', lang, filter, page],
+    queryFn: () =>
+      api<Paginated<FactDto>>('/facts', { query: { page, pageSize: PAGE_SIZE, kind: filter === 'all' ? undefined : filter } }),
+    // Keep the current page on screen while the next one loads.
+    placeholderData: keepPreviousData,
   });
-  const items = q.data?.pages.flatMap((p) => p.items) ?? [];
+  const items = q.data?.items ?? [];
+  const pageCount = q.data ? Math.max(1, Math.ceil(q.data.total / q.data.pageSize)) : 1;
   return (
-    <Screen edges={[]}>
+    <Screen edges={[]} onRefresh={() => q.refetch()}>
       <Segmented<Filter>
         value={filter}
-        onChange={setFilter}
+        onChange={(f) => {
+          setFilter(f);
+          setPage(1);
+        }}
         options={[
           { value: 'all', label: t('facts.all') },
           { value: 'DID_YOU_KNOW', label: t('facts.facts') },
@@ -40,19 +47,12 @@ export default function FactsScreen() {
         <Empty icon="bulb-outline" message={t('facts.empty')} />
       ) : (
         <View>
-          {items.map((f) => (
-            <FactCard key={f.id} fact={f} compact />
-          ))}
-          {q.hasNextPage && (
-            <View style={{ paddingTop: S.md }}>
-              <Button
-                title={t('facts.loadMore')}
-                variant="secondary"
-                onPress={() => q.fetchNextPage()}
-                loading={q.isFetchingNextPage}
-              />
-            </View>
-          )}
+          <Appear key={`${filter}-${q.data?.page}`} kind="fade">
+            {items.map((f) => (
+              <FactCard key={f.id} fact={f} compact />
+            ))}
+          </Appear>
+          <Pager page={page} pageCount={pageCount} onChange={setPage} />
         </View>
       )}
       <Small>{t('facts.educational')}</Small>

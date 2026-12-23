@@ -58,6 +58,9 @@ export const UI_STRINGS_EN = {
   'tabs.alerts': 'Alerts',
   'tabs.profile': 'Me',
 
+  'common.previous': 'Previous',
+  'common.next': 'Next',
+  'common.pageOf': 'Page {page} of {count}',
   'common.retry': 'Try again',
   'common.cancel': 'Cancel',
   'common.save': 'Save',

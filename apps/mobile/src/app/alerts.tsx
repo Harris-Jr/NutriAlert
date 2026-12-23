@@ -2,14 +2,13 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Platform, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Platform, Text, View } from 'react-native';
 import type { AlertDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { enablePush, pushSupported } from '@/lib/push';
 import { useI18n } from '@/lib/i18n';
-import { MAX_WIDTH, S, useTheme, type Palette } from '@/components/theme';
-import { Button, Card, Empty, ErrorView, FallbackNotice, H, Loading, Row, Small, Tag } from '@/components/ui';
+import { S, useTheme } from '@/components/theme';
+import { Button, Card, Empty, ErrorView, FallbackNotice, Loading, PagedList, Row, Screen, Small, Tag } from '@/components/ui';
 
 function severityTone(a: AlertDto) {
   return a.severity === 'CRITICAL' ? 'danger' : a.kind === 'OFFICIAL' ? 'zambezi' : 'leaf';
@@ -17,20 +16,12 @@ function severityTone(a: AlertDto) {
 
 export default function AlertsScreen() {
   const { C, T } = useTheme();
-  const styles = makeStyles(C);
   const { t, lang } = useI18n();
   const q = useQuery({ queryKey: ['alerts', lang], queryFn: () => api<AlertDto[]>('/alerts') });
   const [pushState, setPushState] = useState<'idle' | 'on' | 'off'>('idle');
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: C.paper }} edges={['bottom']}>
-      <ScrollView
-        contentContainerStyle={{ alignItems: 'center' }}
-        refreshControl={
-          <RefreshControl refreshing={q.isRefetching} onRefresh={() => void q.refetch()} tintColor={C.leaf} />
-        }
-      >
-        <View style={styles.inner}>
+    <Screen edges={['bottom']} onRefresh={() => q.refetch()}>
           <View style={{ gap: S.xs }}>
             <Small>{t('alerts.subtitle')}</Small>
           </View>
@@ -58,9 +49,12 @@ export default function AlertsScreen() {
           ) : !q.data?.length ? (
             <Empty icon="notifications-off-outline" message={t('alerts.empty')} />
           ) : (
-            q.data.map((a) => (
+            <PagedList
+              items={q.data}
+              size={8}
+              keyOf={(a) => a.id}
+              render={(a) => (
               <Card
-                key={a.id}
                 tone={severityTone(a) as 'leaf'}
                 onPress={() => router.push({ pathname: '/alert/[id]', params: { id: a.id } })}
               >
@@ -87,15 +81,9 @@ export default function AlertsScreen() {
                 </Row>
                 <FallbackNotice fallback={a.fallback} />
               </Card>
-            ))
+              )}
+            />
           )}
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+    </Screen>
   );
 }
-
-const makeStyles = (C: Palette) =>
-  StyleSheet.create({
-    inner: { width: '100%', maxWidth: MAX_WIDTH, padding: S.lg, gap: S.lg, paddingBottom: S.xxl },
-  });

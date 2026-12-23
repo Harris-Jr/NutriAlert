@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import {
+  type ScrollViewInstance,
   ActivityIndicator,
   Pressable,
   ScrollView,
@@ -15,36 +16,141 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { haptic, PressableScale, SPRING } from './motion';
+import { Appear, haptic, PressableScale, SPRING } from './motion';
+import { PullIndicator, usePullToRefresh } from './motion-kit';
 import { MAX_WIDTH, R, S, useTheme, type Palette, font } from './theme';
 import { useI18n } from '@/lib/i18n';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
+
+/** Lets content inside a Screen jump back to the top, e.g. when a list changes page. */
+const ScrollTopContext = createContext<() => void>(() => undefined);
+export const useScrollToTop = () => useContext(ScrollTopContext);
 
 export function Screen({
   children,
   scroll = true,
   padded = true,
   edges = ['top'],
+  onRefresh,
 }: {
   children: ReactNode;
   scroll?: boolean;
   padded?: boolean;
   edges?: ('top' | 'bottom')[];
+  /** Pull down to refresh (touch). Resolve the promise when fresh data is in. */
+  onRefresh?: () => Promise<unknown> | unknown;
 }) {
   const { C } = useTheme();
   const styles = makeStyles(C);
+  const ref = useRef<ScrollViewInstance>(null);
+  const pull = usePullToRefresh(onRefresh);
+  const toTop = useCallback(() => ref.current?.scrollTo({ y: 0, animated: true }), []);
   const inner = <View style={[styles.inner, padded && styles.padded]}>{children}</View>;
   return (
     <SafeAreaView style={styles.screen} edges={edges}>
-      {scroll ? (
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-          {inner}
-        </ScrollView>
-      ) : (
-        inner
-      )}
+      <ScrollTopContext.Provider value={toTop}>
+        {scroll ? (
+          <View style={{ flex: 1 }} {...pull.handlers}>
+            {pull.enabled && <PullIndicator style={pull.indicatorStyle} refreshing={pull.refreshing} color={C.leaf} />}
+            <ScrollView
+              ref={ref}
+              contentContainerStyle={styles.scroll}
+              keyboardShouldPersistTaps="handled"
+              scrollEventThrottle={16}
+              onScroll={(e) => pull.onScroll(e.nativeEvent.contentOffset.y)}
+              // The custom pull replaces the platform's own overscroll at the top.
+              bounces={!pull.enabled}
+              overScrollMode={pull.enabled ? 'never' : 'auto'}
+            >
+              <Animated.View style={[{ width: '100%', alignItems: 'center', flexGrow: 1 }, pull.contentStyle]}>{inner}</Animated.View>
+            </ScrollView>
+          </View>
+        ) : (
+          inner
+        )}
+      </ScrollTopContext.Provider>
     </SafeAreaView>
+  );
+}
+
+/** Splits a list into pages. Resets to page 1 when the list itself changes. */
+export function usePaged<T>(items: T[] | undefined, size = 8) {
+  const [page, setPage] = useState(1);
+  const list = items ?? [];
+  const pageCount = Math.max(1, Math.ceil(list.length / size));
+  const key = list.length;
+  useEffect(() => setPage(1), [key]);
+  const current = Math.min(page, pageCount);
+  const pageItems = useMemo(() => list.slice((current - 1) * size, current * size), [list, current, size]);
+  return { page: current, pageCount, pageItems, setPage, total: list.length };
+}
+
+/**
+ * Previous / Next with "Page 2 of 5" between. Moving to another page fades the
+ * new items in and scrolls back to the top of the screen.
+ */
+export function Pager({ page, pageCount, onChange }: { page: number; pageCount: number; onChange: (page: number) => void }) {
+  const { C, T } = useTheme();
+  const { t } = useI18n();
+  const toTop = useScrollToTop();
+  if (pageCount <= 1) return null;
+  const go = (p: number) => {
+    haptic.select();
+    onChange(p);
+    toTop();
+  };
+  const btn = (dir: 'prev' | 'next') => {
+    const disabled = dir === 'prev' ? page <= 1 : page >= pageCount;
+    return (
+      <PressableScale
+        accessibilityRole="button"
+        accessibilityLabel={dir === 'prev' ? t('common.previous') : t('common.next')}
+        accessibilityState={{ disabled }}
+        disabled={disabled}
+        onPress={() => go(dir === 'prev' ? page - 1 : page + 1)}
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 4,
+          minHeight: 44,
+          paddingHorizontal: S.md,
+          borderRadius: R.pill,
+          borderWidth: 1,
+          borderColor: C.line,
+          backgroundColor: C.white,
+          opacity: disabled ? 0.4 : 1,
+        }}
+      >
+        {dir === 'prev' && <Ionicons name="chevron-back" size={18} color={C.ink} />}
+        <Text style={[T.small, font('600'), { color: C.ink }]}>{dir === 'prev' ? t('common.previous') : t('common.next')}</Text>
+        {dir === 'next' && <Ionicons name="chevron-forward" size={18} color={C.ink} />}
+      </PressableScale>
+    );
+  };
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: S.sm }}>
+      {btn('prev')}
+      <Text style={[T.small, { color: C.inkSoft }]} accessibilityLiveRegion="polite">
+        {t('common.pageOf', { page, count: pageCount })}
+      </Text>
+      {btn('next')}
+    </View>
+  );
+}
+
+/** A page of items that fades in each time the page changes. */
+export function PagedList<T>({ items, size = 8, render, keyOf }: { items: T[]; size?: number; render: (item: T) => ReactNode; keyOf: (item: T) => string }) {
+  const p = usePaged(items, size);
+  return (
+    <>
+      <Appear key={p.page} kind="fade" style={{ gap: S.lg }}>
+        {p.pageItems.map((it) => (
+          <View key={keyOf(it)}>{render(it)}</View>
+        ))}
+      </Appear>
+      <Pager page={p.page} pageCount={p.pageCount} onChange={p.setPage} />
+    </>
   );
 }
 

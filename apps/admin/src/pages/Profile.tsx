@@ -4,6 +4,7 @@ import type { AuthUser } from '@nutrialert/shared';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { ErrorBox, Field, PageHeader } from '../components/ui';
+import { SuccessTick } from '../components/motion';
 
 const ROLE_HELP: Record<string, string> = {
   ADMIN: 'Administrator: can manage people, roles, settings and health worker checks, and do everything below.',
@@ -46,7 +47,11 @@ export function Profile() {
           <button className="btn primary" disabled={!name.trim() || name.trim() === (user.name ?? '') || save.isPending} onClick={() => save.mutate()}>
             {save.isPending ? 'Saving…' : 'Save name'}
           </button>
-          {save.isSuccess && <span className="muted" role="status">Saved.</span>}
+          {save.isSuccess && (
+            <span className="saved" role="status">
+              <SuccessTick /> Saved
+            </span>
+          )}
         </div>
       </section>
 
@@ -68,7 +73,11 @@ export function Profile() {
           <button className="btn" disabled={!pw.current || pw.next.length < 8 || pw.next !== pw.confirm || change.isPending} onClick={() => change.mutate()}>
             Change password
           </button>
-          {change.isSuccess && <span className="muted" role="status">Password changed.</span>}
+          {change.isSuccess && (
+            <span className="saved" role="status">
+              <SuccessTick /> Password changed
+            </span>
+          )}
         </div>
       </section>
     </>

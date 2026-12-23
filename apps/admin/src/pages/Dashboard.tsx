@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { api } from '../api';
 import { ErrorBox, PageHeader } from '../components/ui';
+import { RollingNumber } from '../components/motion';
 
 interface Stats {
   users: number;
@@ -77,7 +78,7 @@ export function Dashboard() {
 function Stat({ label, value, sub }: { label: string; value: number; sub?: string }) {
   return (
     <div className="stat card">
-      <span className="stat-value">{value.toLocaleString()}</span>
+      <RollingNumber value={value} className="stat-value" />
       <span>{label}</span>
       {sub && <span className="muted small">{sub}</span>}
     </div>

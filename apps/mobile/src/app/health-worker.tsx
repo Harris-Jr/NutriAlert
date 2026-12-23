@@ -7,6 +7,7 @@ import { CLINICAL_PROFESSIONS, CLINICAL_REGULATORS, type ClinicalStatusDto } fro
 import { api, errorMessage } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
+import { SuccessTick } from '@/components/motion-kit';
 import { S, font, useTheme } from '@/components/theme';
 import { Button, Card, Chip, Disclaimer, ErrorView, Field, H, Loading, Row, Screen, Small } from '@/components/ui';
 
@@ -51,7 +52,7 @@ export default function HealthWorkerScreen() {
       {s.status === 'VERIFIED' ? (
         <Card tone="leaf">
           <Row>
-            <Ionicons name="shield-checkmark" size={22} color={C.leaf} />
+            <SuccessTick size={30} color={C.leaf} onColor={C.onLeaf} />
             <H level="heading">{t('clinical.verified')}</H>
           </Row>
           <Text style={T.body}>{t('clinical.verifiedBody', { date })}</Text>

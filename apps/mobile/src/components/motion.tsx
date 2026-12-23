@@ -21,8 +21,8 @@ import Animated, {
 export const SPRING = {
   /** Default for UI state changes: critically damped, no bounce. */
   ui: { dampingRatio: 1, duration: 350 },
-  /** Press release: quick settle back to rest. */
-  release: { dampingRatio: 1, duration: 280 },
+  /** Press release: springs back past rest a touch, then settles. */
+  release: { dampingRatio: 0.62, duration: 380 },
   /** Things that slide to a new position (segment thumb, tab pill). */
   move: { dampingRatio: 1, duration: 400 },
 } as const;
@@ -87,7 +87,7 @@ type PressableScaleProps = Omit<PressableProps, 'style' | 'children'> & {
   style?: StyleProp<ViewStyle>;
   /** Extra style while a mouse hovers (web). Touch never triggers it. */
   hoverStyle?: StyleProp<ViewStyle>;
-  /** How far it sinks when pressed. Keep subtle: 0.95–0.98. */
+  /** How far it sinks when pressed. Buttons sink to 95%; large cards can use 0.98. */
   scaleTo?: number;
 };
 
@@ -100,7 +100,7 @@ export function PressableScale({
   children,
   style,
   hoverStyle,
-  scaleTo = 0.97,
+  scaleTo = 0.95,
   onPressIn,
   onPressOut,
   onHoverIn,

@@ -7,7 +7,7 @@ import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { R, S, useTheme, type Palette, font } from '@/components/theme';
-import { ErrorView, H, Loading, Screen, Small, type IconName } from '@/components/ui';
+import { ErrorView, H, Loading, Screen, Small, type IconName, PagedList } from '@/components/ui';
 import { ArticleRow } from '@/components/ArticleRow';
 import { PressableScale } from '@/components/motion';
 
@@ -23,7 +23,7 @@ export default function LearnScreen() {
   });
 
   return (
-    <Screen edges={['bottom']}>
+    <Screen edges={['bottom']} onRefresh={() => Promise.all([cats.refetch(), latest.refetch()])}>
       <View style={{ gap: S.xs }}>
         <H level="display">{t('nav.browse')}</H>
         <Small>{t('learn.subtitle')}</Small>
@@ -55,9 +55,7 @@ export default function LearnScreen() {
       )}
 
       <H level="heading">{t('learn.latest')}</H>
-      {latest.data?.map((a) => (
-        <ArticleRow key={a.id} a={a} />
-      ))}
+      {latest.data && <PagedList items={latest.data} size={5} keyOf={(a) => a.id} render={(a) => <ArticleRow a={a} />} />}
     </Screen>
   );
 }

@@ -4,7 +4,8 @@ import { SOURCE_TYPES } from '@nutrialert/shared';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useSources, type SourceRow } from '../hooks';
-import { ErrorBox, Field, PageHeader } from '../components/ui';
+import { ErrorBox, Field, PageHeader, Pager } from '../components/ui';
+import { useClientPage } from '../components/motion';
 
 const blank = { title: '', type: 'LEGISLATION', publisher: '', year: '', url: '', citation: '' };
 
@@ -12,6 +13,7 @@ export function Sources() {
   const { data, error } = useSources();
   const { can } = useAuth();
   const qc = useQueryClient();
+  const paged = useClientPage(data, 20);
   const [editing, setEditing] = useState<string | null>(null);
   const [f, setF] = useState(blank);
   const save = useMutation({
@@ -45,8 +47,8 @@ export function Sources() {
             <th />
           </tr>
         </thead>
-        <tbody>
-          {data?.map((s) => (
+        <tbody key={paged.page} className="page-fade">
+          {paged.pageItems.map((s) => (
             <tr key={s.id}>
               <td>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</td>
               <td>{s.type.replaceAll('_', ' ').toLowerCase()}</td>
@@ -63,6 +65,7 @@ export function Sources() {
           ))}
         </tbody>
       </table>
+      <Pager page={paged.page} pageSize={paged.pageSize} total={paged.total} onPage={paged.setPage} />
       {editable && (
         <section className="card form-grid">
           <h2 className="span-2">{editing ? 'Edit source' : 'Add a source'}</h2>

@@ -7,6 +7,7 @@ import { useAuth } from '../auth';
 import { langCodes, useLanguages, useSources } from '../hooks';
 import { TranslationEditor } from '../components/TranslationEditor';
 import { BackLink, Empty, ErrorBox, Field, LangStatus, PageHeader, Pager, Status } from '../components/ui';
+import { SuccessTick } from '../components/motion';
 
 interface FactListItem {
   id: string;
@@ -56,18 +57,20 @@ export function Facts() {
   const [origin, setOrigin] = useState('');
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
+  const [done, setDone] = useState<string | null>(null);
   const { canVerify } = useAuth();
   const { data: langs } = useLanguages();
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ['facts', page, status, kind, origin, search],
     queryFn: () =>
-      api<Paginated<FactListItem>>('/admin/facts', { query: { page, status, kind, origin, q: search, pageSize: 50 } }),
+      api<Paginated<FactListItem>>('/admin/facts', { query: { page, status, kind, origin, q: search, pageSize: 20 } }),
   });
   const bulk = useMutation({
     mutationFn: (action: 'approve' | 'in_review' | 'archive') =>
       api<{ count: number }>('/admin/facts/bulk', { body: { ids: selected, action } }),
-    onSuccess: () => {
+    onSuccess: (r, action) => {
+      setDone(`${r.count} card${r.count === 1 ? '' : 's'} ${action === 'approve' ? 'published' : action === 'archive' ? 'archived' : 'sent back to review'}`);
       setSelected([]);
       void qc.invalidateQueries({ queryKey: ['facts'] });
     },
@@ -131,6 +134,11 @@ export function Facts() {
         </div>
       )}
       <ErrorBox error={q.error || bulk.error} />
+      {done && !selected.length && (
+        <p className="saved" role="status" key={done}>
+          <SuccessTick /> {done}
+        </p>
+      )}
       {q.data && !q.data.items.length && <Empty>No cards match.</Empty>}
       {!!q.data?.items.length && (
         <table className="table">
@@ -153,7 +161,7 @@ export function Facts() {
               <th>Languages</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody key={page} className="page-fade">
             {q.data.items.map((f) => (
               <tr key={f.id}>
                 {canVerify && (

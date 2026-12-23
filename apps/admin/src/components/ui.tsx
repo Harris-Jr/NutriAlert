@@ -51,8 +51,14 @@ export function ErrorBox({ error }: { error: unknown }) {
   return <div className="error-box">{errMsg(error)}</div>;
 }
 
-export function Pager({ page, pageSize, total, onPage }: { page: number; pageSize: number; total: number; onPage: (p: number) => void }) {
+export function Pager({ page, pageSize, total, onPage: setPage }: { page: number; pageSize: number; total: number; onPage: (p: number) => void }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
+  // Changing page brings the top of the list back into view.
+  const onPage = (p: number) => {
+    setPage(p);
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  if (pages <= 1) return null;
   return (
     <div className="pager">
       <span className="muted">

@@ -5,6 +5,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { DISCLAIMERS, type ArticleDto } from '@nutrialert/shared';
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import { SuccessTick } from '@/components/motion-kit';
 import { useAuth } from '@/lib/auth';
 import { R, S, useTheme, font } from '@/components/theme';
 import { Markdown } from '@/components/Markdown';
@@ -84,12 +85,17 @@ export default function ArticleScreen() {
         </Card>
       )}
 
-      {user ? (
+      {user && markRead.isSuccess ? (
+        // Circle first, then the tick: 470 ms.
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: S.md, minHeight: 52 }} accessibilityLiveRegion="polite">
+          <SuccessTick size={32} color={C.leaf} onColor={C.onLeaf} />
+          <Text style={[T.heading, { color: C.leafDark }]}>{t('learn.read_done')}</Text>
+        </View>
+      ) : user ? (
         <Button
-          title={markRead.isSuccess ? t('learn.read_done') : t('learn.markRead')}
+          title={t('learn.markRead')}
           icon="checkmark-done-outline"
           variant="secondary"
-          disabled={markRead.isSuccess}
           loading={markRead.isPending}
           onPress={() => markRead.mutate()}
         />

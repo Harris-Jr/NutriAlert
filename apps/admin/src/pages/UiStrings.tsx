@@ -4,7 +4,8 @@ import { useSearchParams } from 'react-router';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useLanguages } from '../hooks';
-import { ErrorBox, PageHeader, Status } from '../components/ui';
+import { ErrorBox, PageHeader, Pager, Status } from '../components/ui';
+import { useClientPage } from '../components/motion';
 
 interface Cell {
   value: string;
@@ -33,6 +34,7 @@ export function UiStrings() {
     void qc.invalidateQueries({ queryKey: ['review-queue'] });
   };
   const draft = useMutation({ mutationFn: () => api<{ created: number }>(`/admin/ui-strings/ai-draft/${lang}`, { method: 'POST' }), onSuccess: (r) => { alert(`${r.created} machine drafts created. Check each one before submitting.`); invalidate(); } });
+  const paged = useClientPage(q.data, 20);
   const pending = (q.data ?? []).filter((r) => r.langs[lang]?.status === 'PENDING_REVIEW').length;
   const missing = (q.data ?? []).filter((r) => !r.langs[lang]).length;
 
@@ -72,12 +74,13 @@ export function UiStrings() {
             <th>{others.find((l) => l.code === lang)?.name}</th>
           </tr>
         </thead>
-        <tbody>
-          {q.data?.map((r) => (
+        <tbody key={paged.page} className="page-fade">
+          {paged.pageItems.map((r) => (
             <UiRow key={r.key} row={r} lang={lang} userId={user?.id} canEdit={can('TRANSLATOR', 'EDITOR', 'REVIEWER')} canVerify={canVerify} isAdmin={user?.role === 'ADMIN'} onChange={invalidate} />
           ))}
         </tbody>
       </table>
+      <Pager page={paged.page} pageSize={paged.pageSize} total={paged.total} onPage={paged.setPage} />
     </>
   );
 }

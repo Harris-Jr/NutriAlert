@@ -8,6 +8,7 @@ import {
   NotFoundException,
   Param,
   Patch,
+  Put,
   Post,
   Query,
 } from '@nestjs/common';
@@ -134,6 +135,14 @@ export class ContentAdminController {
     });
     await this.audit.record(u.id, 'category.create', 'category', c.id);
     return c;
+  }
+
+  /** Saves the topic order from the admin's drag-to-reorder list in one step. */
+  @Roles('EDITOR', 'REVIEWER') @Put('categories/order')
+  async reorderCategories(@Body(zod(z.object({ ids: z.array(z.string()).min(1).max(200) }))) b: { ids: string[] }, @CurrentUser() u: RequestUser) {
+    await this.prisma.$transaction(b.ids.map((id, order) => this.prisma.category.update({ where: { id }, data: { order } })));
+    await this.audit.record(u.id, 'category.reorder', 'category', b.ids[0], { count: b.ids.length });
+    return { ok: true };
   }
 
   @Roles('EDITOR', 'REVIEWER') @Patch('categories/:id')

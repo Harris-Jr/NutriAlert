@@ -7,9 +7,10 @@ import type { AnswerResultDto, QuizResultDto, QuizStartDto } from '@nutrialert/s
 import { api, errorMessage } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { R, S, useTheme, type Palette, font } from '@/components/theme';
-import { Button, Card, Empty, ErrorView, FallbackNotice, H, Loading, Row, Screen, Small } from '@/components/ui';
+import { Button, Card, Empty, ErrorView, FallbackNotice, H, Loading, PagedList, Row, Screen, Small } from '@/components/ui';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Appear, haptic, PressableScale, SPRING } from '@/components/motion';
+import { Expandable, RollingNumber, SuccessTick } from '@/components/motion-kit';
 
 /** Progress fills with a spring from wherever it is (scaleX, so it never triggers layout). */
 function Progress({ value, style, fillStyle }: { value: number; style: object; fillStyle: object }) {
@@ -23,25 +24,6 @@ function Progress({ value, style, fillStyle }: { value: number; style: object; f
       <Animated.View style={[fillStyle, { width: '100%', transformOrigin: 'left' }, fill]} />
     </View>
   );
-}
-
-/** Result count-up: a rare, earned moment, so a little delight is fine. Skipped with Reduce Motion. */
-function CountUp({ to, style }: { to: number; style: object }) {
-  const reduce = useReducedMotion();
-  const [n, setN] = useState(reduce ? to : 0);
-  useEffect(() => {
-    if (reduce) return setN(to);
-    let frame = 0;
-    const start = Date.now();
-    const tick = () => {
-      const p = Math.min(1, (Date.now() - start) / 700);
-      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [to, reduce]);
-  return <Text style={[style, { fontVariant: ['tabular-nums'] }]}>{n}%</Text>;
 }
 
 export default function QuizPlay() {
@@ -148,23 +130,24 @@ export default function QuizPlay() {
     return (
       <Screen edges={[]}>
         <View style={styles.score}>
-          <CountUp to={result.percent} style={styles.scoreBig} />
+          <RollingNumber value={result.percent} suffix="%" style={styles.scoreBig} />
           <H style={{ textAlign: 'center' }}>{t('quiz.score', { score: result.score, total: result.total })}</H>
         </View>
         <Text style={T.heading}>{t('quiz.review')}</Text>
-        {result.review.map((r) => (
-          <Card key={r.questionId} tone={r.correct ? 'leaf' : 'maize'}>
-            <Row>
-              <Ionicons
-                name={r.correct ? 'checkmark-circle' : 'close-circle'}
-                size={20}
-                color={r.correct ? C.leaf : C.warning}
-              />
-              <Text style={[T.heading, { flex: 1, fontSize: 15 }]}>{r.prompt}</Text>
-            </Row>
-            <Small>{r.explanation}</Small>
-          </Card>
-        ))}
+        <PagedList
+          items={result.review}
+          size={5}
+          keyOf={(r) => r.questionId}
+          render={(r) => (
+            <Card tone={r.correct ? 'leaf' : 'maize'}>
+              <Row>
+                <Ionicons name={r.correct ? 'checkmark-circle' : 'close-circle'} size={20} color={r.correct ? C.leaf : C.warning} />
+                <Text style={[T.heading, { flex: 1, fontSize: 15 }]}>{r.prompt}</Text>
+              </Row>
+              <Small>{r.explanation}</Small>
+            </Card>
+          )}
+        />
         <Button
           title={t('quiz.again')}
           icon="refresh"
@@ -203,7 +186,6 @@ export default function QuizPlay() {
               key={o.id}
               onPress={() => choose(o.id)}
               disabled={!!feedback || answer.isPending}
-              scaleTo={0.98}
               accessibilityRole="radio"
               accessibilityState={{ checked: chosen === o.id, disabled: !!feedback }}
               hoverStyle={!feedback ? { borderColor: C.leaf } : undefined}
@@ -226,25 +208,31 @@ export default function QuizPlay() {
 
       {answer.error && <ErrorView message={errorMessage(answer.error)} />}
 
-      {feedback && (
-        <Appear>
-        <Card tone={feedback.correct ? 'leaf' : 'maize'}>
-          <Text style={[T.heading, { color: feedback.correct ? C.leafDark : C.ink }]}>
-            {feedback.timedOut ? t('quiz.timeUp') : feedback.correct ? t('quiz.correct') : t('quiz.incorrect')}
-          </Text>
-          {feedback.feedback && <Text style={T.body}>{feedback.feedback}</Text>}
-          <Text style={T.body}>{feedback.explanation}</Text>
-          {feedback.source && (
-            <Text style={[T.small,{color:C.leafDark,textDecorationLine:feedback.source.url?'underline':'none'}]}
-              accessibilityRole={feedback.source.url?'link':undefined}
-              onPress={feedback.source.url?.startsWith('https://')?()=>void Linking.openURL(feedback.source!.url!):undefined}>
-              {t('common.sources')} · {feedback.source.title}
-              {feedback.source.section ? `, ${feedback.source.section}` : ''}
-            </Text>
-          )}
-        </Card>
-        </Appear>
-      )}
+      {/* The answer card expands open: ease-out, fast first then slow, 350 ms. */}
+      <Expandable open={!!feedback}>
+        {feedback && (
+          <Card tone={feedback.correct ? 'leaf' : 'maize'}>
+            <Row>
+              {feedback.correct && <SuccessTick key={question.id} size={30} color={C.leaf} onColor={C.onLeaf} />}
+              <Text style={[T.heading, { flex: 1, color: feedback.correct ? C.leafDark : C.ink }]}>
+                {feedback.timedOut ? t('quiz.timeUp') : feedback.correct ? t('quiz.correct') : t('quiz.incorrect')}
+              </Text>
+            </Row>
+            {feedback.feedback && <Text style={T.body}>{feedback.feedback}</Text>}
+            <Text style={T.body}>{feedback.explanation}</Text>
+            {feedback.source && (
+              <Text
+                style={[T.small, { color: C.leafDark, textDecorationLine: feedback.source.url ? 'underline' : 'none' }]}
+                accessibilityRole={feedback.source.url ? 'link' : undefined}
+                onPress={feedback.source.url?.startsWith('https://') ? () => void Linking.openURL(feedback.source!.url!) : undefined}
+              >
+                {t('common.sources')} · {feedback.source.title}
+                {feedback.source.section ? `, ${feedback.source.section}` : ''}
+              </Text>
+            )}
+          </Card>
+        )}
+      </Expandable>
 
       {feedback && (
         <Button

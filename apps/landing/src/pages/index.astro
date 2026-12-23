@@ -321,7 +321,8 @@ const faqs = [
     :global(:root:not([data-theme='light'])) .sun { opacity: 0; transform: rotate(60deg) scale(0.8); }
     :global(:root:not([data-theme='light'])) .moon { opacity: 1; transform: none; }
   }
-  button:active { transform: scale(0.92); }
+  button { transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  button:active { transform: scale(0.95); transition: transform 110ms var(--ease-out); }
   .btn {
     display: inline-flex;
     align-items: center;
@@ -332,12 +333,12 @@ const faqs = [
     line-height: 1.25;
     background: var(--leaf);
     color: var(--on);
-    /* Press: sinks on press-down. Hover: colour only — no lift. */
-    transition: transform 160ms var(--ease-out), background-color 150ms ease;
+    /* Press: sinks to 95%, then springs back on release. Hover: colour only, no lift. */
+    transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 150ms ease;
   }
   .btn:active {
-    transform: scale(0.97);
-    transition-duration: 80ms;
+    transform: scale(0.95);
+    transition: transform 110ms var(--ease-out), background-color 150ms ease;
   }
   .btn svg {
     transition: transform 200ms var(--ease-out);
@@ -492,20 +493,22 @@ const faqs = [
     background:
       linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
       linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
-    transition: background-size 220ms var(--ease-out), transform 220ms var(--ease-out);
+    transition: background-size 350ms cubic-bezier(0.33, 1, 0.68, 1), transform 350ms cubic-bezier(0.33, 1, 0.68, 1);
   }
   details[open] summary:after {
     background-size: 100% 2px, 2px 0;
     transform: rotate(180deg);
   }
-  /* The answer slides open where supported (Chromium); elsewhere it simply appears. */
+  /* The answer expands open: ease-out, fast first then slow, 350 ms (Chromium; elsewhere it simply appears). */
   details::details-content {
     block-size: 0;
     overflow: hidden;
-    transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete;
+    opacity: 0;
+    transition: block-size 350ms cubic-bezier(0.33, 1, 0.68, 1), opacity 350ms cubic-bezier(0.33, 1, 0.68, 1), content-visibility 350ms allow-discrete;
   }
   details[open]::details-content {
     block-size: auto;
+    opacity: 1;
   }
   details p {
     margin: 0 0 24px;

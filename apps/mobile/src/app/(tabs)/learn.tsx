@@ -24,7 +24,7 @@ export default function Learn() {
     staleTime: 60 * 60 * 1000,
   });
   return (
-    <Screen edges={[]}>
+    <Screen onRefresh={() => Promise.all([query.refetch(), today.refetch()])} edges={[]}>
       <H level="display">{t('tabs.learn')}</H>
       {featured ? (
         <PressableScale
