@@ -17,6 +17,7 @@ import { randomUUID } from 'node:crypto';
 import { STAFF_ROLES } from '@nutrialert/shared';
 import { env } from '../config/env.js';
 import { Roles } from '../common/decorators.js';
+import { detectImage } from '../common/util.js';
 
 /** S3-compatible storage: Supabase Storage, Cloudflare R2, AWS S3 or MinIO. */
 @Injectable()
@@ -78,10 +79,12 @@ export class UploadsController {
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5_000_000 } }))
   async upload(@UploadedFile() file?: Express.Multer.File) {
     if (!file) throw new BadRequestException('No file');
-    const ext = IMAGE_TYPES[file.mimetype];
-    if (!ext) throw new BadRequestException('Only JPEG, PNG or WebP images');
+    // Check the real bytes; a declared image/png can hide an HTML page or a script.
+    const actual = detectImage(file.buffer);
+    const ext = actual ? IMAGE_TYPES[actual] : undefined;
+    if (!actual || !ext) throw new BadRequestException('Only JPEG, PNG or WebP images');
     const key = `content/${randomUUID()}.${ext}`;
-    await this.storage.put(key, file.buffer, file.mimetype);
+    await this.storage.put(key, file.buffer, actual);
     return { key, url: this.storage.publicUrl(key) };
   }
 }

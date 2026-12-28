@@ -9,13 +9,20 @@ import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import type { Role } from '@nutrialert/shared';
 import { IS_PUBLIC, OPTIONAL_AUTH, ROLES_KEY } from './decorators.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
-/** Global guard: verifies the Bearer JWT unless the route is @Public(). */
+/**
+ * Global guard: verifies the Bearer JWT unless the route is @Public().
+ * The role comes from the database on every request, not from the token, so a
+ * demotion or a deleted account takes effect at once instead of when the
+ * 15-minute token runs out.
+ */
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly jwt: JwtService,
+    private readonly prisma: PrismaService,
   ) {}
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
@@ -28,8 +35,10 @@ export class JwtAuthGuard implements CanActivate {
 
     if (token) {
       try {
-        const payload = await this.jwt.verifyAsync<{ sub: string; role: Role }>(token);
-        req.user = { id: payload.sub, role: payload.role };
+        const payload = await this.jwt.verifyAsync<{ sub: string; role: Role }>(token, { algorithms: ['HS256'] });
+        const current = await this.prisma.user.findUnique({ where: { id: payload.sub }, select: { id: true, role: true } });
+        if (!current) throw new Error('account no longer exists');
+        req.user = { id: current.id, role: current.role };
       } catch {
         if (!isPublic && !optional) throw new UnauthorizedException('Session expired');
       }

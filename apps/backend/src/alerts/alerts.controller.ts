@@ -15,6 +15,7 @@ import {
 } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import Parser from 'rss-parser';
+import { assertPublicHttpsUrl, safeFetchText, UnsafeUrlError } from '../common/safe-fetch.js';
 import { z } from 'zod';
 import {
   alertFeedSchema,
@@ -58,6 +59,15 @@ const toDto = (a: Alert & { translations: AlertTranslation[] }, lang: string): A
   };
 };
 
+async function checkFeedUrl(url: string) {
+  try {
+    await assertPublicHttpsUrl(url);
+  } catch (e) {
+    if (e instanceof UnsafeUrlError) throw new BadRequestException(e.message);
+    throw e;
+  }
+}
+
 /* ───────────── Official feed collector ───────────── */
 
 @Injectable()
@@ -78,7 +88,8 @@ export class FeedsService {
     let added = 0;
     for (const feed of feeds) {
       try {
-        const parsed = await this.parser.parseURL(feed.url);
+        // Checked on every fetch too, in case the name now resolves somewhere private.
+        const parsed = await this.parser.parseString(await safeFetchText(feed.url));
         for (const item of parsed.items.slice(0, 50)) {
           const externalId = item.guid || item.link || item.title;
           if (!externalId || !item.title) continue;
@@ -242,13 +253,15 @@ export class AlertsAdminController {
 
   @Roles('ADMIN') @Post('alert-feeds')
   async addFeed(@Body(zod(alertFeedSchema)) b: z.infer<typeof alertFeedSchema>, @CurrentUser() u: RequestUser) {
+    await checkFeedUrl(b.url);
     const f = await this.prisma.alertFeed.create({ data: b });
     await this.audit.record(u.id, 'feed.create', 'alertFeed', f.id, { url: b.url });
     return f;
   }
 
   @Roles('ADMIN') @Patch('alert-feeds/:id')
-  updateFeed(@Param('id') id: string, @Body(zod(alertFeedSchema.partial())) b: Partial<z.infer<typeof alertFeedSchema>>) {
+  async updateFeed(@Param('id') id: string, @Body(zod(alertFeedSchema.partial())) b: Partial<z.infer<typeof alertFeedSchema>>) {
+    if (b.url) await checkFeedUrl(b.url);
     return this.prisma.alertFeed.update({ where: { id }, data: b });
   }
 

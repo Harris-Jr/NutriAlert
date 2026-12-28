@@ -4,7 +4,7 @@ import { ROLES, type Paginated } from '@nutrialert/shared';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import { useLanguages } from '../hooks';
-import { ErrorBox, Field, PageHeader, Pager } from '../components/ui';
+import { ErrorBox, Field, PageHeader, Pager, Empty } from '../components/ui';
 
 interface UserRow {
   id: string;
@@ -26,6 +26,12 @@ const ROLE_HELP: Record<string, string> = {
 };
 
 export function Users() {
+  const { user } = useAuth();
+  if (user?.role !== 'ADMIN') return <Empty>Only administrators can see people and roles.</Empty>;
+  return <UsersAdmin />;
+}
+
+function UsersAdmin() {
   const { user, can } = useAuth();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -179,6 +185,12 @@ interface AuditRow {
 }
 
 export function Audit() {
+  const { user } = useAuth();
+  if (user?.role !== 'ADMIN') return <Empty>Only administrators can see the activity log.</Empty>;
+  return <AuditAdmin />;
+}
+
+function AuditAdmin() {
   const [page, setPage] = useState(1);
   const [entity, setEntity] = useState('');
   const q = useQuery({ queryKey: ['audit', page, entity], queryFn: () => api<Paginated<AuditRow>>('/admin/audit', { query: { page, entity } }) });

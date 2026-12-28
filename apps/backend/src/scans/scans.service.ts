@@ -15,7 +15,7 @@ import { FoodsService } from '../foods/foods.controller.js';
 import { IngredientsService } from '../ingredients/ingredients.controller.js';
 import { pick } from '../translations/pick.js';
 import { toSourceRef } from '../content/content.service.js';
-import { extractJson, round } from '../common/util.js';
+import { detectImage, extractJson, round } from '../common/util.js';
 import { buildHighlights, kjToKcal, salToSodiumMg } from './nutrition-rules.js';
 import { env } from '../config/env.js';
 
@@ -109,7 +109,10 @@ export class ScansService {
       throw new BadRequestException('Photo must be JPEG, PNG or WebP');
     }
     if (file.size > env.SCAN_MAX_BYTES) throw new BadRequestException('Photo is too large');
-    return { data: file.buffer, mimeType: file.mimetype };
+    // Trust the bytes, not the declared type.
+    const actual = detectImage(file.buffer);
+    if (!actual) throw new BadRequestException('Photo must be JPEG, PNG or WebP');
+    return { data: file.buffer, mimeType: actual };
   }
 
   /* ───────────── Label scanner ───────────── */

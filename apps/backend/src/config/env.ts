@@ -10,6 +10,13 @@ const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().default(4000),
   CORS_ORIGINS: z.string().default('*'),
+  /**
+   * How many reverse proxies sit in front of the API. 0 (default) means the
+   * API is reached directly and X-Forwarded-For is ignored, so clients can't
+   * fake their address to dodge rate limits. Behind Render, Cloudflare or a
+   * load balancer set 1 (one hop).
+   */
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(0),
   APP_NAME: z.string().default('NutriAlert Zambia'),
   APP_URL: z.string().default('http://localhost:8081'),
 

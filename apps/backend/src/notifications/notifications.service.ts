@@ -35,8 +35,9 @@ export class NotificationsService {
     return { ok: true };
   }
 
-  async unregister(token: string) {
-    await this.prisma.pushToken.deleteMany({ where: { token } });
+  async unregister(token: string, userId?: string) {
+    // A guest device's token can be removed by whoever holds it; a signed-in user's only by that user.
+    await this.prisma.pushToken.deleteMany({ where: { token, OR: [{ userId: null }, ...(userId ? [{ userId }] : [])] } });
     return { ok: true };
   }
 
@@ -113,8 +114,8 @@ export class NotificationsController {
   }
 
   @OptionalAuth() @Delete('register')
-  unregister(@Body(zod(z.object({ token: z.string() }))) b: { token: string }) {
-    return this.svc.unregister(b.token);
+  unregister(@Body(zod(z.object({ token: z.string() }))) b: { token: string }, @CurrentUser() u?: RequestUser) {
+    return this.svc.unregister(b.token, u?.id);
   }
 }
 

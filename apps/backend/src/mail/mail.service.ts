@@ -1,6 +1,6 @@
-import { Global, Injectable, Logger, Module } from '@nestjs/common';
+import { Global, Injectable, Logger, Module, ServiceUnavailableException } from '@nestjs/common';
 import nodemailer, { type Transporter } from 'nodemailer';
-import { env } from '../config/env.js';
+import { env, isProd } from '../config/env.js';
 
 /** Nodemailer over any SMTP server. With no SMTP_HOST set, emails are logged. */
 @Injectable()
@@ -21,6 +21,8 @@ export class MailService {
 
   async send(to: string, subject: string, text: string, html?: string) {
     if (!this.transporter) {
+      // Never put sign-in codes in production logs: fail instead, so the problem is visible.
+      if (isProd) throw new ServiceUnavailableException('Email is not set up yet. Please try again later.');
       this.log.log(`[DEV EMAIL] to=${to} subject="${subject}"\n${text}`);
       return;
     }

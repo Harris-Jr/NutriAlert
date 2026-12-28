@@ -1,8 +1,10 @@
 import {
   BadRequestException,
-  ConflictException,
   ForbiddenException,
+  HttpException,
+  HttpStatus,
   Injectable,
+  ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
@@ -15,7 +17,12 @@ import { SmsService } from '../sms/sms.service.js';
 import { AuditService } from '../common/audit.service.js';
 import { CodesService } from './codes.service.js';
 import { randomToken, sha256 } from '../common/util.js';
-import { env } from '../config/env.js';
+import { env, isProd } from '../config/env.js';
+
+/** Compared against when an email has no account, so both cases take the same time. */
+const DUMMY_HASH = bcrypt.hashSync('nutrialert-timing-equaliser', 12);
+const MAX_FAILED_LOGINS = 10;
+const LOCK_MINUTES = 15;
 
 export const toAuthUser = (u: User): AuthUser => ({
   id: u.id,
@@ -45,7 +52,16 @@ export class AuthService {
 
   async registerEmail(input: { name: string; email: string; password: string; preferredLanguage: string }) {
     const existing = await this.prisma.user.findUnique({ where: { email: input.email } });
-    if (existing?.emailVerifiedAt) throw new ConflictException('An account with this email already exists');
+    if (existing?.emailVerifiedAt) {
+      // Same answer as a new sign-up, so nobody can test which emails have accounts.
+      // The owner gets an email explaining what to do instead.
+      await this.mail.send(
+        input.email,
+        `Your ${env.APP_NAME} account`,
+        `Someone tried to create a ${env.APP_NAME} account with this email, but you already have one. Sign in, or use "Forgot password" to set a new password. If this wasn't you, you can ignore this email.`,
+      );
+      return { ok: true, message: 'We sent a 6-digit code to your email.' };
+    }
     const passwordHash = await bcrypt.hash(input.password, 12);
     const user = existing
       ? await this.prisma.user.update({
@@ -86,13 +102,30 @@ export class AuthService {
 
   async loginEmail(email: string, password: string, userAgent?: string): Promise<AuthTokens> {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    if (!user?.passwordHash || !(await bcrypt.compare(password, user.passwordHash))) {
+    // Always run bcrypt, so a missing or locked account answers as slowly as a wrong password.
+    const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
+    if (user?.lockedUntil && user.lockedUntil > new Date()) {
+      throw new HttpException(`Too many attempts. Try again in ${LOCK_MINUTES} minutes or reset your password.`, HttpStatus.TOO_MANY_REQUESTS);
+    }
+    if (!user?.passwordHash || !ok) {
+      if (user) {
+        // Per-account limit: holds even when guesses come from many addresses.
+        const failed = user.failedLoginCount + 1;
+        await this.prisma.user.update({
+          where: { id: user.id },
+          data:
+            failed >= MAX_FAILED_LOGINS
+              ? { failedLoginCount: 0, lockedUntil: new Date(Date.now() + LOCK_MINUTES * 60_000) }
+              : { failedLoginCount: failed },
+        });
+        if (failed >= MAX_FAILED_LOGINS) await this.audit.record(user.id, 'auth.locked', 'user', user.id);
+      }
       throw new UnauthorizedException('Incorrect email or password');
     }
     if (!user.emailVerifiedAt) {
       throw new ForbiddenException({ message: 'Please verify your email first', code: 'EMAIL_NOT_VERIFIED' });
     }
-    await this.prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+    await this.prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date(), failedLoginCount: 0, lockedUntil: null } });
     return this.issueTokens(user, userAgent);
   }
 
@@ -110,7 +143,7 @@ export class AuthService {
     await this.codes.consume(email, 'PASSWORD_RESET', code);
     const user = await this.prisma.user.update({
       where: { email },
-      data: { passwordHash: await bcrypt.hash(password, 12), emailVerifiedAt: new Date() },
+      data: { passwordHash: await bcrypt.hash(password, 12), emailVerifiedAt: new Date(), failedLoginCount: 0, lockedUntil: null },
     });
     await this.prisma.refreshToken.updateMany({
       where: { userId: user.id, revokedAt: null },
@@ -122,6 +155,10 @@ export class AuthService {
   /* ---------- Phone + SMS code ---------- */
 
   async requestPhoneOtp(phone: string) {
+    // In production the console "SMS" would only write login codes into the server log.
+    if (isProd && env.SMS_PROVIDER === 'console') {
+      throw new ServiceUnavailableException('Phone sign-in is not available yet. Please sign in with email.');
+    }
     const code = await this.codes.issue(phone, 'PHONE_LOGIN');
     await this.sms.send(phone, `${code} is your ${env.APP_NAME} code. It expires in 15 minutes.`);
     return { ok: true, message: 'We sent a 6-digit code by SMS.' };

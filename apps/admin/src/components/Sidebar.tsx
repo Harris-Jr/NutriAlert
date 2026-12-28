@@ -90,8 +90,8 @@ export function Sidebar({ reviewCount, healthCount }: { reviewCount?: number; he
       icon: 'settings',
       children: [
         { to: '/settings/profile', label: 'My profile' },
-        { to: '/users', label: 'People & roles' },
-        { to: '/audit', label: 'Activity log' },
+        { to: '/users', label: 'People & roles', hidden: !isAdmin },
+        { to: '/audit', label: 'Activity log', hidden: !isAdmin },
       ],
     },
   ];
@@ -178,7 +178,7 @@ export function Sidebar({ reviewCount, healthCount }: { reviewCount?: number; he
                   </span>
                 </button>
                 <div id={id} className={`nav-children${isOpen ? ' open' : ''}`} hidden={!isOpen}>
-                  {e.children!.map((c) => {
+                  {e.children!.filter((c) => !c.hidden).map((c) => {
                     const current = currentChild(e.children!) === c.to;
                     return (
                       <Link key={c.to} to={c.to} className={`nav-child${current ? ' active' : ''}`} aria-current={current ? 'page' : undefined}>

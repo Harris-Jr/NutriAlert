@@ -1,6 +1,6 @@
-import { Body, Controller, ForbiddenException, Get, Module, Param, Patch, Query } from '@nestjs/common';
+import { BadRequestException, Body, Controller, ForbiddenException, Get, Module, Param, Patch, Query } from '@nestjs/common';
 import { z } from 'zod';
-import { roleUpdateSchema, STAFF_ROLES } from '@nutrialert/shared';
+import { ROLES, roleUpdateSchema, STAFF_ROLES } from '@nutrialert/shared';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { AuditService } from '../common/audit.service.js';
 import { CurrentUser, Public, Roles, type RequestUser } from '../common/decorators.js';
@@ -57,8 +57,10 @@ export class AdminController {
     };
   }
 
-  @Get('users')
+  /** Everyone's contact details: administrators only. */
+  @Roles('ADMIN') @Get('users')
   async users(@Query() q: { page?: string; pageSize?: string; q?: string; role?: string }) {
+    if (q.role && !(ROLES as readonly string[]).includes(q.role)) throw new BadRequestException('Unknown role');
     const { skip, take, page, pageSize } = pageParams(q);
     const where = {
       ...(q.q ? { OR: [{ email: { contains: q.q, mode: 'insensitive' as const } }, { phone: { contains: q.q } }, { name: { contains: q.q, mode: 'insensitive' as const } }] } : {}),
@@ -87,7 +89,8 @@ export class AdminController {
     return user;
   }
 
-  @Get('audit')
+  /** Who did what, including people's names: administrators only. */
+  @Roles('ADMIN') @Get('audit')
   async auditLog(@Query() q: { page?: string; pageSize?: string; entity?: string; entityId?: string }) {
     const { skip, take, page, pageSize } = pageParams(q);
     const where = { entity: q.entity || undefined, entityId: q.entityId || undefined };

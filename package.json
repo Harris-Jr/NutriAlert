@@ -28,7 +28,8 @@
   },
   "overrides": {
     "effect": "3.22.6",
-    "minimatch@11.0.9": "11.0.20"
+    "minimatch@11.0.9": "11.0.20",
+    "mysql2": "^3.27.0"
   },
   "devDependencies": {
     "effect": "3.22.6",
