@@ -5,11 +5,11 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.nutrialert.example/api" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.nutrialert.app/api" }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://api.nutrialert.example/api" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://api.nutrialert.app/api" }
     }
   },
   "submit": { "production": {} }

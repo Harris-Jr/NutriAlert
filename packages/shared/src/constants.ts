@@ -3,6 +3,17 @@
  * languages are only shown to users once a verified reviewer confirms them. */
 export const BASE_LANGUAGE = 'en' as const;
 
+/**
+ * Switches for whole features, shared by the app and the API.
+ * phoneSignIn: sign-in with an SMS code. Off until an SMS provider (Africa's
+ * Talking or Twilio) is set up and approved. To turn it on: set it to true,
+ * set SMS_PROVIDER and its keys in the API's .env, then rebuild the app and API.
+ * The phone code is kept intact while it is off.
+ */
+export const FEATURES = {
+  phoneSignIn: false,
+} as const;
+
 export const DEFAULT_LANGUAGES = [
   { code: 'en', name: 'English', nativeName: 'English' },
   { code: 'bem', name: 'Bemba', nativeName: 'Ichibemba' },

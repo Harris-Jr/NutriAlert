@@ -196,12 +196,22 @@ Auth is our own (JWT access tokens + rotating refresh tokens, bcrypt passwords, 
 | Landing | Same static hosts | `npm run build:landing` → `apps/landing/dist` |
 | Android / iOS | EAS | `cd apps/mobile && npx eas-cli@latest build -p android` (and `-p ios`), then `eas submit` |
 
+**Addresses on nutrialert.app** (`.app` domains only work over HTTPS, which these hosts provide):
+
+| Address | Serves |
+|---|---|
+| `nutrialert.app` | Landing page |
+| `app.nutrialert.app` | Web app (PWA) |
+| `admin.nutrialert.app` | Admin panel |
+| `api.nutrialert.app` | API |
+
 Set `CORS_ORIGINS` in the backend to the PWA, admin and landing addresses, and `EXPO_PUBLIC_API_URL` / `VITE_API_URL` to the API address. Before the first EAS build, run `npx eas-cli@latest init` in `apps/mobile` to get a project ID (needed for push notifications).
 
 **Security settings for production:**
 
 - `TRUST_PROXY`: leave at `0` if the API is reached directly. Set `1` behind Render, Railway, Fly.io, Cloudflare or a load balancer, so rate limits see each visitor's real address. A higher number than the real proxy count lets people fake their address and dodge the limits.
-- Phone sign-in needs a real SMS provider (`SMS_PROVIDER=africastalking` or `twilio`), and email sign-up needs `SMTP_*`. In production the API refuses to send codes without them rather than writing codes to the logs.
+- Phone sign-in is switched off for now (`FEATURES.phoneSignIn` in `packages/shared/src/constants.ts`); people sign in with email. To turn it on, set it to `true`, configure a real SMS provider (`SMS_PROVIDER=africastalking` or `twilio`), and rebuild the app and API.
+- Email sign-in needs `SMTP_*` (for example a mailbox on nutrialert.app). In production the API refuses to send codes without a real provider rather than writing them to the logs.
 - Each static build writes `dist/_headers` (Content-Security-Policy, HSTS, frame and referrer rules). Cloudflare Pages and Netlify read it as-is; on other hosts, copy the same headers into the host's settings. Build with the production `VITE_API_URL` / `EXPO_PUBLIC_API_URL` set, because the policy only lets the sites talk to that API.
 - Migrations turn on row-level security for every table. The API is unaffected (it owns the tables), and Supabase's public Data API can't read them. Add `ALTER TABLE … ENABLE ROW LEVEL SECURITY` to any migration that creates a table.
 

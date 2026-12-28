@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import type { AuthTokens } from '@nutrialert/shared';
+import { FEATURES, type AuthTokens } from '@nutrialert/shared';
 import { api, ApiError, errorMessage } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
@@ -16,7 +16,7 @@ export default function AuthScreen() {
   const { C, T } = useTheme();
   const { t, lang } = useI18n();
   const { signIn } = useAuth();
-  const [method, setMethod] = useState<Method>('phone');
+  const [method, setMethod] = useState<Method>(FEATURES.phoneSignIn ? 'phone' : 'email');
   const [step, setStep] = useState<Step>('enter');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -61,10 +61,13 @@ export default function AuthScreen() {
   return (
     <Screen edges={['bottom']}>
       <BrandLogo variant="horizontal" width={168} style={{ alignSelf: 'center', marginVertical: 8 }} />
-      <Row>
-        <Chip label={t('auth.phone')} selected={method === 'phone'} onPress={() => reset('phone')} />
-        <Chip label={t('auth.email')} selected={method === 'email'} onPress={() => reset('email')} />
-      </Row>
+      {/* Phone sign-in returns when FEATURES.phoneSignIn is switched on (needs an SMS provider). */}
+      {FEATURES.phoneSignIn && (
+        <Row>
+          <Chip label={t('auth.phone')} selected={method === 'phone'} onPress={() => reset('phone')} />
+          <Chip label={t('auth.email')} selected={method === 'email'} onPress={() => reset('email')} />
+        </Row>
+      )}
 
       {method === 'phone' && step === 'enter' && (
         <>

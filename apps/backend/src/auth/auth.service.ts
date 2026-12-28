@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import bcrypt from 'bcryptjs';
-import type { AuthTokens, AuthUser } from '@nutrialert/shared';
+import { FEATURES, type AuthTokens, type AuthUser } from '@nutrialert/shared';
 import type { User } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { MailService } from '../mail/mail.service.js';
@@ -155,6 +155,7 @@ export class AuthService {
   /* ---------- Phone + SMS code ---------- */
 
   async requestPhoneOtp(phone: string) {
+    if (!FEATURES.phoneSignIn) throw new ServiceUnavailableException('Phone sign-in is not available yet. Please sign in with email.');
     // In production the console "SMS" would only write login codes into the server log.
     if (isProd && env.SMS_PROVIDER === 'console') {
       throw new ServiceUnavailableException('Phone sign-in is not available yet. Please sign in with email.');
@@ -168,6 +169,7 @@ export class AuthService {
     input: { phone: string; code: string; name?: string; preferredLanguage?: string },
     userAgent?: string,
   ): Promise<AuthTokens & { isNew: boolean }> {
+    if (!FEATURES.phoneSignIn) throw new ServiceUnavailableException('Phone sign-in is not available yet. Please sign in with email.');
     await this.codes.consume(input.phone, 'PHONE_LOGIN', input.code);
     const existing = await this.prisma.user.findUnique({ where: { phone: input.phone } });
     const user = existing
